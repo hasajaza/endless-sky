@@ -1,4 +1,4 @@
-# Endless Sky Accessible 1.0.26 - keyboard reference
+# Endless Sky Accessible 1.0.27 - keyboard reference
 
 This reference lists the game's own keys (unchanged) and the extra accessibility keys.
 All game keys are the defaults of Endless Sky 0.11.4. If you have changed a key in
@@ -235,6 +235,14 @@ not available there.
 - Up / Down: choose a response. Enter or 1 to 9: select it.
 - Page Up / Page Down (added): re-read earlier paragraphs. Home / End (added): first /
   latest paragraph.
+- Control+Down: the review starts with "Latest text", the text that came after your
+  last response, one line at a time; then the whole conversation, then the responses.
+- Mission helper plugins (zuckung's mission.helper for the base game, and the ones
+  made for the Midnight plugins): accept the "(Mission Helper)" job, then choose a
+  race, a category and a mission. The mission's page is read in plain words: where
+  and how it starts, where it is offered, the conditions ("one of these", "level 2"
+  for conditions nested inside a group), and which of them you already have. Use
+  Control+Down to go through it line by line.
 - Name entry: type, Tab switches first and last name, Enter confirms.
 - Dialogs: Enter or Space presses the selected button. Tab, Left and Right choose a
   button. Escape cancels. Mission offers: A accept, D decline. M shows the map.

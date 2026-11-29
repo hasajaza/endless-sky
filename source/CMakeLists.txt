@@ -28,6 +28,8 @@ target_sources(EndlessSkyLib PRIVATE
 	accessibility/AccessInspector.h
 	accessibility/AccessKeys.cpp
 	accessibility/AccessKeys.h
+	accessibility/AccessMissionHelper.cpp
+	accessibility/AccessMissionHelper.h
 	accessibility/AccessPanelId.h
 	accessibility/AccessReader.h
 	accessibility/AccessReaders.cpp

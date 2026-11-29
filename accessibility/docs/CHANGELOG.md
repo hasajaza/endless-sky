@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.0.27 (2026-11-29)
+
+- Mission helper plugins (base game and Midnight versions): their mission pages,
+  written in the game's data-file syntax, are read in plain words, one line per
+  condition: "Mission: ... Starts in the spaceport. Offered on the planet Zug. Needs 1
+  free bunk. Conditions for it to be offered: has mission ... done", with "level 2"
+  for conditions nested in a group and "You have: ..." for the conditions already met.
+- Conversations: Control+Down starts with "Latest text", the text after your last
+  response, line by line, so long conversations need not be read from the start.
+
 ## 1.0.26 (2026-11-28)
 
 - Logbook: Control+Down now reads the entries of the chosen page (date and text, or name

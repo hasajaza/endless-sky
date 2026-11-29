@@ -18,6 +18,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "../../../../source/accessibility/AccessCapture.h"
 #include "../../../../source/accessibility/AccessFlight.h"
 #include "../../../../source/accessibility/AccessFormat.h"
+#include "../../../../source/accessibility/AccessMissionHelper.h"
 #include "../../../../source/accessibility/AccessReaders.h"
 #include "../../../../source/accessibility/AccessSpeech.h"
 #include "../../../../source/Angle.h"
@@ -183,3 +184,35 @@ TEST_CASE( "Speed text", "[accessibility]" ) {
 	CHECK( AccessFlight::SpeedText(120., 300.) == "speed 120 of 300" );
 	CHECK( AccessFlight::SpeedText(299., 300.) == "speed 299, full speed" );
 }
+
+TEST_CASE( "Mission helper pages in plain words", "[accessibility]" ) {
+	std::string page = "data\\coalition\\coalition missions.txt | mission \"Heliarchs Buy Jump Drive Mission\"\n"
+		"starts at: landing\n"
+		"\tsource\n"
+		"\t\tgovernment \"Heliarch\"\n"
+		"\tpassengers 3 6\n"
+		"\tto offer\n"
+		"\t\tor\n"
+		"\t\t\thas \"Some Mission: done\"\n"
+		"\t\t\t\"combat rating\" >= 5\n"
+		"\t\tnot \"event: war\"\n"
+		"\t\trandom < 20\n"
+		"You have the following missions, events and conditions:";
+	CHECK( AccessMissionHelper::IsHelperText(page) );
+	CHECK( AccessMissionHelper::Readable(page) ==
+		"Mission: Heliarchs Buy Jump Drive Mission. In the file coalition missions.\n"
+		"Starts when you land.\n"
+		"Where it is offered:\n"
+		"Of the government Heliarch.\n"
+		"Needs 3 to 6 free bunks.\n"
+		"Conditions for it to be offered:\n"
+		"One of these:\n"
+		"Level 2, has mission Some Mission done.\n"
+		"Level 2, combat rating at least 5.\n"
+		"Does not have event war.\n"
+		"20 percent chance.\n"
+		"You have the following missions, events and conditions:" );
+	CHECK( AccessMissionHelper::Readable("has \"visited system: Sol\"") == "You have: visited the system Sol." );
+	CHECK( AccessMissionHelper::Readable("Just a normal paragraph.") == "Just a normal paragraph." );
+}
+

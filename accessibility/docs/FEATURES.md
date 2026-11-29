@@ -52,7 +52,10 @@ idle, so it can safely read ship positions.
 - Mission offers announce accept and decline keys.
 - Conversations: new text is read automatically, followed by the responses; Up and Down
   read each response and say if it is unavailable; Page Up and Page Down re-read
-  paragraphs; the review cursor holds the whole conversation and the responses.
+  paragraphs; the review cursor holds the latest text line by line, the whole
+  conversation and the responses.
+- Mission helper plugins: their pages of mission conditions, written in data-file syntax,
+  are put into plain words, one line per condition.
 - Hails: the ship or planet's reply is read whenever it changes.
 
 ## Planets and services

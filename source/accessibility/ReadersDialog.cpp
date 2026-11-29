@@ -22,6 +22,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "AccessFormat.h"
 #include "AccessInspector.h"
 #include "AccessKeys.h"
+#include "AccessMissionHelper.h"
 #include "AccessSpeech.h"
 
 #include "../SDL.h"
@@ -218,6 +219,7 @@ namespace {
 		void OnOpen() override
 		{
 			spoken = 0;
+			batchStart = 0;
 			lastNode = -2;
 			Announce(true);
 		}
@@ -234,7 +236,7 @@ namespace {
 
 		string Summary() override
 		{
-			vector<string> texts = AccessInspector::Texts(conversation);
+			vector<string> texts = ReadableTexts();
 			string text = texts.empty() ? string() : texts.back() + " ";
 			return text + CurrentState();
 		}
@@ -261,7 +263,7 @@ namespace {
 			// Paragraph review (the game uses these keys only with a mouse wheel).
 			if(key == SDLK_PAGEUP || key == SDLK_PAGEDOWN || key == SDLK_HOME || key == SDLK_END)
 			{
-				vector<string> texts = AccessInspector::Texts(conversation);
+				vector<string> texts = ReadableTexts();
 				if(texts.empty())
 					return true;
 				int count = static_cast<int>(texts.size());
@@ -309,8 +311,30 @@ namespace {
 
 		void BuildReview(vector<ReviewGroup> &groups) override
 		{
+			// The text that came with the last response, line by line, first:
+			// long conversations (and the mission helper plugins' pages) do not
+			// have to be read from the beginning.
+			vector<string> texts = ReadableTexts();
+			ReviewGroup latest{"Latest text", {}};
+			for(size_t i = min(batchStart, texts.size()); i < texts.size(); ++i)
+			{
+				size_t start = 0;
+				const string &text = texts[i];
+				while(start < text.size())
+				{
+					size_t end = text.find('\n', start);
+					if(end == string::npos)
+						end = text.size();
+					string line = text.substr(start, end - start);
+					if(line.find_first_not_of(" \t") != string::npos)
+						latest.items.emplace_back(line);
+					start = end + 1;
+				}
+			}
+			if(!latest.items.empty() && batchStart > 0)
+				groups.push_back(std::move(latest));
 			ReviewGroup history{"Conversation text", {}};
-			for(const string &text : AccessInspector::Texts(conversation))
+			for(const string &text : ReadableTexts())
 				history.items.emplace_back(text);
 			groups.push_back(std::move(history));
 			ReviewGroup choices{"Responses", {}};
@@ -322,6 +346,16 @@ namespace {
 		}
 
 	private:
+		// The conversation's paragraphs, with the mission helper plugins'
+		// data-file syntax put into plain words.
+		vector<string> ReadableTexts()
+		{
+			vector<string> texts = AccessInspector::Texts(conversation);
+			for(string &text : texts)
+				text = AccessMissionHelper::Readable(text);
+			return texts;
+		}
+
 		bool IsNameEntry()
 		{
 			return AccessInspector::Node(conversation) >= 0 && AccessInspector::Choices(conversation).empty();
@@ -365,11 +399,13 @@ namespace {
 
 		void Announce(bool force)
 		{
-			vector<string> texts = AccessInspector::Texts(conversation);
+			vector<string> texts = ReadableTexts();
 			int node = AccessInspector::Node(conversation);
 			if(!force && texts.size() == spoken && node == lastNode)
 				return;
 			string text;
+			if(texts.size() > spoken)
+				batchStart = spoken;
 			for(size_t i = spoken; i < texts.size(); ++i)
 				text += texts[i] + "\n";
 			spoken = texts.size();
@@ -381,6 +417,7 @@ namespace {
 	private:
 		ConversationPanel &conversation;
 		size_t spoken = 0;
+		size_t batchStart = 0;
 		int lastNode = -2;
 		int lastChoice = 0;
 		int reviewIndex = -1;
