@@ -77,6 +77,49 @@ namespace {
 	// current pause was made by that.
 	bool arrivalPause = true;
 	bool pausedOnArrival = false;
+	// The route planned on the map: its final system and how many jumps it
+	// had, to say how far along it the player is.
+	const System *routeFinal = nullptr;
+	int routeTotal = 0;
+	const System *routeEnded = nullptr;
+
+	void TrackRoute(PlayerInfo &player)
+	{
+		const vector<const System *> &plan = player.TravelPlan();
+		if(plan.empty())
+		{
+			// Arrived at the end of the route.
+			if(routeFinal && player.GetSystem() == routeFinal)
+				routeEnded = routeFinal;
+			routeFinal = nullptr;
+			routeTotal = 0;
+			return;
+		}
+		int left = static_cast<int>(plan.size());
+		if(plan.front() != routeFinal || left > routeTotal)
+		{
+			routeFinal = plan.front();
+			routeTotal = left;
+		}
+	}
+
+	// "Route to Sol: 2 of 5 jumps done, 3 left".
+	string RouteProgress(PlayerInfo &player)
+	{
+		const vector<const System *> &plan = player.TravelPlan();
+		if(plan.empty())
+			return string();
+		const System *final = plan.front();
+		string text = "Route to " + (player.KnowsName(*final) ? final->DisplayName() : string("an unexplored system"));
+		int left = static_cast<int>(plan.size());
+		int total = final == routeFinal ? max(routeTotal, left) : left;
+		if(total > left)
+			text += ": " + to_string(total - left) + " of " + to_string(total) + " jumps done, "
+				+ to_string(left) + " left";
+		else
+			text += ", " + AccessFormat::Plural(left, "jump");
+		return text;
+	}
 	bool motionAnnouncements = true;
 	// Motion monitor state.
 	string lastCompass;
@@ -900,6 +943,9 @@ void AccessFlight::Step(Engine &engine, const list<ShipEvent> &events, bool isAc
 		lastFlagship = nullptr;
 		return;
 	}
+	TrackRoute(player);
+	if(player.GetSystem() != lastSystem && routeEnded && routeEnded != player.GetSystem())
+		routeEnded = nullptr;
 	bool arrived = lastSystem && lastFlagship == flagship && player.GetSystem() != lastSystem;
 	bool tookOff = wasOnPlanet && !player.GetPlanet() && lastFlagship == flagship;
 	wasOnPlanet = player.GetPlanet();
@@ -1334,7 +1380,7 @@ string AccessFlight::NextStepHint()
 			fuel = " Fuel for 1 jump only: land on an inhabited planet to refuel.";
 	}
 	if(!here.empty())
-		return (plan.empty() ? "End of your route. " : string()) + "Your mission destination "
+		return (plan.empty() ? "End of your route. " : RouteProgress(player) + ". ") + "Your mission destination "
 			+ AccessFormat::List(here) + " is in this system. Press "
 			+ keyName(Command::LAND, "the land key") + " once: the autopilot flies there and lands."
 			+ (plan.empty() ? " Do not press " + keyName(Command::JUMP, "the jump key") + " here." : string())
@@ -1343,10 +1389,23 @@ string AccessFlight::NextStepHint()
 	{
 		const System *next = plan.back();
 		string name = player.KnowsName(*next) ? next->DisplayName() : string("unexplored system");
+		string progress = RouteProgress(player) + ". ";
 		if(flagship && flagship->JumpsRemaining() <= 0)
-			return "Next jump: " + name + ", but you have no fuel left. Land on an inhabited planet here to refuel"
+			return progress + "Next jump: " + name + ", but you have no fuel left. Land on an inhabited planet here to refuel"
 				" first: press " + keyName(Command::LAND, "the land key") + ".";
-		return "Next jump: " + name + ". Press " + keyName(Command::JUMP, "the jump key") + " to jump." + fuel;
+		return progress + "Next jump: " + name + ". Press " + keyName(Command::JUMP, "the jump key") + " to jump."
+			+ fuel;
+	}
+	if(routeEnded == system)
+	{
+		string text = "End of your route, " + (player.KnowsName(*system) ? system->DisplayName() : string("this system"))
+			+ ".";
+		if(player.TravelDestination() && player.TravelDestination()->IsInSystem(system))
+			text += " Your destination " + player.TravelDestination()->DisplayName() + " is here: press "
+				+ keyName(Command::LAND, "the land key") + " once to fly there and land.";
+		else
+			text += " Press " + keyName(Command::LAND, "the land key") + " to choose a planet to land on.";
+		return text + fuel;
 	}
 	if(!fuel.empty())
 		return fuel.substr(1);
@@ -1375,9 +1434,7 @@ string AccessFlight::Destination()
 	const vector<const System *> &plan = player.TravelPlan();
 	if(!plan.empty())
 	{
-		const System *final = plan.front();
-		string finalName = player.KnowsName(*final) ? final->DisplayName() : "an unexplored system";
-		string route = "Route to " + finalName + ", " + AccessFormat::Plural(static_cast<int64_t>(plan.size()), "jump");
+		string route = RouteProgress(player);
 		const System *next = plan.back();
 		route += ". Next: " + (player.KnowsName(*next) ? next->DisplayName() : string("unexplored system"));
 		if(flagship && player.GetSystem() && !player.GetPlanet())
@@ -1411,6 +1468,10 @@ string AccessFlight::Destination()
 			: string("unexplored system")));
 	}
 	string hint = NextStepHint();
+	// The hint starts with the route progress already given above.
+	string progress = RouteProgress(player) + ". ";
+	if(!plan.empty() && hint.compare(0, progress.size(), progress) == 0)
+		hint.erase(0, progress.size());
 	if(parts.empty())
 		return hint.empty() ? "No destination. Open the map to plan a route, or select a landing target." : hint;
 	return AccessFormat::List(parts) + "." + (hint.empty() ? string() : " " + hint);

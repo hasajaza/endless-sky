@@ -30,6 +30,8 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "../Planet.h"
 #include "../PilotProfile.h"
 #include "../PlayerInfo.h"
+#include "../Plugin.h"
+#include "../PluginManager.h"
 #include "../SavedGame.h"
 #include "../Ship.h"
 #include "../SDL.h"
@@ -352,17 +354,63 @@ namespace {
 
 		void BuildReview(vector<ReviewGroup> &groups) override
 		{
+			if(AccessInspector::PreferencesPage(prefs) == 'p')
+			{
+				ReviewGroup plugins{"Installed plugins", {}};
+				for(const auto &it : PluginManager::Get())
+					if(it.second.IsValid())
+						plugins.items.emplace_back(PluginLine(it.second.name));
+				if(plugins.items.empty())
+					plugins.items.emplace_back("No plugins installed.");
+				groups.push_back(std::move(plugins));
+			}
 			AddScreenText(groups);
 		}
 
 	private:
+		// A plugin's name, version and whether it is on, including a change
+		// that waits for the game to restart.
+		static string PluginLine(const string &name)
+		{
+			const Plugin *plugin = PluginManager::Get().Find(name);
+			if(!plugin)
+				return name;
+			string text = plugin->name;
+			if(!plugin->version.empty())
+				text += ", version " + plugin->version;
+			if(plugin->enabled && plugin->currentState)
+				text += ", enabled";
+			else if(plugin->enabled)
+				text += ", enabled now, will be disabled when you restart the game";
+			else if(plugin->currentState)
+				text += ", disabled now, will be enabled when you restart the game";
+			else
+				text += ", disabled";
+			return text;
+		}
+
+		static string PluginCount()
+		{
+			int installed = 0;
+			int enabled = 0;
+			for(const auto &it : PluginManager::Get())
+				if(it.second.IsValid())
+				{
+					++installed;
+					enabled += it.second.enabled;
+				}
+			if(!installed)
+				return "no plugins installed";
+			return AccessFormat::Plural(installed, "plugin") + " installed, " + to_string(enabled) + " enabled";
+		}
+
 		string PageName()
 		{
 			switch(AccessInspector::PreferencesPage(prefs))
 			{
 				case 'c': return "Controls page " + to_string(AccessInspector::ControlsPage(prefs) + 1);
 				case 's': return "Settings page " + to_string(AccessInspector::SettingsPage(prefs) + 1);
-				case 'p': return "Plugins";
+				case 'p': return "Plugins, " + PluginCount();
 				case 'a': return "Audio";
 				default: return "Preferences";
 			}
@@ -389,7 +437,9 @@ namespace {
 			if(page == 'p')
 			{
 				string name = AccessInspector::PreferencesSelectedPlugin(prefs);
-				return line.empty() ? name : line;
+				if(name.empty())
+					return line.empty() ? string("No plugin selected") : line;
+				return PluginLine(name) + ". Enter turns it on or off";
 			}
 			return line.empty() ? AccessInspector::PreferencesSelectedItem(prefs) : line;
 		}

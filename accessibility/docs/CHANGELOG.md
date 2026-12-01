@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.28 (2026-12-01)
+
+- Route progress for any route planned on the map, not only for missions: Control+D and
+  the hint on arrival in each system say "Route to Sol: 2 of 5 jumps done, 3 left", and
+  "End of your route" in the last system, with how to land.
+- Preferences, plugins page: says how many plugins are installed and enabled; each
+  plugin is read with its version and state (enabled, disabled, or enabled or disabled
+  after a restart); Control+Down lists them all.
+
 ## 1.0.27 (2026-11-29)
 
 - Mission helper plugins (base game and Midnight versions): their mission pages,

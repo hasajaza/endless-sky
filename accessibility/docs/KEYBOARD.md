@@ -1,4 +1,4 @@
-# Endless Sky Accessible 1.0.27 - keyboard reference
+# Endless Sky Accessible 1.0.28 - keyboard reference
 
 This reference lists the game's own keys (unchanged) and the extra accessibility keys.
 All game keys are the defaults of Endless Sky 0.11.4. If you have changed a key in
@@ -51,8 +51,11 @@ game starts). Change the help key in "accessibility keys.txt" in that case.
   shields and hull, and every value the game's own target display shows (crew, energy,
   fuel, heat and weapon ranges only if you have the scanners the game requires),
   closing speed, whether it is in your weapons range, and whether it can be boarded.
-- Control+D: destination: landing target, planned route, next jump and its direction,
-  fuel needed for the whole route.
+- Control+D: destination: landing target, planned route with your progress ("Route to
+  Sol: 2 of 5 jumps done, 3 left"), next jump and its direction, fuel needed for the
+  rest of the route. Works for any route planned on the map, with or without missions.
+  On arrival in each system the progress is spoken too, and "End of your route" when
+  you reach the last system.
 - Control+N: planets, stations and stars in this system with landing status,
   bearing and distance.
 - Control+H: hostile ships in sight, nearest first.
@@ -295,4 +298,8 @@ not available there.
 - Preferences: C controls, S settings, P plugins, A audio. Up / Down choose,
   Enter changes (on Controls, then press the new key), X or Delete clears a key,
   N / R change page, B back.
+- Plugins page: opening it says how many plugins are installed and enabled. Up / Down
+  read each plugin's name, version and state (enabled, disabled, or a change waiting
+  for a restart). Enter turns the selected plugin on or off; the game applies it the
+  next time it starts. Control+Down lists all installed plugins with their state.
 - Audio page (added): Up / Down choose a volume, Left / Right change it by 10 percent.
