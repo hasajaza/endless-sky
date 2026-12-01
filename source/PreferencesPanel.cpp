@@ -1542,6 +1542,9 @@ void PreferencesPanel::HandleUp()
 		selectedItem = prefZones.at(selected).Value();
 		break;
 	case 'p':
+		// Accessibility fix: with no plugins installed there is nothing to select.
+		if(pluginZones.empty())
+			break;
 		selectedPlugin = pluginZones.at(selected).Value();
 		RenderPluginDescription(selectedPlugin);
 		ScrollSelectedPlugin();
@@ -1566,6 +1569,9 @@ void PreferencesPanel::HandleDown()
 		selectedItem = prefZones.at(selected).Value();
 		break;
 	case 'p':
+		// Accessibility fix: with no plugins installed there is nothing to select.
+		if(pluginZones.empty())
+			break;
 		selected = min(selected + 1, static_cast<int>(pluginZones.size() - 1));
 		selectedPlugin = pluginZones.at(selected).Value();
 		RenderPluginDescription(selectedPlugin);
@@ -1589,7 +1595,9 @@ void PreferencesPanel::HandleConfirm()
 		HandleSettingsString(selectedItem, Screen::Dimensions() / 2.);
 		break;
 	case 'p':
-		PluginManager::TogglePlugin(selectedPlugin);
+		// Accessibility fix: Enter with no plugin selected would create an empty entry.
+		if(!selectedPlugin.empty())
+			PluginManager::TogglePlugin(selectedPlugin);
 		break;
 	default:
 		break;

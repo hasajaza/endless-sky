@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.29 (2026-12-01)
+
+- Fixed a crash on the plugins page of the preferences when no plugins are installed:
+  pressing Up or Down there crashed the game with "vector::_M_range_check". This is a
+  bug in the base game itself (the Steam version has it too), fixed in this build.
+
 ## 1.0.28 (2026-12-01)
 
 - Route progress for any route planned on the map, not only for missions: Control+D and

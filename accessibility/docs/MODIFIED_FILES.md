@@ -27,6 +27,8 @@ source/endless-sky-accessibility-1.0.16.patch.
 - source/TextArea.h: accessor for the displayed text.
 - source/ConversationPanel.h: accessor for a paragraph's text.
 - source/BookEntry.h: friend AccessInspector, to read the text of logbook entries.
+- source/PreferencesPanel.cpp: Up, Down and Enter on the plugins page no longer crash
+  or create an empty entry when no plugins are installed (a bug in the base game).
 
 ## Panel identification (the game is built without RTTI)
 
