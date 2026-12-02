@@ -20,6 +20,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "../../../../source/accessibility/AccessFormat.h"
 #include "../../../../source/accessibility/AccessMissionHelper.h"
 #include "../../../../source/accessibility/AccessReaders.h"
+#include "../../../../source/SDL.h"
 #include "../../../../source/accessibility/AccessSpeech.h"
 #include "../../../../source/Angle.h"
 #include "../../../../source/Color.h"
@@ -214,5 +215,35 @@ TEST_CASE( "Mission helper pages in plain words", "[accessibility]" ) {
 		"You have the following missions, events and conditions:" );
 	CHECK( AccessMissionHelper::Readable("has \"visited system: Sol\"") == "You have: visited the system Sol." );
 	CHECK( AccessMissionHelper::Readable("Just a normal paragraph.") == "Just a normal paragraph." );
+}
+
+TEST_CASE( "Text field caret editing", "[accessibility]" ) {
+	AccessTextField field;
+	std::string text = "Stra";
+	std::string speech;
+	// Left twice: on "r".
+	CHECK( field.PreKey(SDLK_LEFT, 0, text, speech) );
+	CHECK( speech == "a" );
+	CHECK( field.PreKey(SDLK_LEFT, 0, text, speech) );
+	CHECK( speech == "r" );
+	// The game types "a" at the end; it moves to the caret.
+	std::string before = text;
+	text += "a";
+	CHECK( field.PostKey(before, text) );
+	CHECK( text == "Stara" );
+	// Backspace removes the character before the caret.
+	CHECK( field.PreKey(SDLK_BACKSPACE, 0, text, speech) );
+	CHECK( text == "Stra" );
+	CHECK( speech == "deleted a" );
+	// Delete removes the one at the caret.
+	CHECK( field.PreKey(SDLK_DELETE, 0, text, speech) );
+	CHECK( text == "Sta" );
+	CHECK( field.PreKey(SDLK_HOME, 0, text, speech) );
+	CHECK( speech == "start, cap S" );
+	CHECK( field.PreKey(SDLK_END, 0, text, speech) );
+	// At the end, Backspace is left to the game.
+	CHECK_FALSE( field.PreKey(SDLK_BACKSPACE, 0, text, speech) );
+	CHECK( AccessText::EchoEdit("Sta", "Stxa") == "x" );
+	CHECK( AccessText::EchoEdit("Stxa", "Sta") == "deleted x" );
 }
 

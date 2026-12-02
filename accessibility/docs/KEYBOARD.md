@@ -1,4 +1,4 @@
-# Endless Sky Accessible 1.0.29 - keyboard reference
+# Endless Sky Accessible 1.0.30 - keyboard reference
 
 This reference lists the game's own keys (unchanged) and the extra accessibility keys.
 All game keys are the defaults of Endless Sky 0.11.4. If you have changed a key in
@@ -249,6 +249,12 @@ not available there.
 - Name entry: type, Tab switches first and last name, Enter confirms.
 - Dialogs: Enter or Space presses the selected button. Tab, Left and Right choose a
   button. Escape cancels. Mission offers: A accept, D decline. M shows the map.
+- Text fields (name entry, and dialogs with a text field such as naming or renaming a
+  ship, or entering an amount), added by the mod: Left / Right move the cursor through
+  the text and say the character there; Home / End go to the start / end (End reads the
+  whole text). Typing inserts at the cursor. Backspace deletes the character before the
+  cursor, Delete the one at it. In these dialogs Tab chooses the button (Left / Right
+  now edit the text), and Enter presses it.
 
 ### Boarding
 

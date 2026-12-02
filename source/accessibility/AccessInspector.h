@@ -167,6 +167,11 @@ public:
 		return p.conversation.ChoiceIsActive(p.node, p.MapChoice(index));
 	}
 	static const std::string &FirstName(const ConversationPanel &p) { return p.firstName; }
+	// Change the first (0) or last (1) name being entered.
+	static void SetName(ConversationPanel &p, int which, const std::string &value)
+	{
+		(which ? p.lastName : p.firstName) = value;
+	}
 	static const std::string &LastName(const ConversationPanel &p) { return p.lastName; }
 	static int NameChoice(const ConversationPanel &p) { return p.choice; }
 

@@ -82,9 +82,19 @@ namespace {
 		{
 			vector<string> keys;
 			if(AccessInspector::AcceptsInput(dialog))
-				keys.push_back("Type to enter text; Backspace deletes");
-			keys.push_back("Enter or Space presses the selected button");
-			keys.push_back("Tab, Left and Right arrows choose a button");
+			{
+				keys.push_back("Type to enter text; Backspace deletes the character before the cursor, "
+					"Delete the one at it");
+				keys.push_back("Left and Right arrows move through the text, Home and End go to its start "
+					"and end");
+				keys.push_back("Enter presses the selected button");
+				keys.push_back("Tab chooses a button");
+			}
+			else
+			{
+				keys.push_back("Enter or Space presses the selected button");
+				keys.push_back("Tab, Left and Right arrows choose a button");
+			}
 			if(AccessInspector::IsMission(dialog))
 				keys.push_back("A accepts, D declines");
 			if(AccessInspector::CanCancel(dialog))
@@ -99,11 +109,29 @@ namespace {
 		{
 			before = AccessInspector::Input(dialog);
 			lastActive = AccessInspector::ActiveButton(dialog);
+			if(AccessInspector::AcceptsInput(dialog))
+			{
+				string text = before;
+				string speech;
+				if(field.PreKey(key, mod, text, speech))
+				{
+					if(text != before)
+						AccessInspector::SetInput(dialog, text);
+					Say(speech);
+					return true;
+				}
+			}
 			return false;
 		}
 
 		void PostKey(int32_t key, uint16_t mod) override
 		{
+			if(AccessInspector::AcceptsInput(dialog))
+			{
+				string text = AccessInspector::Input(dialog);
+				if(field.PostKey(before, text))
+					AccessInspector::SetInput(dialog, text);
+			}
 			const string &after = AccessInspector::Input(dialog);
 			if(AccessInspector::AcceptsInput(dialog) && after != before)
 			{
@@ -206,6 +234,7 @@ namespace {
 		DialogPanel &dialog;
 		string before;
 		int lastActive = 1;
+		AccessTextField field;
 	};
 
 
@@ -244,7 +273,9 @@ namespace {
 		vector<string> Keys() override
 		{
 			if(IsNameEntry())
-				return {"Type your name", "Tab switches between first and last name", "Enter confirms"};
+				return {"Type your name", "Left and Right arrows move through it, Home and End go to its start "
+					"and end", "Backspace deletes the character before the cursor, Delete the one at it",
+					"Tab switches between first and last name", "Enter confirms"};
 			if(AccessInspector::Node(conversation) < 0)
 				return {"Enter or D closes the conversation"};
 			return {"Up and Down arrows choose a response", "Enter or the number keys 1 to 9 select it",
@@ -258,6 +289,20 @@ namespace {
 			{
 				nameBefore = CurrentName();
 				fieldBefore = AccessInspector::NameChoice(conversation);
+				if(fieldBefore != fieldShown)
+				{
+					nameField.Reset();
+					fieldShown = fieldBefore;
+				}
+				string text = nameBefore;
+				string speech;
+				if(nameField.PreKey(key, mod, text, speech))
+				{
+					if(text != nameBefore)
+						AccessInspector::SetName(conversation, fieldBefore, text);
+					Say(speech);
+					return true;
+				}
 				return false;
 			}
 			// Paragraph review (the game uses these keys only with a mouse wheel).
@@ -290,6 +335,8 @@ namespace {
 			if(IsNameEntry())
 			{
 				string after = CurrentName();
+				if(AccessInspector::NameChoice(conversation) == fieldBefore && nameField.PostKey(nameBefore, after))
+					AccessInspector::SetName(conversation, fieldBefore, after);
 				if(AccessInspector::NameChoice(conversation) != fieldBefore)
 					Say(FieldName() + ", " + (after.empty() ? string("blank") : after));
 				else if(after != nameBefore)
@@ -423,6 +470,8 @@ namespace {
 		int reviewIndex = -1;
 		string nameBefore;
 		int fieldBefore = 0;
+		int fieldShown = -1;
+		AccessTextField nameField;
 	};
 
 

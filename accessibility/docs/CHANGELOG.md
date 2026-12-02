@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.0.30 (2026-12-02)
+
+- Text fields can be edited: in name entry and in dialogs with a text field (naming a
+  ship, renaming, amounts), Left / Right move a cursor through the text, Home / End go
+  to its start / end, typing inserts at the cursor, Backspace and Delete remove the
+  character before / at it. The game itself can only add or delete at the end. In these
+  dialogs Tab chooses the buttons.
+- Plugins page: a plugin without a version number now says "no version number given"
+  instead of saying nothing about it.
+
 ## 1.0.29 (2026-12-01)
 
 - Fixed a crash on the plugins page of the preferences when no plugins are installed:

@@ -376,8 +376,7 @@ namespace {
 			if(!plugin)
 				return name;
 			string text = plugin->name;
-			if(!plugin->version.empty())
-				text += ", version " + plugin->version;
+			text += plugin->version.empty() ? ", no version number given" : ", version " + plugin->version;
 			if(plugin->enabled && plugin->currentState)
 				text += ", enabled";
 			else if(plugin->enabled)
