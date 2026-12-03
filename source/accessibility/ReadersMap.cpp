@@ -288,6 +288,8 @@ namespace {
 				"Enter plans a route to the chosen destination; then close the map and press the jump key",
 				"Up and Down choose a trade good, such as Food or Medical; after that, Left and Right also say "
 					"its price in each system, to find where to buy cheap and sell high",
+				"R sorts the destinations by the chosen trade good's price: cheapest first, most expensive "
+					"first, or back to nearest first",
 				"Tab or the jump key add the next hyperspace link to your route; hold Shift to extend the route",
 				"Backspace or Delete removes the last jump of the route",
 				"F finds a system or planet by name",
@@ -305,6 +307,11 @@ namespace {
 		{
 			if(mod & (KMOD_CTRL | KMOD_ALT | KMOD_GUI | KMOD_SHIFT))
 				return false;
+			if(key == 'r' && panel.AccessibilityId() == "MapDetailPanel")
+			{
+				Say(CycleSort());
+				return true;
+			}
 			if(key == SDLK_LEFT || key == SDLK_RIGHT)
 			{
 				BuildDestinations();
@@ -363,6 +370,12 @@ namespace {
 			else if(key == SDLK_UP || key == SDLK_DOWN)
 				Later(1, [this]()
 				{
+					// Another trade good: the price order must be made again.
+					if(sortMode)
+					{
+						destinations.clear();
+						destinationIndex = -1;
+					}
 					string id = panel.AccessibilityId();
 					if(id == "MapDetailPanel" && AccessInspector::PlanetViewSelected(static_cast<MapDetailPanel &>(panel)))
 						Say(PlanetCard());
@@ -465,12 +478,67 @@ namespace {
 		}
 
 	private:
-		// Mission destinations first, then reachable known systems by distance.
+		// The chosen trade good, or an empty string.
+		string TradeGood()
+		{
+			int commodity = AccessInspector::Commodity(map);
+			const vector<Trade::Commodity> &commodities = GameData::Commodities();
+			if(commodity < 0 || commodity >= static_cast<int>(commodities.size()))
+				return string();
+			return commodities[static_cast<size_t>(commodity)].name;
+		}
+
+		// R: nearest first, cheapest first, most expensive first.
+		string CycleSort()
+		{
+			string good = TradeGood();
+			if(good.empty())
+				return "First choose a trade good with Up and Down; then R sorts the systems by its price.";
+			sortMode = (sortMode + 1) % 3;
+			destinations.clear();
+			destinationIndex = -1;
+			BuildDestinations();
+			string text = sortMode == 0 ? "Nearest first: mission destinations, then reachable systems."
+				: string(sortMode == 1 ? "Cheapest " : "Most expensive ") + good + " first, "
+					+ AccessFormat::Plural(static_cast<int64_t>(destinations.size()), "system")
+					+ " with a known price.";
+			return text + " Left and Right go through them.";
+		}
+
+		// Mission destinations first, then reachable known systems by distance;
+		// or, sorted by price, the known markets of the chosen trade good.
 		void BuildDestinations()
 		{
 			if(!destinations.empty())
 				return;
 			PlayerInfo &player = Player();
+			string good = sortMode ? TradeGood() : string();
+			if(!good.empty())
+			{
+				vector<const System *> markets;
+				for(const auto &it : GameData::Systems())
+				{
+					const System &system = it.second;
+					if(system.IsValid() && !system.Inaccessible() && player.CanView(system) && HasMarket(&system)
+							&& system.Trade(good))
+						markets.push_back(&system);
+				}
+				bool cheapest = sortMode == 1;
+				const DistanceMap &distance = AccessInspector::Distances(map);
+				sort(markets.begin(), markets.end(), [&](const System *a, const System *b)
+				{
+					int pa = a->Trade(good);
+					int pb = b->Trade(good);
+					if(pa != pb)
+						return cheapest ? pa < pb : pa > pb;
+					int da = a == player.GetSystem() ? 0 : distance.HasRoute(*a) ? distance.Days(*a) : 9999;
+					int db = b == player.GetSystem() ? 0 : distance.HasRoute(*b) ? distance.Days(*b) : 9999;
+					return da != db ? da < db : SystemName(a) < SystemName(b);
+				});
+				for(const System *system : markets)
+					destinations.emplace_back(system, string());
+				return;
+			}
 			set<const System *> added;
 			for(const auto &it : MissionSystems())
 				if(added.insert(it.first).second)
@@ -668,6 +736,9 @@ namespace {
 		MapPanel &map;
 		vector<pair<const System *, string>> destinations;
 		int destinationIndex = -1;
+		// Order of the destinations: 0 nearest first, 1 cheapest first, 2 most
+		// expensive first (by the price of the chosen trade good).
+		int sortMode = 0;
 	};
 
 

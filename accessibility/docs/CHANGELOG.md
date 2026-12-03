@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.31 (2026-12-03)
+
+- Galaxy map: R sorts the destinations by the price of the chosen trade good, cheapest
+  first, then most expensive first, then back to nearest first. Only systems with a
+  known price are listed while sorting by price.
+
 ## 1.0.30 (2026-12-02)
 
 - Text fields can be edited: in name entry and in dialogs with a text field (naming a

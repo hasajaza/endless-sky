@@ -1,4 +1,4 @@
-# Endless Sky Accessible 1.0.30 - keyboard reference
+# Endless Sky Accessible 1.0.31 - keyboard reference
 
 This reference lists the game's own keys (unchanged) and the extra accessibility keys.
 All game keys are the defaults of Endless Sky 0.11.4. If you have changed a key in
@@ -226,6 +226,11 @@ not available there.
   After that, Left and Right also say its price in each system you know, to find where
   to buy cheap and sell high. (With a planet card selected, Up / Down move between the
   planets instead.)
+- R (mod key, after choosing a trade good): sort the destinations by its price. First
+  press: cheapest first; second: most expensive first; third: back to nearest first.
+  Sorted by price, Left and Right go only through systems whose price you know (visited
+  or mapped, with a market), with equal prices nearest first. Choosing another trade
+  good keeps the sort order and sorts by the new good.
 - C: send escorts to the selected system.
 - P, T, S, O, I: ports, stars, shipyards, outfitters and missions modes.
 - In the outfitter (O) and shipyard (S) maps: Up / Down choose an outfit or ship model
