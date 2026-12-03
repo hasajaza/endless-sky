@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.33 (2026-12-03)
+
+- The speech log also records every key press (not spoken): the key, the screen it
+  went to, and whether the mod or the game handled it, to make bug reports easier.
+
 ## 1.0.32 (2026-12-03)
 
 - The startup announcement says the mod's version ("Endless Sky with accessibility

@@ -649,3 +649,10 @@ string AccessSpeech::Clean(const string &text)
 	}
 	return result;
 }
+
+
+
+void AccessSpeech::LogOnly(const string &tag, const string &text)
+{
+	WriteLog(tag, text);
+}

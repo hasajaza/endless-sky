@@ -56,6 +56,9 @@ public:
 
 	// Repeat the last thing said (that was not itself a history review).
 	static void RepeatLast();
+	// Write a line to the speech log without speaking it (key presses, for
+	// bug reports).
+	static void LogOnly(const std::string &tag, const std::string &text);
 	// Move through the speech history. Negative values go back in time.
 	static void ReviewHistory(int direction);
 	static std::vector<std::string> History();

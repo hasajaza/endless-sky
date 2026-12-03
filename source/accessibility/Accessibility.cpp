@@ -50,7 +50,7 @@ using namespace std;
 
 namespace {
 	// Keep in step with the release number in accessibility/docs/CHANGELOG.md.
-	constexpr const char *ACCESS_VERSION = "1.0.32";
+	constexpr const char *ACCESS_VERSION = "1.0.33";
 }
 
 namespace {
@@ -1023,6 +1023,23 @@ bool Accessibility::HandleEvent(const SDL_Event &event)
 #endif
 	keyPanel = AccessContext::TopPanel();
 
+	// Every key press goes into the speech log (not spoken), with the screen it
+	// went to and who handled it, so a bug report shows what happened.
+	auto logKey = [&](const string &result)
+	{
+		string name;
+		if(mod & KMOD_CTRL)
+			name += "Control+";
+		if(mod & KMOD_SHIFT)
+			name += "Shift+";
+		if(mod & KMOD_ALT)
+			name += "Alt+";
+		name += SDL_GetKeyName(key);
+		Panel *top = AccessContext::TopPanel();
+		AccessSpeech::LogOnly("[key]", name + " (code " + to_string(key) + ", modifiers " + to_string(mod) + ") on "
+			+ (top ? top->AccessibilityId() : "no screen") + ": " + result);
+	};
+
 	AccessAction action = AccessKeys::Match(key, mod);
 	{
 		AccessReader *top = ReaderFor(AccessContext::TopPanel());
@@ -1045,13 +1062,21 @@ bool Accessibility::HandleEvent(const SDL_Event &event)
 			|| action == AccessAction::HISTORY_BACK || action == AccessAction::HISTORY_FORWARD;
 		if(event.key.repeat && !isMovement)
 			return true;
+		if(!event.key.repeat)
+			logKey("accessibility key");
 		HandleAction(action);
 		return true;
 	}
 
 	AccessReader *reader = ReaderFor(AccessContext::TopPanel());
 	if(reader && reader->PreKey(key, mod))
+	{
+		if(!event.key.repeat)
+			logKey("handled by the screen reader");
 		return true;
+	}
+	if(!event.key.repeat)
+		logKey(reader ? "passed to the game" : "passed to the game, no reader");
 	return false;
 }
 
