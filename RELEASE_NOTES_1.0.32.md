@@ -1,10 +1,10 @@
-Endless Sky Accessible 1.0.31, for Endless Sky 0.11.4 on Windows 10 and 11.
+Endless Sky Accessible 1.0.32, for Endless Sky 0.11.4 on Windows 10 and 11.
 
 Unofficial screen reader accessibility mod. Not made or endorsed by the Endless Sky developers. Developed with AI assistance (Claude, by Anthropic).
 
 Requirements: Endless Sky 0.11.4 (free), from Steam or the official GitHub download (EndlessSky-win64-v0.11.4.zip), and a screen reader (NVDA or JAWS) or Windows speech.
 
-Install: download EndlessSky_Access_1.0.31.zip below, extract it, run Install.bat, then start "Endless Sky Accessible" from the desktop shortcut. Start with docs/GETTING_STARTED.txt.
+Install: download EndlessSky_Access_1.0.32.zip below, extract it, run Install.bat, then start "Endless Sky Accessible" from the desktop shortcut. Start with docs/GETTING_STARTED.txt.
 
 Highlights:
 - Every screen spoken, with F2 describing the screen and reading its keys one at a time.
@@ -13,6 +13,7 @@ Highlights:
 - Shipyard and outfitter: Space reads values one at a time with comparison, A reads all.
 - Warnings for jumps without a route and for low fuel; ship chatter can be muted (Control+F9).
 - Fleet formations: Shift+G speaks each formation and its shape; Control+F gives each escort's formation.
+- The startup announcement says the mod version.
 - Galaxy map: R sorts systems by the chosen trade good's price (cheapest or most expensive first).
 - Text fields can be edited with Left, Right, Home, End, Backspace and Delete (names, ship names, amounts).
 - Fixed a crash on the preferences plugins page when no plugins are installed.
