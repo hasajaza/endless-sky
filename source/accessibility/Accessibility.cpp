@@ -49,6 +49,11 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 using namespace std;
 
 namespace {
+	// Keep in step with the release number in accessibility/docs/CHANGELOG.md.
+	constexpr const char *ACCESS_VERSION = "1.0.32";
+}
+
+namespace {
 	PlayerInfo *player = nullptr;
 	UI *menuUI = nullptr;
 	UI *gameUI = nullptr;
@@ -957,7 +962,8 @@ void Accessibility::Init(PlayerInfo &playerInfo, UI &menuPanels, UI &gamePanels)
 	AccessAudio::Init();
 	initialized = true;
 
-	AccessSpeech::Say("Endless Sky with accessibility. Loading. Press "
+	// The mod's version, so players and bug reports can tell which one runs.
+	AccessSpeech::Say("Endless Sky with accessibility " + string(ACCESS_VERSION) + ". Loading. Press "
 		+ AccessKeys::KeyName(AccessAction::CONTEXT_HELP) + " at any time for help.", SpeechPriority::IMPORTANT);
 	for(const string &conflict : AccessKeys::Conflicts())
 		AccessSpeech::Say(conflict, SpeechPriority::IMPORTANT);

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.32 (2026-12-03)
+
+- The startup announcement says the mod's version ("Endless Sky with accessibility
+  1.0.32"), and it is in the speech log, so it is easy to check which version runs.
+
 ## 1.0.31 (2026-12-03)
 
 - Galaxy map: R sorts the destinations by the price of the chosen trade good, cheapest
