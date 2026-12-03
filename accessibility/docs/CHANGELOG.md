@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.34 (2026-12-03)
+
+- Fixed: R on the galaxy map did nothing in the Windows version. The check for the map
+  screen compared two text pointers instead of two texts, which happened to work in
+  the Linux test build but not on Windows.
+
 ## 1.0.33 (2026-12-03)
 
 - The speech log also records every key press (not spoken): the key, the screen it

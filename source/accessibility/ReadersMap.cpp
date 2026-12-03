@@ -307,7 +307,7 @@ namespace {
 		{
 			if(mod & (KMOD_CTRL | KMOD_ALT | KMOD_GUI | KMOD_SHIFT))
 				return false;
-			if(key == 'r' && panel.AccessibilityId() == "MapDetailPanel")
+			if(key == 'r' && string(panel.AccessibilityId()) == "MapDetailPanel")
 			{
 				Say(CycleSort());
 				return true;
