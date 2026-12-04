@@ -298,7 +298,8 @@ namespace {
 				"C sends your escorts to the selected system",
 				"P ports, T stars, S shipyards, O outfitters and I missions map modes",
 				"In the shipyard and outfitter maps, Up and Down choose a ship or outfit and say where it is "
-					"sold, nearest first",
+					"sold, nearest first; then Left and Right go only through the systems that sell it and that "
+					"you can plan a route to, and R sorts them nearest or farthest first",
 				"Plus and minus zoom, M, D or Escape close the map"};
 			return keys;
 		}
@@ -312,12 +313,26 @@ namespace {
 				Say(CycleSort());
 				return true;
 			}
+			if(key == 'r' && IsSalesMap())
+			{
+				Say(CycleSalesSort());
+				return true;
+			}
 			if(key == SDLK_LEFT || key == SDLK_RIGHT)
 			{
+				// In the outfitter and shipyard maps the list follows the chosen item.
+				if(IsSalesMap() && SalesItemPointer() != builtFor)
+				{
+					destinations.clear();
+					destinationIndex = -1;
+				}
 				BuildDestinations();
 				if(destinations.empty())
 				{
-					Say("No known systems to travel to.");
+					if(IsSalesMap() && SalesItemPointer())
+						Say("No system that you can plan a route to sells " + SalesItemName() + ".");
+					else
+						Say("No known systems to travel to.");
 					return true;
 				}
 				// No wrapping: Left at the first destination and Right at the
@@ -507,11 +522,88 @@ namespace {
 
 		// Mission destinations first, then reachable known systems by distance;
 		// or, sorted by price, the known markets of the chosen trade good.
+		bool IsSalesMap()
+		{
+			string id = panel.AccessibilityId();
+			return id == "MapOutfitterPanel" || id == "MapShipyardPanel";
+		}
+
+		// The outfit or ship model chosen in the outfitter or shipyard map.
+		const void *SalesItemPointer()
+		{
+			string id = panel.AccessibilityId();
+			if(id == "MapOutfitterPanel")
+				return AccessInspector::MapOutfit(static_cast<MapOutfitterPanel &>(panel));
+			if(id == "MapShipyardPanel")
+				return AccessInspector::MapShipModel(static_cast<MapShipyardPanel &>(panel));
+			return nullptr;
+		}
+
+		string SalesItemName()
+		{
+			string id = panel.AccessibilityId();
+			if(id == "MapOutfitterPanel")
+			{
+				const Outfit *outfit = AccessInspector::MapOutfit(static_cast<MapOutfitterPanel &>(panel));
+				return outfit ? outfit->DisplayName() : string();
+			}
+			if(id == "MapShipyardPanel")
+			{
+				const Ship *ship = AccessInspector::MapShipModel(static_cast<MapShipyardPanel &>(panel));
+				return ship ? ship->DisplayModelName() : string();
+			}
+			return string();
+		}
+
+		// R in the outfitter and shipyard maps: nearest or farthest seller first.
+		string CycleSalesSort()
+		{
+			if(!SalesItemPointer())
+				return "First choose an item with Up and Down; then R sorts the systems that sell it.";
+			sortMode = sortMode ? 0 : 1;
+			destinations.clear();
+			destinationIndex = -1;
+			BuildDestinations();
+			return string(sortMode ? "Farthest first: " : "Nearest first: ")
+				+ AccessFormat::Plural(static_cast<int64_t>(destinations.size()), "system") + " you can reach sell "
+				+ SalesItemName() + ". Left and Right go through them.";
+		}
+
 		void BuildDestinations()
 		{
 			if(!destinations.empty())
 				return;
 			PlayerInfo &player = Player();
+			// Outfitter and shipyard maps: only the systems that sell the chosen
+			// item and that a route can be planned to.
+			if(IsSalesMap() && SalesItemPointer())
+			{
+				builtFor = SalesItemPointer();
+				const DistanceMap &distance = AccessInspector::Distances(map);
+				vector<pair<int, const System *>> sellers;
+				for(const auto &it : GameData::Systems())
+				{
+					const System &system = it.second;
+					if(!system.IsValid() || system.Inaccessible() || !player.CanView(system))
+						continue;
+					if(AccessInspector::SystemValue(map, &system) != 1.)
+						continue;
+					if(&system == player.GetSystem())
+						sellers.emplace_back(0, &system);
+					else if(distance.HasRoute(system))
+						sellers.emplace_back(distance.Days(system), &system);
+				}
+				bool farthest = sortMode == 1;
+				sort(sellers.begin(), sellers.end(), [farthest](const auto &a, const auto &b)
+				{
+					if(a.first != b.first)
+						return farthest ? a.first > b.first : a.first < b.first;
+					return a.second->DisplayName() < b.second->DisplayName();
+				});
+				for(const auto &it : sellers)
+					destinations.emplace_back(it.second, string());
+				return;
+			}
 			string good = sortMode ? TradeGood() : string();
 			if(!good.empty())
 			{
@@ -692,7 +784,7 @@ namespace {
 					+ AccessFormat::List(places);
 				if(sold.size() > 5)
 					text += ", and " + to_string(sold.size() - 5) + " more";
-				text += ".";
+				text += ". Left and Right go through the ones you can reach.";
 			}
 			if(!stored.empty())
 				text += string(outfits ? " In your storage in: " : " You have one parked in: ")
@@ -737,8 +829,11 @@ namespace {
 		vector<pair<const System *, string>> destinations;
 		int destinationIndex = -1;
 		// Order of the destinations: 0 nearest first, 1 cheapest first, 2 most
-		// expensive first (by the price of the chosen trade good).
+		// expensive first (by the price of the chosen trade good). In the
+		// outfitter and shipyard maps: 0 nearest first, 1 farthest first.
 		int sortMode = 0;
+		// The item the outfitter or shipyard map destinations were made for.
+		const void *builtFor = nullptr;
 	};
 
 

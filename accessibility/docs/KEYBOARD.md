@@ -1,4 +1,4 @@
-# Endless Sky Accessible 1.0.34 - keyboard reference
+# Endless Sky Accessible 1.0.35 - keyboard reference
 
 This reference lists the game's own keys (unchanged) and the extra accessibility keys.
 All game keys are the defaults of Endless Sky 0.11.4. If you have changed a key in
@@ -235,7 +235,9 @@ not available there.
 - P, T, S, O, I: ports, stars, shipyards, outfitters and missions modes.
 - In the outfitter (O) and shipyard (S) maps: Up / Down choose an outfit or ship model
   and say its price and the known systems that sell it, nearest first (and where you
-  have one stored or parked). Left / Right then say for each system whether it sells it.
+  have one stored or parked). Left / Right then go only through the systems that sell
+  it and that you can plan a route to, nearest first; Enter plans the route there. R
+  switches between nearest first and farthest first.
 - M, D or Escape: close.
 
 ### Conversations and dialogs

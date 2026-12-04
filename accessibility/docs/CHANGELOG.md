@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.35 (2026-12-04)
+
+- Outfitter and shipyard maps: with an outfit or ship model chosen, Left and Right go
+  only through the systems that sell it and that you can plan a route to, nearest
+  first, and R switches to farthest first and back. Enter plans the route as before.
+
 ## 1.0.34 (2026-12-03)
 
 - Fixed: R on the galaxy map did nothing in the Windows version. The check for the map
