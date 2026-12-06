@@ -32,10 +32,15 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "../DataWriter.h"
 #include "../Engine.h"
 #include "../Files.h"
+#include "../GameData.h"
+#include "../Government.h"
 #include "../MainPanel.h"
 #include "../Panel.h"
+#include "../Planet.h"
 #include "../PlayerInfo.h"
 #include "../SDL.h"
+#include "../StellarObject.h"
+#include "../System.h"
 #include "../UI.h"
 
 #include <algorithm>
@@ -45,12 +50,13 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include <deque>
 #include <map>
 #include <mutex>
+#include <set>
 
 using namespace std;
 
 namespace {
 	// Keep in step with the release number in accessibility/docs/CHANGELOG.md.
-	constexpr const char *ACCESS_VERSION = "1.0.35";
+	constexpr const char *ACCESS_VERSION = "1.0.36";
 }
 
 namespace {
@@ -251,6 +257,83 @@ namespace {
 			if(!part.empty())
 				result += AccessFormat::TrimPeriod(part) + ". ";
 		return result;
+	}
+
+	// Reputation with each government the player knows of: those of the
+	// systems seen on the map and of the planets in them. Loaded into the
+	// review list.
+	string Reputations()
+	{
+		PlayerInfo &player = AccessContext::Player();
+		if(!player.IsLoaded())
+			return "No pilot loaded.";
+		set<const Government *> known;
+		for(const auto &it : GameData::Systems())
+		{
+			const System &system = it.second;
+			if(!system.IsValid() || !player.HasSeen(system))
+				continue;
+			if(system.GetGovernment())
+				known.insert(system.GetGovernment());
+			if(!player.CanView(system))
+				continue;
+			for(const StellarObject &object : system.Objects())
+				if(object.HasValidPlanet() && object.GetPlanet()->GetGovernment())
+					known.insert(object.GetPlanet()->GetGovernment());
+		}
+		struct Entry { double value; string text; };
+		vector<Entry> hostile;
+		vector<Entry> friendly;
+		vector<Entry> neutral;
+		for(const Government *government : known)
+		{
+			if(government->IsPlayer() || government->DisplayName().empty())
+				continue;
+			double value = government->Reputation();
+			char number[32];
+			if(fabs(value) >= 10. || value == round(value))
+				snprintf(number, sizeof(number), "%.0f", value);
+			else
+				snprintf(number, sizeof(number), "%.1f", value);
+			Entry entry{value, government->DisplayName() + ": " + number};
+			if(government->IsEnemy())
+				hostile.push_back(entry);
+			else if(value > 0.)
+				friendly.push_back(entry);
+			else
+				neutral.push_back(entry);
+		}
+		if(hostile.empty() && friendly.empty() && neutral.empty())
+			return "No known governments yet.";
+		auto byValue = [](vector<Entry> &entries, bool highFirst)
+		{
+			sort(entries.begin(), entries.end(), [highFirst](const Entry &a, const Entry &b)
+			{
+				return a.value != b.value ? (highFirst ? a.value > b.value : a.value < b.value) : a.text < b.text;
+			});
+		};
+		byValue(hostile, false);
+		byValue(friendly, true);
+		byValue(neutral, true);
+		vector<ReviewGroup> groups;
+		auto addGroup = [&groups](const string &title, const vector<Entry> &entries)
+		{
+			if(entries.empty())
+				return;
+			ReviewGroup group{title, {}};
+			for(const Entry &entry : entries)
+				group.items.emplace_back(entry.text);
+			groups.push_back(std::move(group));
+		};
+		addGroup("Hostile to you", hostile);
+		addGroup("Friendly", friendly);
+		addGroup("Neutral", neutral);
+		AccessContext::LoadReview("Reputations", std::move(groups));
+		string text = "Reputations: " + to_string(hostile.size()) + " hostile, " + to_string(friendly.size())
+			+ " friendly, " + to_string(neutral.size()) + " neutral.";
+		if(!hostile.empty())
+			text += " Hostile: " + hostile.front().text + (hostile.size() > 1 ? " and others." : ".");
+		return text + " " + AccessKeys::KeyName(AccessAction::REVIEW_NEXT) + " reads them one by one.";
 	}
 
 	string ContextHelp(int step)
@@ -612,6 +695,9 @@ namespace {
 				break;
 			case AccessAction::CONTEXT_HELP_PREVIOUS:
 				AccessSpeech::Say(ContextHelp(-1), SpeechPriority::REQUESTED);
+				break;
+			case AccessAction::REPUTATIONS:
+				AccessSpeech::Say(Reputations(), SpeechPriority::REQUESTED);
 				break;
 			case AccessAction::KEY_REFERENCE:
 				AccessContext::LoadReview("Key reference", KeyReference());

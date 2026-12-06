@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.36 (2026-12-06)
+
+- Control+Shift+R: your reputation with each government you know (those of the systems
+  seen on the map and their planets), grouped as hostile, friendly and neutral, with the
+  number, in the review list. Works landed and in space.
+
 ## 1.0.35 (2026-12-04)
 
 - Outfitter and shipyard maps: with an outfit or ship model chosen, Left and Right go

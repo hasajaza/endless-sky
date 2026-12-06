@@ -1,4 +1,4 @@
-# Endless Sky Accessible 1.0.35 - keyboard reference
+# Endless Sky Accessible 1.0.36 - keyboard reference
 
 This reference lists the game's own keys (unchanged) and the extra accessibility keys.
 All game keys are the defaults of Endless Sky 0.11.4. If you have changed a key in
@@ -51,6 +51,11 @@ game starts). Change the help key in "accessibility keys.txt" in that case.
   shields and hull, and every value the game's own target display shows (crew, energy,
   fuel, heat and weapon ranges only if you have the scanners the game requires),
   closing speed, whether it is in your weapons range, and whether it can be boarded.
+- Control+Shift+R: reputations. Says how many governments are hostile, friendly and
+  neutral to you, and loads the list into the review: Control+Down reads each
+  government with its reputation number, hostile ones first (lowest first), then
+  friendly (highest first), then neutral. It lists the governments of every system you
+  have seen on the map and of the planets in them. Works landed and in space.
 - Control+D: destination: landing target, planned route with your progress ("Route to
   Sol: 2 of 5 jumps done, 3 left"), next jump and its direction, fuel needed for the
   rest of the route. Works for any route planned on the map, with or without missions.
