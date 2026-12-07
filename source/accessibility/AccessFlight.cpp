@@ -1723,9 +1723,9 @@ string AccessFlight::Cargo()
 		parts.push_back("carrying " + AccessFormat::List(items));
 	if(cargo.Passengers())
 		parts.push_back(AccessFormat::Plural(cargo.Passengers(), "passenger") + ", "
-			+ AccessFormat::Integer(cargo.BunksFree()) + " bunks free");
+			+ AccessFormat::Plural(cargo.BunksFree(), "bunk") + " free");
 	else
-		parts.push_back(AccessFormat::Integer(cargo.BunksFree()) + " bunks free");
+		parts.push_back(AccessFormat::Plural(cargo.BunksFree(), "bunk") + " free");
 	return AccessFormat::List(parts) + ".";
 }
 
@@ -1843,6 +1843,42 @@ namespace {
 
 
 
+// How a mission's destination lies compared with the player's other active
+// missions: the same system, or on the way to one of them.
+string AccessFlight::RouteRelation(const Mission &mission)
+{
+	PlayerInfo &player = Player();
+	const System *here = player.GetSystem();
+	const System *target = mission.Destination() ? mission.Destination()->GetSystem() : nullptr;
+	if(!here || !target || target == here)
+		return string();
+	DistanceMap distance(player, here);
+	if(!distance.HasRoute(*target))
+		return string();
+	vector<string> phrases;
+	set<const System *> said;
+	for(const Mission &other : player.Missions())
+	{
+		if(&other == &mission || !other.IsVisible() || !other.Destination())
+			continue;
+		const System *system = other.Destination()->GetSystem();
+		if(!system || system == here || !said.insert(system).second || phrases.size() >= 2)
+			continue;
+		string otherName = other.DisplayName();
+		if(system == target)
+			phrases.push_back("same system as your mission " + otherName);
+		else if(distance.HasRoute(*system))
+		{
+			vector<const System *> toOther = distance.Plan(*system);
+			if(find(toOther.begin(), toOther.end(), target) != toOther.end())
+				phrases.push_back("on the way to " + system->DisplayName() + ", for your mission " + otherName);
+		}
+	}
+	return AccessFormat::List(phrases);
+}
+
+
+
 string AccessFlight::MissionSummary(const Mission &mission, bool accepted)
 {
 	PlayerInfo &player = Player();
@@ -1856,6 +1892,9 @@ string AccessFlight::MissionSummary(const Mission &mission, bool accepted)
 		string travel = TravelTo(destination, distance, here);
 		if(!travel.empty())
 			where += ", " + travel;
+		string relation = RouteRelation(mission);
+		if(!relation.empty())
+			where += ", " + relation;
 		parts.push_back(where);
 	}
 	// Each stopover and waypoint still to visit, with where it is.

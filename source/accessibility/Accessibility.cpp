@@ -56,7 +56,7 @@ using namespace std;
 
 namespace {
 	// Keep in step with the release number in accessibility/docs/CHANGELOG.md.
-	constexpr const char *ACCESS_VERSION = "1.0.36";
+	constexpr const char *ACCESS_VERSION = "1.0.37";
 }
 
 namespace {

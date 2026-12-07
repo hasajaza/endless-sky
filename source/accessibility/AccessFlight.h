@@ -74,6 +74,9 @@ public:
 	static std::string Motion();
 	static std::string ToggleBeacon();
 	static std::string MissionSummary(const Mission &mission, bool accepted = true);
+	// The mission's destination compared with the other active missions ("on the
+	// way to Sol, for your mission ..."), or an empty string.
+	static std::string RouteRelation(const Mission &mission);
 
 	// Review cursor groups for flight (planets, ships, asteroids, links).
 	static void BuildReview(std::vector<ReviewGroup> &groups);

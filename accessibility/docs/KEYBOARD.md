@@ -1,4 +1,4 @@
-# Endless Sky Accessible 1.0.36 - keyboard reference
+# Endless Sky Accessible 1.0.37 - keyboard reference
 
 This reference lists the game's own keys (unchanged) and the extra accessibility keys.
 All game keys are the defaults of Endless Sky 0.11.4. If you have changed a key in
@@ -231,6 +231,14 @@ not available there.
   After that, Left and Right also say its price in each system you know, to find where
   to buy cheap and sell high. (With a planet card selected, Up / Down move between the
   planets instead.)
+- Mission destinations come first in the Left / Right list, nearest first. One that
+  lies on the way to another mission's system says so ("on the way to Sirius").
+- Shift+Enter (mod key): add the chosen destination as one more stop after the end of
+  the planned route (the game's waypoints). The route and its stops are read, for
+  example "Route with 2 stops: Arcturus, then Menkent. 3 jumps...". Enter on its own
+  plans a new route to one system, as before.
+- W (mod key): plan one route through all your mission destinations, each time on to
+  the nearest one not visited yet. Destinations with no known route are named.
 - R (mod key, after choosing a trade good): sort the destinations by its price. First
   press: cheapest first; second: most expensive first; third: back to nearest first.
   Sorted by price, Left and Right go only through systems whose price you know (visited

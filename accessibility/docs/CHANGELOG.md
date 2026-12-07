@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.0.37 (2026-12-07)
+
+- Missions and routes: mission destinations on the map are listed nearest first, and
+  say when one lies on the way to another mission's system. Shift+Enter on the map adds
+  the chosen system as one more stop on the route; W plans one route through all your
+  mission destinations, nearest next each time. Mission details (job board, mission
+  list, Control+M) say when the destination is the same system as, or on the way to,
+  another of your missions.
+- "1 bunk free" instead of "1 bunks free".
+
 ## 1.0.36 (2026-12-06)
 
 - Control+Shift+R: your reputation with each government you know (those of the systems

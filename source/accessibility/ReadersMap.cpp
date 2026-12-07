@@ -286,6 +286,8 @@ namespace {
 				"Left and Right arrows choose a destination: mission destinations first, then reachable "
 					"systems, nearest first",
 				"Enter plans a route to the chosen destination; then close the map and press the jump key",
+				"Shift Enter adds the chosen destination as one more stop after the end of the route",
+				"W plans one route through all your mission destinations, each time to the nearest next one",
 				"Up and Down choose a trade good, such as Food or Medical; after that, Left and Right also say "
 					"its price in each system, to find where to buy cheap and sell high",
 				"R sorts the destinations by the chosen trade good's price: cheapest first, most expensive "
@@ -306,8 +308,21 @@ namespace {
 
 		bool PreKey(int32_t key, uint16_t mod) override
 		{
+			// Shift+Enter: add the chosen destination as one more stop on the route.
+			if((key == SDLK_RETURN || key == SDLK_KP_ENTER) && (mod & KMOD_SHIFT)
+					&& !(mod & (KMOD_CTRL | KMOD_ALT | KMOD_GUI)) && destinationIndex >= 0
+					&& destinationIndex < static_cast<int>(destinations.size()))
+			{
+				Say(AddStop(destinations[static_cast<size_t>(destinationIndex)].first));
+				return true;
+			}
 			if(mod & (KMOD_CTRL | KMOD_ALT | KMOD_GUI | KMOD_SHIFT))
 				return false;
+			if(key == 'w' && string(panel.AccessibilityId()) == "MapDetailPanel")
+			{
+				Say(PlanAllMissions());
+				return true;
+			}
 			if(key == 'r' && string(panel.AccessibilityId()) == "MapDetailPanel")
 			{
 				Say(CycleSort());
@@ -360,6 +375,7 @@ namespace {
 				const System *system = destinations[static_cast<size_t>(destinationIndex)].first;
 				AccessInspector::SetSelectedSystem(map, system);
 				AccessInspector::Select(map, system);
+				stops.assign(1, system);
 				Later(1, [this]()
 				{
 					if(Player().TravelPlan().empty())
@@ -522,6 +538,106 @@ namespace {
 
 		// Mission destinations first, then reachable known systems by distance;
 		// or, sorted by price, the known markets of the chosen trade good.
+		// The stops of the planned route, in order, and the route itself.
+		string StopsText()
+		{
+			const vector<const System *> &plan = Player().TravelPlan();
+			if(plan.empty())
+				return "No route planned.";
+			// Only stops still on the route count.
+			vector<string> names;
+			for(const System *stop : stops)
+				if(find(plan.begin(), plan.end(), stop) != plan.end())
+					names.push_back(SystemName(stop));
+			string text;
+			if(names.size() > 1)
+			{
+				text = "Route with " + to_string(names.size()) + " stops: ";
+				for(size_t i = 0; i < names.size(); ++i)
+					text += (i ? ", then " : "") + names[i];
+				text += ". ";
+			}
+			return text + RouteInfo();
+		}
+
+		// Shift+Enter: the route goes on from its last system to this one.
+		string AddStop(const System *system)
+		{
+			PlayerInfo &player = Player();
+			vector<const System *> &plan = player.TravelPlan();
+			if(plan.empty())
+			{
+				AccessInspector::SetSelectedSystem(map, system);
+				AccessInspector::Select(map, system);
+				stops.assign(1, system);
+				return plan.empty() ? NoRouteHelp(system) : StopsText();
+			}
+			if(system == plan.front())
+				return SystemName(system) + " is already the end of the route.";
+			if(stops.empty() || find(plan.begin(), plan.end(), stops.back()) == plan.end())
+				stops.assign(1, plan.front());
+			size_t before = plan.size();
+			AccessInspector::SetSelectedSystem(map, system);
+			// The map adds to the route when Shift is held, as it is now.
+			AccessInspector::Select(map, system);
+			if(plan.size() == before)
+				return "No known route from " + SystemName(plan.front()) + " to " + SystemName(system) + ".";
+			stops.push_back(system);
+			return "Added " + SystemName(system) + " as the next stop. " + StopsText();
+		}
+
+		// W: one route through every mission system, each time to the nearest
+		// one not visited yet.
+		string PlanAllMissions()
+		{
+			PlayerInfo &player = Player();
+			Ship *flagship = player.Flagship();
+			if(!flagship)
+				return "No flagship.";
+			if(flagship->IsEnteringHyperspace())
+				return "Wait until the jump is over.";
+			vector<const System *> toVisit;
+			for(const auto &it : MissionSystems())
+				toVisit.push_back(it.first);
+			if(toVisit.empty())
+				return "No mission destinations to plan a route through.";
+			vector<const System *> plan;
+			vector<const System *> order;
+			vector<string> unreachable;
+			const System *from = player.GetSystem();
+			while(!toVisit.empty())
+			{
+				DistanceMap distance(player, from);
+				auto best = toVisit.end();
+				for(auto it = toVisit.begin(); it != toVisit.end(); ++it)
+					if(distance.HasRoute(**it) && (best == toVisit.end() || distance.Days(**it) < distance.Days(**best)))
+						best = it;
+				if(best == toVisit.end())
+				{
+					for(const System *system : toVisit)
+						unreachable.push_back(SystemName(system));
+					break;
+				}
+				vector<const System *> leg = distance.Plan(**best);
+				plan.insert(plan.begin(), leg.begin(), leg.end());
+				order.push_back(*best);
+				from = *best;
+				toVisit.erase(best);
+			}
+			if(order.empty())
+				return "No known route to any of your mission destinations.";
+			flagship->SetTargetSystem(nullptr);
+			player.TravelPlan() = plan;
+			player.SetTravelDestination(nullptr);
+			stops = order;
+			destinations.clear();
+			destinationIndex = -1;
+			string text = "Planned a route through your missions, nearest first. " + StopsText();
+			if(!unreachable.empty())
+				text += " No known route yet to " + AccessFormat::List(unreachable) + ".";
+			return text;
+		}
+
 		bool IsSalesMap()
 		{
 			string id = panel.AccessibilityId();
@@ -632,10 +748,35 @@ namespace {
 				return;
 			}
 			set<const System *> added;
+			const DistanceMap &distance = AccessInspector::Distances(map);
+			// Mission systems nearest first; say when one lies on the way to another.
+			vector<pair<const System *, string>> missions;
 			for(const auto &it : MissionSystems())
 				if(added.insert(it.first).second)
-					destinations.push_back(it);
-			const DistanceMap &distance = AccessInspector::Distances(map);
+					missions.push_back(it);
+			auto days = [&distance](const System *system)
+			{
+				return distance.HasRoute(*system) ? distance.Days(*system) : 9999;
+			};
+			stable_sort(missions.begin(), missions.end(), [&days](const auto &a, const auto &b)
+			{
+				return days(a.first) < days(b.first);
+			});
+			for(auto &it : missions)
+			{
+				for(const auto &other : missions)
+				{
+					if(other.first == it.first || !distance.HasRoute(*other.first))
+						continue;
+					vector<const System *> plan = distance.Plan(*other.first);
+					if(find(plan.begin(), plan.end(), it.first) != plan.end())
+					{
+						it.second += ", on the way to " + SystemName(other.first);
+						break;
+					}
+				}
+				destinations.push_back(it);
+			}
 			vector<const System *> nearby;
 			for(const auto &it : GameData::Systems())
 			{
@@ -834,6 +975,8 @@ namespace {
 		int sortMode = 0;
 		// The item the outfitter or shipyard map destinations were made for.
 		const void *builtFor = nullptr;
+		// The stops of the route planned here, in order.
+		vector<const System *> stops;
 	};
 
 
@@ -912,7 +1055,7 @@ namespace {
 		string Space()
 		{
 			return AccessFormat::Integer(Player().Cargo().Free()) + " tons of cargo space and "
-				+ AccessFormat::Integer(Player().Cargo().BunksFree()) + " bunks free.";
+				+ AccessFormat::Plural(Player().Cargo().BunksFree(), "bunk") + " free.";
 		}
 
 		string Describe(const Mission &mission, bool isAvailable)
