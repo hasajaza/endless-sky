@@ -15,7 +15,6 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 
 #pragma once
 
-#include "accessibility/AccessPanelId.h"
 #include "Panel.h"
 
 #include "Angle.h"
@@ -79,6 +78,4 @@ private:
 	bool canRepair = false;
 	bool hasLanguage = true;
 	bool requestedToBribeShip = false;
-
-	ES_ACCESSIBLE_PANEL(HailPanel)
 };

@@ -68,7 +68,7 @@ set_property(GLOBAL PROPERTY USE_FOLDERS ON)
 set_property(DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR} PROPERTY VS_STARTUP_PROJECT EndlessSky)
 set(CMAKE_VS_JUST_MY_CODE_DEBUGGING ON)
 
-project("Endless Sky" VERSION 0.11.4
+project("Endless Sky" VERSION 0.11.5
 	DESCRIPTION "Space exploration, trading, and combat game."
 	HOMEPAGE_URL https://endless-sky.github.io/
 	LANGUAGES CXX)
@@ -192,7 +192,7 @@ target_link_libraries(ExternalLibraries INTERFACE ${SDL_LIBRARIES} PNG::PNG JPEG
 
 # Link the needed OS-specific dependencies, if any.
 if(WIN32)
-	target_link_libraries(ExternalLibraries INTERFACE rpcrt4 winmm ntdll psapi)
+	target_link_libraries(ExternalLibraries INTERFACE rpcrt4 winmm ntdll psapi ws2_32)
 elseif(ES_LINK_LIBATOMIC)
 	target_link_libraries(ExternalLibraries INTERFACE pthread atomic)
 else()
@@ -256,7 +256,7 @@ if(APPLE AND ES_CREATE_BUNDLE)
 	# MacOS bundles are a bit special and need every resource specified when
 	# creating the executable.
 	# NOTE: This means that a reconfigure is needed if any assets are added/removed!
-	foreach(folder "data" "images" "shaders" "sounds")
+	foreach(folder "data" "images" "shaders" "sounds" "controls")
 		file(GLOB_RECURSE RESOURCES "${CMAKE_CURRENT_SOURCE_DIR}/${folder}/*")
 		target_sources(EndlessSky PRIVATE "${RESOURCES}")
 
@@ -283,7 +283,7 @@ if(APPLE AND ES_CREATE_BUNDLE)
 		WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}" VERBATIM)
 
 	# Now do the same to standalone files.
-	foreach(file "license.txt" "keys.txt" "credits.txt" "copyright" "changelog" "icons/endless-sky.icns")
+	foreach(file "license.txt" "credits.txt" "copyright" "changelog" "icons/endless-sky.icns")
 		target_sources(EndlessSky PRIVATE ${file})
 		set_source_files_properties(${file} PROPERTIES MACOSX_PACKAGE_LOCATION "Resources/")
 	endforeach()
@@ -335,10 +335,11 @@ elseif(WIN32)
 	# Install the resource files.
 	install(DIRECTORY data DESTINATION .)
 	install(DIRECTORY images DESTINATION .)
+	install(DIRECTORY nvda DESTINATION .)
 	install(DIRECTORY shaders DESTINATION .)
 	install(DIRECTORY sounds DESTINATION .)
+	install(DIRECTORY controls DESTINATION .)
 	install(FILES credits.txt DESTINATION .)
-	install(FILES keys.txt DESTINATION .)
 	install(FILES copyright DESTINATION .)
 	install(FILES changelog DESTINATION .)
 	install(FILES license.txt DESTINATION .)
@@ -392,8 +393,8 @@ elseif(UNIX)
 	install(DIRECTORY images DESTINATION share/games/endless-sky)
 	install(DIRECTORY shaders DESTINATION share/games/endless-sky)
 	install(DIRECTORY sounds DESTINATION share/games/endless-sky)
+	install(DIRECTORY controls DESTINATION share/games/endless-sky)
 	install(FILES credits.txt DESTINATION share/games/endless-sky)
-	install(FILES keys.txt DESTINATION share/games/endless-sky)
 	install(FILES copyright DESTINATION share/doc/endless-sky)
 	install(FILES changelog DESTINATION share/doc/endless-sky)
 	install(FILES license.txt DESTINATION share/doc/endless-sky)

@@ -1,0 +1,22 @@
+opened
+	panel HailPanel
+		text `Pirate ship "Spirit Madam VII":` -50 -73 0.75 1 bright 0
+		text _Done 232 107 0.75 1 active 0
+		text "" 130 107 0.25 1 inactive 0
+		text "Ask For _Help" -61 107 0.25 1 inactive 0
+		text "I told you guys not to get engines from the scrapyard!" -50 -50 0.5 1 medium 0
+		button _Done d 1 232 107 36 16 0
+		button "" p 0 130 107 0 16 0
+		button "Ask For _Help" h 0 -60.5 107 81 16 0
+		sprite "ui/hail panel" -300 -140 600 280 0
+down
+	panel HailPanel
+		text `Pirate ship "Spirit Madam VII":` -50 -73 0.75 1 bright 0
+		text _Done 232 107 0.75 1 active 0
+		text "" 130 107 0.25 1 inactive 0
+		text "Ask For _Help" -61 107 0.25 1 inactive 0
+		text "I told you guys not to get engines from the scrapyard!" -50 -50 0.5 1 medium 0
+		button _Done d 1 232 107 36 16 0
+		button "" p 0 130 107 0 16 0
+		button "Ask For _Help" h 0 -60.5 107 81 16 0
+		sprite "ui/hail panel" -300 -140 600 280 0

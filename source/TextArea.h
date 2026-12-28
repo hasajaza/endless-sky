@@ -27,12 +27,10 @@ class Rectangle;
 
 
 // A ScrollArea that renders text using the WrappedText class.
-class TextArea : public ScrollArea
-{
+class TextArea : public ScrollArea {
 public:
 	TextArea();
 	explicit TextArea(const Rectangle &r);
-	virtual ~TextArea() override;
 
 	void SetRect(const Rectangle &r) override;
 
@@ -44,8 +42,6 @@ public:
 	void SetTruncate(Truncate t);
 
 	int GetTextHeight(bool trailingBreak = true);
-	// Accessibility: the text currently shown.
-	const std::string &GetText() const { return text; }
 	int GetLongestLineWidth();
 
 	virtual void Validate(bool trailingBreak) override;

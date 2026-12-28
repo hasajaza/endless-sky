@@ -29,6 +29,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "Government.h"
 #include "Information.h"
 #include "Interface.h"
+#include "layer/Layer.h"
 #include "text/Layout.h"
 #include "MapOutfitterPanel.h"
 #include "MapShipyardPanel.h"
@@ -63,8 +64,8 @@ using namespace std;
 
 namespace {
 	// Commodity comparison arrow min/max sizes
-	const double MIN_ARROW = 4;
-	const double MAX_ARROW = 14;
+	constexpr double MIN_ARROW = 4;
+	constexpr double MAX_ARROW = 14;
 
 	// Convert the angle between two vectors into a sortable angle, i.e. an angle
 	// plus a length that is used as a tie-breaker.
@@ -99,6 +100,7 @@ MapDetailPanel::MapDetailPanel(PlayerInfo &player, const System *system, bool fr
 	: MapPanel(player, system ? MapPanel::SHOW_REPUTATION : player.MapColoring(), system, fromMission)
 {
 	InitTextArea();
+	Layer::Get().chart.Open(*this, system, Layer::Words);
 }
 
 
@@ -112,6 +114,14 @@ MapDetailPanel::MapDetailPanel(const MapPanel &panel, bool isStars)
 	commodity = isStars ? SHOW_STARS : player.MapColoring();
 
 	InitTextArea();
+	Layer::Get().chart.Open(*this, selectedSystem, Layer::Words);
+}
+
+
+
+MapDetailPanel::~MapDetailPanel()
+{
+	Layer::Get().chart.Close(*this);
 }
 
 
@@ -145,7 +155,9 @@ void MapDetailPanel::Draw()
 
 	DrawOrbits();
 	DrawInfo();
+	Layer::Get().capture.About("legend");
 	DrawKey();
+	Layer::Get().capture.About({});
 	FinishDrawing(isStars ? "is stars" : "is ports");
 }
 
@@ -211,6 +223,8 @@ bool MapDetailPanel::Scroll(double dx, double dy)
 bool MapDetailPanel::KeyDown(SDL_Keycode key, Uint16 mod, const Command &command, bool isNewPress)
 {
 	const double planetCardHeight = MapPlanetCard::Height();
+	if(Layer::Get().OnMap(key, mod, *this))
+		return true;
 	if(command.Has(Command::HELP))
 	{
 		DoHelp("map advanced danger", true);
@@ -228,7 +242,7 @@ bool MapDetailPanel::KeyDown(SDL_Keycode key, Uint16 mod, const Command &command
 		// If a system is selected that is not at the end of the travel plan, then the player selected it
 		// by either using the Find function, or by ctrl+clicking on it. If the player then hits jump while this
 		// other system is selected, it should be added to the travel plan.
-		if(selectedSystem != (plan.empty() ? player.GetSystem() : plan.front()))
+		if(selectedSystem != (plan.empty() ? RouteStart() : plan.front()))
 		{
 			Select(selectedSystem);
 			return true;
@@ -236,15 +250,16 @@ bool MapDetailPanel::KeyDown(SDL_Keycode key, Uint16 mod, const Command &command
 		// Toggle to the next link connected to the "source" system. If the
 		// shift key is down, the source is the end of the travel plan; otherwise
 		// it is one step before the end.
-		const System *source = plan.empty() ? player.GetSystem() : plan.front();
+		const System *source = plan.empty() ? RouteStart() : plan.front();
 		const System *next = nullptr;
 		Point previousUnit = Point(0., -1.);
-		if(!plan.empty() && !(mod & KMOD_SHIFT))
+		// Where a jump goes can no longer be changed.
+		if(!plan.empty() && plan.front() != RouteStart() && !(mod & KMOD_SHIFT))
 		{
 			previousUnit = plan.front()->Position();
 			plan.erase(plan.begin());
 			next = source;
-			source = plan.empty() ? player.GetSystem() : plan.front();
+			source = plan.empty() ? RouteStart() : plan.front();
 			previousUnit = (previousUnit - source->Position()).Unit();
 		}
 		Point here = source->Position();
@@ -284,6 +299,8 @@ bool MapDetailPanel::KeyDown(SDL_Keycode key, Uint16 mod, const Command &command
 		}
 		if(next)
 		{
+			if(plan.empty() && source != &playerSystem)
+				plan.push_back(source);
 			plan.insert(plan.begin(), next);
 			Select(next);
 		}
@@ -292,7 +309,7 @@ bool MapDetailPanel::KeyDown(SDL_Keycode key, Uint16 mod, const Command &command
 	{
 		vector<const System *> &plan = player.TravelPlan();
 		plan.erase(plan.begin());
-		Select(plan.empty() ? player.GetSystem() : plan.front());
+		Select(plan.empty() ? RouteStart() : plan.front());
 	}
 	else if(key == SDLK_DOWN)
 	{
@@ -369,7 +386,16 @@ bool MapDetailPanel::KeyDown(SDL_Keycode key, Uint16 mod, const Command &command
 		}
 	}
 	else if(key == 'c')
+	{
+		Layer::Get().Do(Chart::Use::CALL_BACK);
 		player.SetEscortDestination();
+	}
+	else if(key == 'r')
+		Layer::Get().Do(Chart::Use::ORDER);
+	else if(key == 'w' && !(mod & (KMOD_CTRL | KMOD_GUI)))
+		Layer::Get().Do(Chart::Use::MISSIONS);
+	else if(key == 'e')
+		Layer::Get().Do(Chart::Use::SEND);
 	else
 		return MapPanel::KeyDown(key, mod, command, isNewPress);
 
@@ -399,13 +425,7 @@ bool MapDetailPanel::Click(int x, int y, MouseButton button, int clicks)
 			if(uiClick.Length() > 130)
 				return true;
 
-			// Only issue movement orders if the player is in-flight.
-			if(player.GetPlanet())
-				GetUI().Push(DialogPanel::Info("You cannot issue fleet movement orders while docked."));
-			else if(!player.CanView(*selectedSystem))
-				GetUI().Push(DialogPanel::Info("You must visit this system before you can send your fleet there."));
-			else
-				player.SetEscortDestination(selectedSystem, uiClick / scale);
+			SendFleet(uiClick / scale);
 		}
 		return true;
 	}
@@ -425,9 +445,7 @@ bool MapDetailPanel::Click(int x, int y, MouseButton button, int clicks)
 	// Check the planet cards.
 	const Interface *planetCardInterface = GameData::Interfaces().Get("map planet card");
 	const double planetCardWidth = planetCardInterface->GetValue("width");
-	const Interface *mapInterface = GameData::Interfaces().Get("map detail panel");
-	const double arrowOffset = mapInterface->GetValue("arrow x offset");
-	if(y <= Screen::Top() + planetPanelHeight + 30 && x <= Screen::Left() + planetCardWidth + arrowOffset + 10)
+	if(y <= Screen::Top() + planetPanelHeight + 30 && x <= Screen::Left() + planetCardWidth)
 	{
 		for(auto &card : planetCards)
 		{
@@ -437,7 +455,7 @@ bool MapDetailPanel::Click(int x, int y, MouseButton button, int clicks)
 				for(auto &child : GetChildren())
 					RemoveChild(child.get());
 			};
-			MapPlanetCard::ClickAction clickAction = card.Click(x, y, clicks);
+			MapPlanetCard::ClickAction clickAction = card.Click(clickPoint, clicks);
 			if(clickAction == MapPlanetCard::ClickAction::GOTO_SHIPYARD)
 			{
 				isStars = false;
@@ -475,13 +493,13 @@ bool MapDetailPanel::Click(int x, int y, MouseButton button, int clicks)
 		selectedPlanet = nullptr;
 		const double planetCardHeight = MapPlanetCard::Height();
 		double distance = numeric_limits<double>::infinity();
-		for(const auto &it : planets)
+		for(const auto &[planet, position] : planets)
 		{
-			double d = click.Distance(it.second);
+			double d = click.Distance(position);
 			if(d < distance)
 			{
 				distance = d;
-				selectedPlanet = it.first;
+				selectedPlanet = planet;
 				int place = 0;
 				for(auto &planetCard : planetCards)
 				{
@@ -562,6 +580,10 @@ void MapDetailPanel::GeneratePlanetCards(const System &system)
 			shown.insert(planet);
 			++number;
 		}
+	// This must be done after all planet cards are generated
+	// so that we know whether the government category is displaying.
+	for(MapPlanetCard &card : planetCards)
+		card.SelectCategory(MapPlanetCard::MapModeToCategory(commodity));
 	shownSystem = &system;
 }
 
@@ -573,6 +595,7 @@ void MapDetailPanel::DrawInfo()
 {
 	const Color &dim = *GameData::Colors().Get("dim");
 	const Color &medium = *GameData::Colors().Get("medium");
+	const Color &highlight = *GameData::Colors().Get("faint");
 
 	const Color &back = *GameData::Colors().Get("map side panel background");
 
@@ -607,7 +630,7 @@ void MapDetailPanel::DrawInfo()
 		{
 			// Fit another planet, if we can, also give scrolling freedom to reach the planets at the end.
 			// This updates the location of the card so it needs to be called before AvailableSpace().
-			card.DrawIfFits(uiPoint);
+			card.DrawIfFits(uiPoint, hoverPoint);
 			uiPoint.Y() += planetCardHeight;
 		}
 		scroll.SetMaxValue(planetCards.size() * planetCardHeight);
@@ -629,12 +652,12 @@ void MapDetailPanel::DrawInfo()
 			const double arrowOffsetX = mapInterface->GetValue("arrow x offset");
 			const double arrowOffsetY = mapInterface->GetValue("arrow y offset");
 
-			Point top(Screen::Left() + planetWidth + arrowOffsetX,
+			Point topScroll(Screen::Left() + planetWidth + arrowOffsetX,
 				Screen::Top() + arrowOffsetY);
-			Point bottom(Screen::Left() + planetWidth + arrowOffsetX,
+			Point bottomScroll(Screen::Left() + planetWidth + arrowOffsetX,
 				Screen::Top() - arrowOffsetY + planetPanelHeight);
 
-			scrollbar.SyncDraw(scroll, top, bottom);
+			scrollbar.SyncDraw(scroll, topScroll, bottomScroll);
 		}
 	}
 
@@ -644,8 +667,7 @@ void MapDetailPanel::DrawInfo()
 	// Draw the information for the government of this system at the top of the trade sprite.
 	SpriteShader::Draw(systemSprite, uiPoint + Point(systemSprite->Width() / 2. - textMargin, 0.));
 
-	// TODO: This one might need split.
-	const Font &font = FontSet::Get(Preferences::GetFontSize());
+	const Font &font = FontSet::Get(14);
 	const Sprite *alertSprite = SpriteSet::Get(commodity == SHOW_DANGER ? "ui/red alert" : "ui/red alert grayed");
 	const float alertScale = min<float>(1.f, min<double>(textMargin,
 		font.Height()) / max(alertSprite->Width(), alertSprite->Height()));
@@ -676,17 +698,25 @@ void MapDetailPanel::DrawInfo()
 	uiPoint.Y() -= (tradeSprite->Height() / 2. - textMargin);
 
 	// Add the danger icon click zone.
-	clickZones.emplace_back(Rectangle::FromCorner(Point(Screen::Left(), governmentY - 30),
-		Point(mapInterface->GetValue("text margin"), 30)), SHOW_DANGER);
+	double margin = mapInterface->GetValue("text margin");
+	clickZones.emplace_back(Rectangle::FromCorner(Point(Screen::Left(), governmentY - 25),
+		Point(margin, 20)), SHOW_DANGER);
+	if(clickZones.back().Contains(hoverPoint))
+		FillShader::Fill(clickZones.back(), highlight);
 
 	// Add the reputation click zone.
 	clickZones.emplace_back(Rectangle::FromCorner(
-		Point(Screen::Left() + mapInterface->GetValue("text margin"), governmentY - 30),
-		Point(160 - mapInterface->GetValue("text margin"), 30)), SHOW_REPUTATION);
+		Point(Screen::Left() + margin, governmentY - 25),
+		Point(160 - margin, 20)), SHOW_REPUTATION);
+	if(clickZones.back().Contains(hoverPoint))
+		FillShader::Fill(clickZones.back(), highlight);
 
 	// Add the government click zone.
-	clickZones.emplace_back(Rectangle::FromCorner(Point(Screen::Left(), governmentY),
-		Point(160, 25)), SHOW_GOVERNMENT);
+	clickZones.emplace_back(Rectangle::FromCorner(
+		Point(Screen::Left() + margin, governmentY - 5),
+		Point(160 - margin, 20)), SHOW_GOVERNMENT);
+	if(clickZones.back().Contains(hoverPoint))
+		FillShader::Fill(clickZones.back(), highlight);
 
 	// Don't "compare" prices if the current system is uninhabited and thus has no prices to compare to.
 	bool noCompare = !player.GetSystem() || !player.GetSystem()->IsInhabited(player.Flagship());
@@ -724,8 +754,9 @@ void MapDetailPanel::DrawInfo()
 
 		// The player clicked on a tradable commodity. Color the map by its price.
 		// Add the click zone for this commodity.
-		clickZones.emplace_back(Rectangle::FromCorner(Point(Screen::Left(), uiPoint.Y()), Point(170, 20)), i);
-
+		clickZones.emplace_back(Rectangle::FromCorner(Point(Screen::Left(), uiPoint.Y() - 2), Point(170, 20)), i);
+		if(clickZones.back().Contains(hoverPoint))
+			FillShader::Fill(clickZones.back(), highlight);
 		font.Draw(commodity.name, uiPoint, color);
 
 		string price;
@@ -739,14 +770,15 @@ void MapDetailPanel::DrawInfo()
 				price = to_string(value);
 			else
 			{
+				bool useParentheses = Preferences::Has(Preferences::MAP_PARENTHESIZE_PROFIT);
 				value -= localValue;
-				if(Preferences::Has("Parenthesize trade profits"))
-					price += "(";
+				if(useParentheses)
+					price += '(';
 				if(value > 0)
 					price += '+';
 				price += to_string(value);
-				if(Preferences::Has("Parenthesize trade profits"))
-					price += ")";
+				if(useParentheses)
+					price += ')';
 			}
 
 			// Draw colored icons when values are displayed.
@@ -817,6 +849,23 @@ void MapDetailPanel::DrawInfo()
 
 
 
+bool MapDetailPanel::SendFleet(const Point &place)
+{
+	// Only issue movement orders if the player is in-flight.
+	if(player.GetPlanet())
+		GetUI().Push(DialogPanel::Info("You cannot issue fleet movement orders while docked."));
+	else if(!player.CanView(*selectedSystem))
+		GetUI().Push(DialogPanel::Info("You must visit this system before you can send your fleet there."));
+	else
+	{
+		player.SetEscortDestination(selectedSystem, place);
+		return true;
+	}
+	return false;
+}
+
+
+
 // Set the commodity coloring, and update the player info as well.
 void MapDetailPanel::SetCommodity(int index)
 {
@@ -825,4 +874,6 @@ void MapDetailPanel::SetCommodity(int index)
 		isStars = false;
 
 	player.SetMapColoring(commodity);
+	for(MapPlanetCard &card : planetCards)
+		card.SelectCategory(MapPlanetCard::MapModeToCategory(index));
 }

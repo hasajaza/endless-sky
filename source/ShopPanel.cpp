@@ -27,6 +27,8 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "GameData.h"
 #include "Gamerules.h"
 #include "Government.h"
+#include "layer/Layer.h"
+#include "ListDialogPanel.h"
 #include "MapOutfitterPanel.h"
 #include "MapShipyardPanel.h"
 #include "Mission.h"
@@ -80,6 +82,7 @@ namespace {
 ShopPanel::ShopPanel(PlayerInfo &player, bool isOutfitter)
 	: player(player), day(player.GetDate().DaysSinceEpoch()),
 	planet(player.GetPlanet()), isOutfitter(isOutfitter), playerShip(player.Flagship()),
+	filters{{"too expensive", &showExpensive}},
 	categories(GameData::GetCategory(isOutfitter ? CategoryType::OUTFIT : CategoryType::SHIP)),
 	collapsed(player.Collapsed(isOutfitter ? "outfitter" : "shipyard")),
 	hasFleetCapacity(GameData::GetGamerules().GetFleetSizeLimitation() != Gamerules::FleetSizeLimitation::NONE),
@@ -106,7 +109,7 @@ ShopPanel::ShopPanel(PlayerInfo &player, bool isOutfitter)
 	selectedQuantity->SetPadding(0);
 	selectedQuantity->SetOptions({"1", "10", "100", "1000"});
 	selectedQuantity->SetTypeable(true);
-	selectedQuantity->SetCallback([](string &s)
+	selectedQuantity->SetCallback([](const string &s)
 	{
 		// Restrict input to digits.
 		for(char c : s)
@@ -126,13 +129,24 @@ void ShopPanel::Step()
 {
 	++step;
 	loadingCircle.Step();
+	// Anything that changes the credits can take the selected item out of the list.
+	CheckSelection();
 	if(!checkedHelp && GetUI().IsTop(this) && player.Ships().size() > 1)
 	{
+		if(!Preferences::Has("help: locked ships"))
+		{
+			for(const auto &it : player.Ships())
+				if(CanShowInSidebar(*it, player.GetPlanet()) && it.get()->IsLocked())
+				{
+					DoHelp("locked ships");
+					break;
+				}
+		}
 		if(DoHelp("multiple ships"))
 		{
 			// Nothing to do here, just don't want to execute the other branch.
 		}
-		else if(!Preferences::Has("help: shop with multiple ships"))
+		else if(!Preferences::HelpShown("help: shop with multiple ships"))
 		{
 			set<string> modelNames;
 			for(const auto &it : player.Ships())
@@ -161,21 +175,30 @@ void ShopPanel::Draw()
 	int modifier = Modifier();
 	if(modifier > 1)
 	{
+		if(!quantityIsModifier)
+			chosenQuantity = selectedQuantity->Text();
 		selectedQuantity->SetText(to_string(modifier));
 		quantityIsModifier = true;
 	}
 	else if(quantityIsModifier)
 	{
-		// User has released modifier keys. Reset quantity dropdown to 1x
-		selectedQuantity->SetText("1");
+		// User has released modifier keys. Go back to the quantity that was chosen.
+		selectedQuantity->SetText(chosenQuantity);
 		quantityIsModifier = false;
 	}
 
 	// These get added by both DrawMain and DrawDetailsSidebar, so clear them here.
 	categoryZones.clear();
+	Capture &capture = Layer::Get().capture;
+	capture.About("articles");
 	DrawMain();
+	capture.List("articles", Rectangle::FromCorner(Screen::TopLeft(),
+		Point(Screen::Width() - SIDE_WIDTH, mainScroll.MaxValue())), activePane != ShopPane::Sidebar);
+	capture.About("ships");
 	DrawShipsSidebar();
+	capture.About("articles");
 	DrawDetailsSidebar();
+	capture.About({});
 	DrawButtons();
 	DrawKey();
 
@@ -185,6 +208,8 @@ void ShopPanel::Draw()
 	SpriteShader::Draw(findIcon, findCenter);
 	buttonZones.emplace_back(Rectangle(findCenter, {findIcon->Width(), findIcon->Height()}), 'f');
 	static const string FIND = "_Find";
+	capture.Button(FIND, 'f', true, buttonZones.back());
+	DrawFilters();
 
 	shipInfo.DrawTooltips();
 	outfitInfo.DrawTooltips();
@@ -195,8 +220,10 @@ void ShopPanel::Draw()
 		if(!warningType.empty())
 			text += "\n" + GameData::Tooltip(warningType);
 		shipsTooltip.SetText(text);
-		shipsTooltip.SetBackgroundColor(GameData::Colors().Get(warningType.empty() ? "tooltip background"
-			: (warningType.back() == '!' ? "error back" : "warning back")));
+		string backgroundColor = warningType.empty() ? "tooltip background"
+			: (warningType.back() == '!' ? "error back"
+			: (warningType == "locked systems" ? "locked back" : "warning back"));
+		shipsTooltip.SetBackgroundColor(GameData::Colors().Get(backgroundColor));
 		shipsTooltip.Draw(true);
 	}
 
@@ -262,8 +289,10 @@ void ShopPanel::DrawShip(const Ship &ship, const Point &center, bool isSelected)
 	const Font &font = FontSet::Get(14);
 	const string &name = ship.GivenName().empty() ? ship.DisplayModelName() : ship.GivenName();
 	Point offset(-SIDEBAR_CONTENT / 2, -.5f * SHIP_SIZE + 10.f);
+	Layer::Get().capture.Row(isSelected);
 	font.Draw({name, {SIDEBAR_CONTENT, Alignment::CENTER, Truncate::MIDDLE}},
 		center + offset, *GameData::Colors().Get("bright"));
+	Layer::Get().capture.Row(false);
 }
 
 
@@ -307,6 +336,47 @@ void ShopPanel::DrawThumbnail(const Drawable &thumbnail, bool animate, const Poi
 	}
 	else if(sprite->HasDimensions())
 		loadingCircle.Draw(center);
+}
+
+
+
+int ShopPanel::DrawShipInfo(const Point &point, const Ship &ship, bool isSale)
+{
+	string descriptionType = isSale ? "description" : "ship description";
+	shipInfo.Update(ship, player, hasFleetCapacity, collapsed.contains(descriptionType), true, isSale);
+
+	const bool hasDescription = shipInfo.DescriptionHeight();
+	double descriptionOffset = hasDescription ? 40. : 0.;
+	if(hasDescription)
+	{
+		if(!collapsed.contains(descriptionType))
+		{
+			descriptionOffset = shipInfo.DescriptionHeight();
+			shipInfo.DrawDescription(point);
+		}
+		else
+		{
+			const Font &font = FontSet::Get(14);
+			const Color &dim = *GameData::Colors().Get("medium");
+			font.Draw("description", point + Point(35., 12.), dim);
+			const Sprite *collapsedArrow = SpriteSet::Get("ui/collapsed");
+			SpriteShader::Draw(collapsedArrow, point + Point(20., 20.));
+		}
+
+		// Calculate the ClickZone for the description and add it.
+		const Point descriptionDimensions(INFOBAR_WIDTH, descriptionOffset);
+		const Point descriptionCenter(point.X() + INFOBAR_WIDTH / 2, point.Y() + descriptionOffset / 2);
+		const ClickZone<string> collapseDescription(descriptionCenter, descriptionDimensions, descriptionType);
+		categoryZones.emplace_back(collapseDescription);
+	}
+
+	const int attributesHeight = shipInfo.GetAttributesHeight(!isOutfitter && !isSale);
+	const Point attributesPoint(point.X(), point.Y() + descriptionOffset);
+	const Point outfitsPoint(point.X(), attributesPoint.Y() + attributesHeight);
+	shipInfo.DrawAttributes(attributesPoint, !isOutfitter && !isSale);
+	shipInfo.DrawOutfits(outfitsPoint);
+
+	return descriptionOffset + attributesHeight + shipInfo.OutfitsHeight();
 }
 
 
@@ -365,7 +435,10 @@ int ShopPanel::VisibilityCheckboxesSize() const
 
 bool ShopPanel::ShouldHighlight(const Ship *ship)
 {
-	return (hoverButton == 's' || hoverButton == 'r');
+	if(hoverButton == 'r')
+		return ship->IsLocked();
+
+	return (hoverButton == 's' || hoverButton == 'u');
 }
 
 
@@ -389,15 +462,24 @@ bool ShopPanel::KeyDown(SDL_Keycode key, Uint16 mod, const Command &command, boo
 				DoHelp("outfitter with multiple ships", true);
 
 			set<string> modelNames;
+			bool displayLocked = false;
+			bool displayMultipleShips = false;
 			for(const auto &it : player.Ships())
 			{
 				if(!CanShowInSidebar(*it, player.GetPlanet()))
 					continue;
-				if(modelNames.contains(it->DisplayModelName()))
+				if(!displayLocked && it.get()->IsLocked())
+				{
+					DoHelp("locked ships", true);
+					displayLocked = true;
+				}
+				if(!displayMultipleShips && modelNames.contains(it->DisplayModelName()))
 				{
 					DoHelp("shop with multiple ships", true);
-					break;
+					displayMultipleShips = true;
 				}
+				if(displayLocked && displayMultipleShips)
+					break;
 				modelNames.insert(it->DisplayModelName());
 			}
 
@@ -409,6 +491,8 @@ bool ShopPanel::KeyDown(SDL_Keycode key, Uint16 mod, const Command &command, boo
 			DoHelp("cargo management", true);
 			DoHelp("outfitter", true);
 		}
+		else
+			DoHelp("shipyard", true);
 	}
 	else if(command.Has(Command::MAP))
 	{
@@ -449,6 +533,11 @@ bool ShopPanel::KeyDown(SDL_Keycode key, Uint16 mod, const Command &command, boo
 			SideSelect(4);
 		return true;
 	}
+	else if((key == SDLK_PAGEUP || key == SDLK_PAGEDOWN) && activePane == ShopPane::Main)
+	{
+		MainCategory(key == SDLK_PAGEDOWN);
+		return true;
+	}
 	else if(key == SDLK_PAGEUP)
 		return DoScroll(Screen::Bottom());
 	else if(key == SDLK_PAGEDOWN)
@@ -460,11 +549,18 @@ bool ShopPanel::KeyDown(SDL_Keycode key, Uint16 mod, const Command &command, boo
 	else if(key == 'k' || (key == 'p' && (mod & KMOD_SHIFT)))
 	{
 		const Ship *flagship = player.Flagship();
-		bool anyEscortUnparked = any_of(playerShips.begin(), playerShips.end(),
-			[&](const Ship *ship){ return ship != flagship && !ship->IsParked() && !ship->IsDisabled(); });
-		for(const Ship *ship : playerShips)
-			if(ship != flagship)
-				player.ParkShip(ship, anyEscortUnparked);
+		if(playerShips.empty())
+			GetUI().Push(DialogPanel::Info("No ship selected."));
+		else if(playerShips.size() == 1 && playerShip == flagship)
+			GetUI().Push(DialogPanel::Info("You cannot park your flagship."));
+		else
+		{
+			bool anyEscortUnparked = ranges::any_of(playerShips,
+				[&](const Ship *ship){ return ship != flagship && !ship->IsParked() && !ship->IsDisabled(); });
+			for(const Ship *ship : playerShips)
+				if(ship != flagship)
+					player.ParkShip(ship, anyEscortUnparked);
+		}
 	}
 	else if(key >= '0' && key <= '9')
 	{
@@ -510,6 +606,13 @@ bool ShopPanel::KeyDown(SDL_Keycode key, Uint16 mod, const Command &command, boo
 		activePane = (activePane == ShopPane::Main ? ShopPane::Sidebar : ShopPane::Main);
 	else if(key == 'f')
 		GetUI().Push(DialogPanel::RequestString(this, &ShopPanel::DoFind, "Search for:"));
+	else if(key == 'v')
+		SelectFilters();
+	else if(key == 'q')
+		GetUI().Push(DialogPanel::RequestPositiveInteger(this, &ShopPanel::SetQuantity, "How many at once?"));
+	// As a double click does, all ships that are the same.
+	else if(key == 'a' && playerShip)
+		SideSelect(playerShip, 2);
 	else
 	{
 		TransactionResult result = HandleShortcuts(key);
@@ -534,9 +637,9 @@ bool ShopPanel::Click(int x, int y, MouseButton button, int clicks)
 {
 	auto ScrollbarClick = [x, y, button, clicks](ScrollBar &scrollbar, ScrollVar<double> &scroll)
 	{
-		return ScrollbarMaybeUpdate([x, y, button, clicks](ScrollBar &scrollbar)
+		return ScrollbarMaybeUpdate([x, y, button, clicks](ScrollBar &bar)
 			{
-				return scrollbar.Click(x, y, button, clicks);
+				return bar.Click(x, y, button, clicks);
 			}, scrollbar, scroll, true);
 	};
 	if(ScrollbarClick(mainScrollbar, mainScroll)
@@ -629,9 +732,10 @@ bool ShopPanel::Hover(int x, int y)
 	infobarScrollbar.Hover(x, y);
 	sidebarScrollbar.Hover(x, y);
 
-	hoverPoint = Point(x, y);
 	// Check that the point is not in the button area.
-	hoverButton = CheckButton(x, y);
+	// Pointed at from the keyboard, a value of the ship may lie behind the buttons.
+	const Pointer &pointer = Layer::Get().pointer;
+	hoverButton = pointer.IsBehind() ? '\0' : CheckButton(x, y);
 	if(hoverButton)
 	{
 		shipInfo.ClearHover();
@@ -639,9 +743,12 @@ bool ShopPanel::Hover(int x, int y)
 	}
 	else
 	{
-		shipInfo.Hover(hoverPoint);
-		outfitInfo.Hover(hoverPoint);
+		shipInfo.Hover();
+		outfitInfo.Hover();
 	}
+
+	if(pointer.At())
+		return true;
 
 	activePane = ShopPane::Main;
 	if(x > Screen::Right() - SIDEBAR_WIDTH)
@@ -681,9 +788,9 @@ bool ShopPanel::Drag(double dx, double dy)
 	{
 		auto scrollbarInterceptSpec = [dx, dy](ScrollBar &scrollbar, ScrollVar<double> &scroll) {
 			scrollbar.SyncFrom(scroll, scrollbar.from, scrollbar.to, false);
-			return ScrollbarMaybeUpdate([dx, dy](ScrollBar &scrollbar)
+			return ScrollbarMaybeUpdate([dx, dy](ScrollBar &bar)
 				{
-					return scrollbar.Drag(dx, dy);
+					return bar.Drag(dx, dy);
 				}, scrollbar, scroll, false);
 		};
 		if(!scrollbarInterceptSpec(mainScrollbar, mainScroll)
@@ -728,6 +835,7 @@ void ShopPanel::DoFind(const string &text)
 			selectedOutfit = best->GetOutfit();
 
 		previousX = best->Center().X();
+		activePane = ShopPane::Main;
 
 		MainAutoScroll(best);
 	}
@@ -746,14 +854,12 @@ int64_t ShopPanel::LicenseCost(const Outfit *outfit, bool onlyOwned) const
 	if((owned && onlyOwned) || player.Stock(outfit) > 0)
 		return 0;
 
-	const Sale<Outfit> &available = player.GetPlanet()->OutfitterStock();
-
 	int64_t cost = 0;
 	for(const string &name : outfit->Licenses())
 		if(!player.HasLicense(name))
 		{
 			const Outfit *license = GameData::Outfits().Find(name + " License");
-			if(!license || !license->Cost() || !available.Has(license))
+			if(!license || !license->Cost() || !player.GetPlanet()->OutfitterStock().Has(license))
 				return -1;
 			cost += license->Cost();
 		}
@@ -828,7 +934,6 @@ void ShopPanel::DrawShipsSidebar()
 
 	// Check whether flight check tooltips should be shown.
 	const auto flightChecks = player.FlightCheck();
-	Point mouse = UI::GetMouse();
 	warningType.clear();
 	shipName.clear();
 	shipZones.clear();
@@ -853,7 +958,11 @@ void ShopPanel::DrawShipsSidebar()
 		// If this is one of the selected ships, check if the currently hovered
 		// button (if any) applies to it. If so, brighten the background.
 		if(isSelected && ShouldHighlight(ship.get()))
+		{
 			SpriteShader::Draw(background, point);
+			if(playerShips.size() > 1)
+				Layer::Get().capture.Lit(ship->GivenName());
+		}
 
 		const Swizzle *swizzle = ship->CustomSwizzle() ? ship->CustomSwizzle()
 			: GameData::PlayerGovernment()->GetSwizzle();
@@ -861,7 +970,7 @@ void ShopPanel::DrawShipsSidebar()
 
 		shipZones.emplace_back(point, Point(ICON_TILE, ICON_TILE), ship.get());
 
-		if(mouse.Y() < Screen::Bottom() - ButtonPanelHeight() && shipZones.back().Contains(mouse))
+		if(hoverPoint.Y() < Screen::Bottom() - ButtonPanelHeight() && shipZones.back().Contains(hoverPoint))
 		{
 			shipName = ship->GivenName() + (ship->IsParked() ? "\n" + GameData::Tooltip("parked") : "");
 			shipsTooltip.SetZone(shipZones.back());
@@ -870,27 +979,31 @@ void ShopPanel::DrawShipsSidebar()
 		const auto checkIt = flightChecks.find(ship);
 		if(checkIt != flightChecks.end())
 		{
-			const string &check = (*checkIt).second.front();
-			const Sprite *icon = SpriteSet::Get(check.back() == '!' ? "ui/error" : "ui/warning");
+			const string &check = checkIt->second.front();
+			const Sprite *icon = SpriteSet::Get(check.back() == '!' ? "ui/error" :
+					(check == "locked systems" ? "ui/lock" : "ui/warning"));
 			SpriteShader::Draw(icon, point + .5 * Point(ICON_TILE - icon->Width(), ICON_TILE - icon->Height()));
-			if(shipZones.back().Contains(mouse))
+			if(shipZones.back().Contains(hoverPoint))
 				warningType = check;
 		}
 
 		if(isSelected && playerShips.size() > 1 && ship->OutfitCount(selectedOutfit))
-			PointerShader::Draw(Point(point.X() - static_cast<int>(ICON_TILE / 3), point.Y()),
+			PointerShader::Draw(Point(point.X() - ICON_TILE / 3, point.Y()),
 				Point(1., 0.), 14.f, 12.f, 0., Color(.9f, .9f, .9f, .2f));
 
 		if(ship->IsParked())
 		{
 			static const Point CORNER = .35 * Point(ICON_TILE, ICON_TILE);
 			FillShader::Fill(point + CORNER, Point(6., 6.), dark);
-			FillShader::Fill(point + CORNER, Point(4., 4.), isSelected ? bright : medium);
+			FillShader::Fill(point + CORNER, Point(4., 4.),
+				isSelected ? *GameData::Colors().Get("parked") : medium);
 		}
 
 		point.X() += ICON_TILE;
 	}
 	point.Y() += ICON_TILE;
+	Layer::Get().capture.List("ships", Rectangle::FromCorner(yoursPoint,
+		Point(SIDEBAR_WIDTH, point.Y() + SHIP_SIZE - yoursPoint.Y())), activePane == ShopPane::Sidebar);
 
 	if(playerShip)
 	{
@@ -998,14 +1111,14 @@ void ShopPanel::DrawMain()
 		nextY += bigFont.Height() + 20;
 
 		bool isCollapsed = collapsed.contains(category);
-		bool isEmpty = true;
+		int count = 0;
 		for(const string &name : it->second)
 		{
 			if(!HasItem(name))
 				continue;
-			isEmpty = false;
+			++count;
 			if(isCollapsed)
-				break;
+				continue;
 
 			DrawItem(name, point);
 
@@ -1018,12 +1131,13 @@ void ShopPanel::DrawMain()
 			}
 		}
 
-		if(!isEmpty)
+		if(count)
 		{
 			Point size(bigFont.Width(category) + 25., bigFont.Height());
 			categoryZones.emplace_back(Point(Screen::Left(), side.Y()) + .5 * size, size, category);
 			SpriteShader::Draw(isCollapsed ? collapsedArrow : expandedArrow, side + Point(10., 10.));
 			bigFont.Draw(category, side + Point(25., 0.), isCollapsed ? dim : bright);
+			bigFont.Draw(to_string(count), side + Point(size.X() + 10., 0.), dim);
 
 			if(point.X() != begin.X())
 			{
@@ -1065,12 +1179,7 @@ void ShopPanel::DrawMain()
 
 int ShopPanel::DrawPlayerShipInfo(const Point &point)
 {
-	shipInfo.Update(*playerShip, player, hasFleetCapacity, collapsed.contains("description"), true);
-	shipInfo.DrawAttributes(point, !isOutfitter);
-	const int attributesHeight = shipInfo.GetAttributesHeight(!isOutfitter);
-	shipInfo.DrawOutfits(Point(point.X(), point.Y() + attributesHeight));
-
-	return attributesHeight + shipInfo.OutfitsHeight();
+	return DrawShipInfo(point, *playerShip, false);
 }
 
 
@@ -1122,7 +1231,7 @@ void ShopPanel::SideSelect(int count)
 	// Find the currently selected ship in the list.
 	vector<shared_ptr<Ship>>::const_iterator it = player.Ships().begin();
 	for( ; it != player.Ships().end(); ++it)
-		if((*it).get() == playerShip)
+		if(it->get() == playerShip)
 			break;
 
 	// Bail out if there are no ships to choose from.
@@ -1226,7 +1335,7 @@ void ShopPanel::SideSelect(Ship *ship, int clicks)
 				else
 					playerShips.insert(it);
 			}
-			if(unselect && find(similarShips.begin(), similarShips.end(), playerShip) != similarShips.end())
+			if(unselect && ranges::find(similarShips, playerShip) != similarShips.end())
 			{
 				playerShip = playerShips.empty() ? nullptr : *playerShips.begin();
 				CheckSelection();
@@ -1399,11 +1508,45 @@ void ShopPanel::MainDown()
 
 
 
+// Select the first item of the next category that is displayed, or of the one before.
+void ShopPanel::MainCategory(bool isNext)
+{
+	const auto Category = [](const Zone &zone) -> const string & {
+		return zone.GetShip() ? zone.GetShip()->Attributes().Category() : zone.GetOutfit()->Category();
+	};
+
+	vector<Zone>::const_iterator it = Selected();
+	if(it == zones.end())
+	{
+		MainDown();
+		return;
+	}
+
+	const string &current = Category(*it);
+	if(isNext)
+		it = ranges::find_if(it, zones.cend(), [&](const Zone &zone) { return Category(zone) != current; });
+	else
+	{
+		const vector<Zone>::const_iterator first = ranges::find(zones, current, Category);
+		it = first == zones.begin() ? zones.end() : ranges::find(zones, Category(*prev(first)), Category);
+	}
+	if(it == zones.end())
+		return;
+
+	previousX = it->Center().X();
+	selectedShip = it->GetShip();
+	selectedOutfit = it->GetOutfit();
+	MainAutoScroll(it);
+}
+
+
+
 void ShopPanel::DrawButton(const string &name, const Rectangle &buttonShape, bool isActive,
 	bool hovering, char keyCode)
 {
 	const Font &bigFont = FontSet::Get(18);
 	const Color *color = !isActive ? &inactive : hovering ? &hover : &active;
+	Layer::Get().capture.Button(name, keyCode, isActive, buttonShape);
 
 	FillShader::Fill(buttonShape, back);
 	bigFont.Draw(name, buttonShape.Center() - .5 * Point(bigFont.Width(name), bigFont.Height()), *color);
@@ -1465,6 +1608,53 @@ void ShopPanel::CheckSelection()
 	selectedShip = it->GetShip();
 	selectedOutfit = it->GetOutfit();
 	MainAutoScroll(it);
+}
+
+
+
+bool ShopPanel::IsAffordable(int64_t cost, const Outfit *attributes) const
+{
+	return cost + max<int64_t>(0, LicenseCost(attributes)) <= player.Accounts().Credits();
+}
+
+
+
+// The button that leads to the filters names those that are off.
+void ShopPanel::DrawFilters()
+{
+	string off;
+	for(const auto &[name, isShown] : filters)
+		if(!*isShown)
+			off += (off.empty() ? ", off: " : ", ") + name;
+	const string text = "_View" + off;
+	const Point size(FontSet::Get(18).Width(text) + 20., BUTTON_HEIGHT);
+	DrawButton(text, Rectangle(Screen::BottomRight() - Point(600. + .5 * size.X(), 20.), size), true,
+		hoverButton == 'v', 'v');
+}
+
+
+
+void ShopPanel::SelectFilters()
+{
+	vector<string> names;
+	ranges::copy(filters | views::keys, back_inserter(names));
+	const auto IsShown = [this](const string &name) -> bool & {
+		return *ranges::find(filters, name, &pair<string, bool *>::first)->second;
+	};
+	const auto Toggle = [this, IsShown](const string &name) {
+		IsShown(name) = !IsShown(name);
+		delayedAutoScroll = true;
+		return false;
+	};
+	GetUI().Push(ListDialogPanel::ShowList("Show:", names, names.front(),
+		DialogPanel::FunctionButton("Toggle", SDLK_SPACE, Toggle, nullptr), {}, IsShown));
+}
+
+
+
+void ShopPanel::SetQuantity(int quantity)
+{
+	selectedQuantity->SetText(to_string(quantity));
 }
 
 
@@ -1533,7 +1723,7 @@ vector<ShopPanel::Zone>::const_iterator ShopPanel::Selected() const
 
 // Check if the given point is within the button zone, and if so return the letter of the button.
 // Returns '\0' if the click is not within the panel, and ' ' if it's within the panel but not on a button.
-char ShopPanel::CheckButton(int x, int y)
+char ShopPanel::CheckButton(int x, int y) const
 {
 	const Point clickPoint(x, y);
 

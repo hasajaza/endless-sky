@@ -16,7 +16,6 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 
 #pragma once
 
-#include "accessibility/AccessPanelId.h"
 #include "Panel.h"
 
 #include "ClickZone.h"
@@ -25,7 +24,6 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "Information.h"
 #include "Point.h"
 #include "Rectangle.h"
-#include "text/WrappedText.h"
 
 #include <vector>
 
@@ -80,7 +78,6 @@ private:
 	Information info;
 
 	bool hasHover = false;
-	Point hoverPoint;
 
 	double entriesScroll = 0.;
 
@@ -92,6 +89,4 @@ private:
 	Rectangle entryBox;
 	Rectangle entriesContainer;
 	Point entryTextPadding;
-
-	ES_ACCESSIBLE_PANEL(StartConditionsPanel)
 };

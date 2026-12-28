@@ -31,8 +31,7 @@ using namespace std;
 
 bool BookEntry::IsEmpty() const
 {
-	return all_of(items.begin(), items.end(),
-		[](const Item &item) { return holds_alternative<std::monostate>(item); });
+	return ranges::all_of(items, [](const Item &item) { return holds_alternative<std::monostate>(item); });
 }
 
 
@@ -143,6 +142,17 @@ void BookEntry::Save(DataWriter &out) const
 const set<const Sprite *> &BookEntry::GetScenes() const
 {
 	return scenes;
+}
+
+
+
+string BookEntry::Text() const
+{
+	string text;
+	for(const Item &item : items)
+		if(holds_alternative<string>(item))
+			text += (text.empty() ? "" : "\n") + std::get<string>(item);
+	return text;
 }
 
 

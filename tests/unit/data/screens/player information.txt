@@ -1,0 +1,189 @@
+opened
+	panel PlayerInfoPanel
+		text "_Ship Info" -329 -313 0.5 1 medium 0
+		text "Player Info" -455 -313 0.75 1 bright 0
+		text _Done 437 297 0.75 1 active 0
+		text _Missions... 322 297 0.75 1 active 0
+		text _Logbook... 223 297 0.75 1 active 0
+		text "Park _All" 120 297 0.75 1 active 0
+		text "Park Lo_cal" 8 297 0.75 1 active 0
+		text player: -490 -280 0.5 1 medium 0
+		text "Rich Test" -320 -280 0.75 1 bright 0
+		text "net worth:" -490 -260 0.5 1 medium 0
+		text "5.867M credits" -354 -260 0.75 1 bright 0
+		text "fleet cargo:" -490 -240 0.5 1 medium 0
+		text "40/85 tons" -332 -240 0.75 1 bright 0
+		text "time played:" -490 -220 0.5 1 medium 0
+		text 0s -277 -220 0.75 1 bright 0
+		text "combat rating:" -490 -190 0.75 1 bright 0
+		text rank: -490 -165 0.5 1 medium 0
+		text "0 - harmless" -338 -165 0.5 1 medium 0
+		text experience: -490 -145 0.5 1 medium 0
+		text 0 -270 -145 0.5 1 medium 0
+		text "    for next rank:" -490 -125 0.5 1 medium 0
+		text 3 -269 -125 0.5 1 medium 0
+		text "piracy threat:" -490 -95 0.75 1 bright 0
+		text 0% -282 -95 0.5 1 medium 0
+		text "cargo: minimal" -490 -70 0.5 1 medium 0
+		text (+0.0) -299 -70 0.5 1 medium 0
+		text "fleet: sitting duck" -490 -50 0.5 1 medium 0
+		text (-0.0) -295 -50 0.5 1 medium 0
+		text salary: -490 -22 0.75 1 bright 0
+		text 750 -284 -22 0.5 1 medium 0
+		text licenses: -490 48 0.75 1 bright 0
+		text 3 -269 48 0.5 1 medium 0
+		text ship -240 -280 0.5 1 medium 0
+		text model -20 -280 0.5 1 medium 0
+		text system 110 -280 0.5 1 medium 0
+		text shields 263 -280 0.5 1 medium 0
+		text hull 344 -280 0.5 1 medium 0
+		text fuel 402 -280 0.5 1 medium 0
+		text crew 457 -280 0.5 1 medium 0
+		text "Calico Doubt" -240 -255 0.5 1 flagship 0
+		text "Star Barge" -20 -255 0.5 1 flagship 0
+		text Rutilicus 110 -255 0.5 1 flagship 0
+		text 100% 275 -255 0.5 1 flagship 0
+		text 100% 335 -255 0.5 1 flagship 0
+		text 300 405 -255 0.5 1 flagship 0
+		text 1 483 -255 0.5 1 flagship 0
+		text "Aunt's Phoenix" -240 -235 0.5 1 medium 0
+		text Shuttle -20 -235 0.5 1 medium 0
+		text Rutilicus 110 -235 0.5 1 medium 0
+		text 100% 275 -235 0.5 1 medium 0
+		text 100% 335 -235 0.5 1 medium 0
+		text 400 404 -235 0.5 1 medium 0
+		text 1 483 -235 0.5 1 medium 0
+		text "Boy Enchantress" -240 -215 0.5 1 medium 0
+		text Shuttle -20 -215 0.5 1 medium 0
+		text Rutilicus 110 -215 0.5 1 medium 0
+		text 100% 275 -215 0.5 1 medium 0
+		text 100% 335 -215 0.5 1 medium 0
+		text 400 404 -215 0.5 1 medium 0
+		text Parked 445 -215 0.5 1 medium 0
+		text "Fuzzy Sir" -240 -195 0.5 1 medium 0
+		text Sparrow -20 -195 0.5 1 medium 0
+		text Rutilicus 110 -195 0.5 1 medium 0
+		text 100% 275 -195 0.5 1 medium 0
+		text 100% 335 -195 0.5 1 medium 0
+		text 300 405 -195 0.5 1 medium 0
+		text 1 483 -195 0.5 1 medium 0
+		text "Republic Navy" -490 5 0.5 1 medium 0
+		text 500 -285 5 0.75 1 bright 0
+		text "Free Worlds" -490 25 0.5 1 medium 0
+		text 250 -285 25 0.75 1 bright 0
+		text City-Ship -490 75 0.5 1 medium 0
+		text Navy -490 95 0.5 1 medium 0
+		text Pilot's -490 115 0.5 1 medium 0
+		area -490 -175.5 230 1 medium
+		area -490 -80.5 230 1 medium
+		area -490 -8 230 1 medium
+		area -490 62 230 1 medium
+		area -240 -265.5 730 1 medium
+		button "_Ship Info" s 1 -328.5 -313 57 16 0
+		button "Player Info" i 1 -454.5 -313 69 16 1
+		button _Done d 1 437 297 36 16 0
+		button _Missions... m 1 322 297 66 16 0
+		button _Logbook... l 1 222.5 297 65 16 0
+		button "Park _All" a 1 119.5 297 51 16 0
+		button "Park Lo_cal" c 1 7.5 297 65 16 0
+		list fleet -250 -290 750 570 1 0 4 0
+		sprite "ui/info panel" -510 -290 1020 570 0
+		sprite "ui/three info buttons" -510 280 1020 50 0
+		sprite "ui/player tab" -510 -330 1020 40 0
+		sprite "ui/wide button" 90 280 110 50 0
+		sprite "ui/wide button" -15 280 110 50 0
+down
+	panel PlayerInfoPanel
+		text "_Ship Info" -329 -313 0.5 1 medium 0
+		text "Player Info" -455 -313 0.75 1 bright 0
+		text _Done 437 297 0.75 1 active 0
+		text _Missions... 322 297 0.75 1 active 0
+		text _Logbook... 223 297 0.75 1 active 0
+		text "Park _All" 120 297 0.75 1 active 0
+		text "Park Lo_cal" 8 297 0.75 1 active 0
+		text player: -490 -280 0.5 1 medium 0
+		text "Rich Test" -320 -280 0.75 1 bright 0
+		text "net worth:" -490 -260 0.5 1 medium 0
+		text "5.867M credits" -354 -260 0.75 1 bright 0
+		text "fleet cargo:" -490 -240 0.5 1 medium 0
+		text "40/85 tons" -332 -240 0.75 1 bright 0
+		text "time played:" -490 -220 0.5 1 medium 0
+		text 0s -277 -220 0.75 1 bright 0
+		text "combat rating:" -490 -190 0.75 1 bright 0
+		text rank: -490 -165 0.5 1 medium 0
+		text "0 - harmless" -338 -165 0.5 1 medium 0
+		text experience: -490 -145 0.5 1 medium 0
+		text 0 -270 -145 0.5 1 medium 0
+		text "    for next rank:" -490 -125 0.5 1 medium 0
+		text 3 -269 -125 0.5 1 medium 0
+		text "piracy threat:" -490 -95 0.75 1 bright 0
+		text 0% -282 -95 0.5 1 medium 0
+		text "cargo: minimal" -490 -70 0.5 1 medium 0
+		text (+0.0) -299 -70 0.5 1 medium 0
+		text "fleet: sitting duck" -490 -50 0.5 1 medium 0
+		text (-0.0) -295 -50 0.5 1 medium 0
+		text salary: -490 -22 0.75 1 bright 0
+		text 750 -284 -22 0.5 1 medium 0
+		text licenses: -490 48 0.75 1 bright 0
+		text 3 -269 48 0.5 1 medium 0
+		text ship -240 -280 0.5 1 medium 0
+		text model -20 -280 0.5 1 medium 0
+		text system 110 -280 0.5 1 medium 0
+		text shields 263 -280 0.5 1 medium 0
+		text hull 344 -280 0.5 1 medium 0
+		text fuel 402 -280 0.5 1 medium 0
+		text crew 457 -280 0.5 1 medium 0
+		text "Calico Doubt" -240 -255 0.5 1 flagship 0
+		text "Star Barge" -20 -255 0.5 1 flagship 0
+		text Rutilicus 110 -255 0.5 1 flagship 0
+		text 100% 275 -255 0.5 1 flagship 0
+		text 100% 335 -255 0.5 1 flagship 0
+		text 300 405 -255 0.5 1 flagship 0
+		text 1 483 -255 0.5 1 flagship 0
+		text "Aunt's Phoenix" -240 -235 0.5 1 medium 0
+		text Shuttle -20 -235 0.5 1 medium 0
+		text Rutilicus 110 -235 0.5 1 medium 0
+		text 100% 275 -235 0.5 1 medium 0
+		text 100% 335 -235 0.5 1 medium 0
+		text 400 404 -235 0.5 1 medium 0
+		text 1 483 -235 0.5 1 medium 0
+		text "Boy Enchantress" -240 -215 0.5 1 medium 0
+		text Shuttle -20 -215 0.5 1 medium 0
+		text Rutilicus 110 -215 0.5 1 medium 0
+		text 100% 275 -215 0.5 1 medium 0
+		text 100% 335 -215 0.5 1 medium 0
+		text 400 404 -215 0.5 1 medium 0
+		text Parked 445 -215 0.5 1 medium 0
+		text "Fuzzy Sir" -240 -195 0.5 1 medium 0
+		text Sparrow -20 -195 0.5 1 medium 0
+		text Rutilicus 110 -195 0.5 1 medium 0
+		text 100% 275 -195 0.5 1 medium 0
+		text 100% 335 -195 0.5 1 medium 0
+		text 300 405 -195 0.5 1 medium 0
+		text 1 483 -195 0.5 1 medium 0
+		text "Republic Navy" -490 5 0.5 1 medium 0
+		text 500 -285 5 0.75 1 bright 0
+		text "Free Worlds" -490 25 0.5 1 medium 0
+		text 250 -285 25 0.75 1 bright 0
+		text City-Ship -490 75 0.5 1 medium 0
+		text Navy -490 95 0.5 1 medium 0
+		text Pilot's -490 115 0.5 1 medium 0
+		area -490 -175.5 230 1 medium
+		area -490 -80.5 230 1 medium
+		area -490 -8 230 1 medium
+		area -490 62 230 1 medium
+		area -240 -265.5 730 1 medium
+		area -240 -257 730 20 dimmer
+		button "_Ship Info" s 1 -328.5 -313 57 16 0
+		button "Player Info" i 1 -454.5 -313 69 16 1
+		button _Done d 1 437 297 36 16 0
+		button _Missions... m 1 322 297 66 16 0
+		button _Logbook... l 1 222.5 297 65 16 0
+		button "Park _All" a 1 119.5 297 51 16 0
+		button "Park Lo_cal" c 1 7.5 297 65 16 0
+		list fleet -250 -290 750 570 1 1 4 1
+		sprite "ui/info panel" -510 -290 1020 570 0
+		sprite "ui/three info buttons" -510 280 1020 50 0
+		sprite "ui/player tab" -510 -330 1020 40 0
+		sprite "ui/wide button" 90 280 110 50 0
+		sprite "ui/wide button" -15 280 110 50 0

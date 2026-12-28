@@ -25,6 +25,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "GamerulesPanel.h"
 #include "Information.h"
 #include "Interface.h"
+#include "layer/Layer.h"
 #include "LoadPanel.h"
 #include "Logger.h"
 #include "MainPanel.h"
@@ -34,7 +35,6 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "Point.h"
 #include "PreferencesPanel.h"
 #include "SavedGame.h"
-#include "Ship.h"
 #include "shader/StarField.h"
 #include "StartConditionsPanel.h"
 #include "System.h"
@@ -49,7 +49,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 using namespace std;
 
 namespace {
-	const int SCROLL_MOD = 2;
+	constexpr int SCROLL_MOD = 2;
 	int scrollSpeed = 1;
 	bool showCreditsWarning = true;
 }
@@ -78,16 +78,15 @@ MenuPanel::MenuPanel(PlayerInfo &player, UI &gamePanels)
 	}
 	else if(showCreditsWarning)
 	{
-		Logger::Log("Interface \"main menu\" does not contain a box for \"credits\".", Logger::Level::WARNING);
+		Logger::Log(R"(Interface "main menu" does not contain a box for "credits".)", Logger::Level::WARNING);
 		showCreditsWarning = false;
 	}
 
 	if(gamePanels.IsEmpty())
 	{
 		gamePanels.Push(new MainPanel(player));
-		// It takes one step to figure out the planet panel should be created, and
-		// another step to actually place it. So, take two steps to avoid a flicker.
-		gamePanels.StepAll();
+		// It takes one step to figure out the planet panel should be created,
+		// to avoid a flicker.
 		gamePanels.StepAll();
 	}
 
@@ -116,7 +115,7 @@ MenuPanel::~MenuPanel()
 
 void MenuPanel::Step()
 {
-	if(Preferences::Has("Animate main menu background"))
+	if(Preferences::Has(Preferences::ANIMATE_MENU_BACKGROUND))
 	{
 		GameData::StepBackground(Point(xSpeed, yAmplitude * sin(animation * TO_RAD)));
 		animation += ySpeed;
@@ -127,8 +126,8 @@ void MenuPanel::Step()
 	{
 		scroll += scrollSpeed;
 		if(scroll < 0)
-			scroll = (20 * static_cast<long long int>(credits.size()) + 299) * SCROLL_MOD;
-		if(scroll >= (20 * static_cast<long long int>(credits.size()) + 300) * SCROLL_MOD)
+			scroll = (20 * static_cast<int>(credits.size()) + 299) * SCROLL_MOD;
+		if(scroll >= (20 * static_cast<int>(credits.size()) + 300) * SCROLL_MOD)
 			scroll = 0;
 	}
 }
@@ -261,6 +260,11 @@ void MenuPanel::DrawCredits() const
 	const auto creditsRect = mainMenuUi->GetBox("credits");
 	const int top = static_cast<int>(creditsRect.Top());
 	const int bottom = static_cast<int>(creditsRect.Bottom());
+	// Who reads them by ear gets them as one text, where the first of them comes up.
+	string all;
+	for(const string &line : credits)
+		all += line + '\n';
+	const auto whole = Layer::Get().capture.Text(all, Point(creditsRect.Left(), bottom), Color(1.f));
 	int y = bottom + 5 - scroll / SCROLL_MOD;
 	for(const string &line : credits)
 	{

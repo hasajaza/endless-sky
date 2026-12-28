@@ -16,8 +16,12 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "GameLoadingPanel.h"
 
 #include "audio/Audio.h"
+#include "Color.h"
 #include "Conversation.h"
 #include "ConversationPanel.h"
+#include "text/Font.h"
+#include "text/FontSet.h"
+#include "text/Format.h"
 #include "GameData.h"
 #include "image/MaskManager.h"
 #include "MenuAnimationPanel.h"
@@ -31,6 +35,8 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "UI.h"
 
 #include "opengl.h"
+
+#include <string>
 
 
 
@@ -95,6 +101,13 @@ void GameLoadingPanel::Draw()
 
 	GameData::DrawMenuBackground(this);
 
-	// Draw the loading circle.
+	// Draw the loading circle, and under it what it means.
 	loadingCircle.Draw(Point(), progress);
+	const Font &font = FontSet::Get(18);
+	double y = 160.;
+	for(const std::string &text : {std::string("Loading"), Format::Percentage(progress, 0)})
+	{
+		font.Draw(text, Point(-.5 * font.Width(text), y), Color(.5f, 0.f));
+		y += 25.;
+	}
 }

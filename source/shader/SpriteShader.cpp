@@ -16,6 +16,8 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "SpriteShader.h"
 
 #include "../GameData.h"
+#include "../layer/Layer.h"
+#include "../Rectangle.h"
 #include "../Screen.h"
 #include "Shader.h"
 #include "../image/Sprite.h"
@@ -109,6 +111,8 @@ void SpriteShader::Draw(const Sprite *sprite, const Point &position,
 	if(!sprite)
 		return;
 
+	Layer::Get().capture.Sprite(sprite->Name(),
+		Rectangle(position, zoom * Point(sprite->Width(), sprite->Height())));
 	Bind();
 	Add(Prepare(sprite, position, zoom, swizzle, frame, unit));
 	Unbind();
@@ -193,7 +197,7 @@ void SpriteShader::Add(const Item &item, bool withBlur)
 	glUniform2fv(positionI, 1, item.position);
 	glUniformMatrix2fv(transformI, 1, false, item.transform);
 	// Special case: check if the blur should be applied or not.
-	static const float UNBLURRED[2] = {0.f, 0.f};
+	static constexpr float UNBLURRED[2] = {0.f, 0.f};
 	glUniform2fv(blurI, 1, withBlur ? item.blur : UNBLURRED);
 	glUniform1f(clipI, item.clip);
 	glUniform1f(alphaI, item.alpha);

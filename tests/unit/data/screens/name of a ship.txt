@@ -1,0 +1,32 @@
+opened
+	panel ShipNameDialogPanel
+		text Buy 77 57 0.75 1 bright 4
+		text Cancel -13 57 0.5 1 medium 4
+		text Random -106 57 0.5 1 medium 4
+		text "Enter a name for your brand new Shuttle! (Or leave it blank to use a randomly chosen name.)" -115 -70 0.5 1 medium 4
+		area -115 10 230 20 faint
+		area -108.5 12 1 16 medium
+		button Buy " " 1 77 57 0 0 1
+		button Cancel " " 1 -12.5 57 0 0 0
+		button Random " " 1 -106 57 0 0 0
+		sprite "ui/dialog top" -145 -90 290 50 0
+		sprite "ui/dialog middle" -145 -40 290 40 0
+		sprite "ui/dialog bottom" -145 0 290 90 0
+		sprite "ui/dialog cancel" -35 40 90 50 0
+		sprite "ui/wide button" -135 40 110 50 0
+down
+	panel ShipNameDialogPanel
+		text Buy 77 57 0.75 1 bright 4
+		text Cancel -13 57 0.5 1 medium 4
+		text Random -106 57 0.5 1 medium 4
+		text "Enter a name for your brand new Shuttle! (Or leave it blank to use a randomly chosen name.)" -115 -70 0.5 1 medium 4
+		area -115 10 230 20 faint
+		area -108.5 12 1 16 medium
+		button Buy " " 1 77 57 0 0 1
+		button Cancel " " 1 -12.5 57 0 0 0
+		button Random " " 1 -106 57 0 0 0
+		sprite "ui/dialog top" -145 -90 290 50 0
+		sprite "ui/dialog middle" -145 -40 290 40 0
+		sprite "ui/dialog bottom" -145 0 290 90 0
+		sprite "ui/dialog cancel" -35 40 90 50 0
+		sprite "ui/wide button" -135 40 110 50 0

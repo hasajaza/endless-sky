@@ -15,8 +15,9 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 
 #pragma once
 
-#include "accessibility/AccessPanelId.h"
 #include "Panel.h"
+
+#include <cstdint>
 
 class Planet;
 class PlayerInfo;
@@ -41,6 +42,7 @@ protected:
 	// Only override the ones you need; the default action is to return false.
 	virtual bool KeyDown(SDL_Keycode key, Uint16 mod, const Command &command, bool isNewPress) override;
 	virtual bool Click(int x, int y, MouseButton button, int clicks) override;
+	virtual bool Hover(int x, int y) override;
 
 
 private:
@@ -63,5 +65,5 @@ private:
 	int tonsSold = 0;
 	int64_t profit = 0;
 
-	ES_ACCESSIBLE_PANEL(TradingPanel)
+	int hoverRow = -1;
 };

@@ -1,0 +1,430 @@
+# Copyright (c) 2026 by aradix85
+#
+# Endless Sky is free software: you can redistribute it and/or modify it under the
+# terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# Endless Sky is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE. See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with
+# this program. If not, see <https://www.gnu.org/licenses/>.
+
+# The keyboard help of the layer for the screen reader: every key that does something and stands on no button. The
+# buttons of a screen come before these by themselves.
+#
+# Behind "keys: " stand the names under which the lines are shown: that of a screen of the game; behind it a page or a
+# list on that screen, or the key of a button that can be pressed there; or by itself what is to be seen on any screen: "buttons" or "bars" that the arrows go through, a "list" of the game, "typing" in a field, only
+# "texts". "reading" is wherever nothing is typed, "menu" where a key leads to the main menu, and "whenever" is always.
+#
+# The name of a command, as the screen for the controls has it, becomes its key; a line with one that has no key is left
+# out. The other keys are fixed in the game, so they are written out. "to display" is the condition under which a key
+# does something. The game keeps these titles by the alphabet, a space before a comma, and so the lines are said.
+
+
+
+# In flight.
+help "keys: MainPanel"
+	`Next or previous thing around you, <Next thing around you> or <Previous thing around you>`
+	`Next or previous kind of things, <Next kind of things> or <Previous kind of things>`
+	`Go there and do what fits, <Go there>`
+	`Send the ships that get your orders there to do what fits, Shift <Go there>`
+		to display
+			"total ships (all)" > 1
+	`Add a ship of yours to those that get your orders or take it out, Shift <Go there>`
+		to display
+			"total ships (all)" > 1
+	`Land, <Land on planet / station>`
+	`Jump along your route, <Initiate hyperspace jump>`
+	`Jump with the whole fleet, Shift <Initiate hyperspace jump>`
+		to display
+			"total ships" > 1
+	`Jump with the whole fleet, <Initiate fleet jump>`
+		to display
+			"total ships" > 1
+	`Pause or go on, <Pause>`
+	`Star map, <View star map>`
+	`Player information, <View player info>`
+	`Message log, <View message log>`
+	`Next ship, <Select next ship>`
+	`Next ship that flies along with you, Shift <Select next ship>`
+	`Nearest enemy, <Select nearest hostile ship>`
+	`Nearest ship, Shift <Select nearest hostile ship>`
+	`Nearest asteroid, <Select nearest asteroid>`
+		to display
+			"ship attribute: asteroid scan power" > 0
+	`Talk to your target, <Talk to selected ship>`
+	`Talk to the planet that you chose, Shift <Talk to selected ship>`
+	`Board your target, <Board selected ship>`
+	`Board a ship of your own, Shift <Board selected ship>`
+		to display
+			"total ships (all)" > 1
+	`Scan your target as long as you hold it, <Scan selected ship>`
+		to display
+			or
+				"flagship attribute: cargo scan power" > 0
+				"flagship attribute: outfit scan power" > 0
+	`Fire, <Fire primary weapon>`
+	`Fire the secondary weapon, <Fire secondary weapon>`
+	`Next secondary weapon, <Select secondary weapon>`
+	`Choose the secondary weapon that was said last beside the others or no longer, Shift <Select secondary weapon>`
+	`Turrets at your target only or at any enemy, <Toggle turret tracking>`
+	`Fighters out or back in, <Deploy / recall fighters>`
+		to display
+			or
+				"ships (all): Fighter" > 0
+				"ships (all): Drone" > 0
+	`Fighters out until you call them back, Shift <Deploy / recall fighters>`
+		to display
+			or
+				"ships (all): Fighter" > 0
+				"ships (all): Drone" > 0
+	`Cloak or no longer, <Toggle cloaking device>`
+		to display
+			"ship attribute: cloak" > 0
+	`Your ships attack your target, <Fleet: Fight my target>`
+	`Your ships gather around you, <Fleet: Gather around me>`
+		to display
+			"total ships" > 1
+	`Next formation of your ships, Shift <Fleet: Gather around me>`
+		to display
+			"total ships" > 1
+	`Your ships hold their position or no longer, <Fleet: Hold position>`
+	`Your ships hold their fire or no longer, <Fleet: Toggle hold fire>`
+	`Your ships pick up boxes, <Fleet: Harvest flotsam>`
+	`Your ships scan your target, <Fleet: Scan my target>`
+		to display
+			or
+				"ship attribute: cargo scan power" > 0
+				"ship attribute: outfit scan power" > 0
+	`When your ships use ammunition, <Fleet: Toggle ammo usage>`
+		to display
+			"total ships" > 1
+	`Stop your ship, Shift <Reverse>`
+	`Forward, <Forward thrust>`
+	`Turn left or right, <Turn left> or <Turn right>`
+	`Turn around or fly backwards, <Reverse>`
+	`Turn to your target as long as you hold it, <Auto steer>`
+	`Afterburner, <Fire afterburner>`
+		to display
+			"flagship attribute: afterburner thrust" > 0
+	`Turn to the mouse as long as you hold it, <Mouse turning (hold)>`
+	`Turrets at the mouse as long as you hold it, <Turret aim override (hold)>`
+	`Zoom in or out, Plus or Minus`
+
+# The groups of ships are the same everywhere.
+help "keys: ShipyardPanel, MainPanel, OutfitterPanel, PlayerInfoPanel"
+	`Choose a group of your ships, 0 to 9`
+		to display
+			"total ships (all)" > 1
+	`Choose a group as well or no longer, Shift 0 to 9`
+		to display
+			"total ships (all)" > 1
+	`Make a group of the ships that you chose, Control 0 to 9`
+		to display
+			"total ships (all)" > 1
+
+
+
+# The menus.
+help "keys: MenuPanel"
+	`Manage pilots, L`
+	`Stop the credits or let them go on, Space`
+
+help "keys: MenuPanel e"
+	`Enter your ship, <Show main menu>`
+
+help "keys: LoadPanel"
+	`Next or previous one, Down or Up`
+	`To the pilots or to their saved games, Left or Right`
+
+help "keys: LoadPanel l"
+	`Load the game, Enter or E`
+
+help "keys: StartConditionsPanel"
+	`Next or previous one, Down or Up`
+	`Further on or back in the list, Page Down or Page Up`
+
+help "keys: StartConditionsPanel s"
+	`Start the game, Enter or N`
+
+help "keys: GamerulesPanel, PreferencesPanel Controls, PreferencesPanel Plugins, PreferencesPanel Settings"
+	`Next or previous one, Down or Up`
+
+help "keys: GamerulesPanel n, PreferencesPanel n"
+	`Next page, Page Up`
+
+help "keys: GamerulesPanel r, PreferencesPanel r"
+	`Previous page, Page Down`
+
+help "keys: PreferencesPanel Controls"
+	`Give the command another key, Enter`
+	`Take the key of the command away, X or Delete`
+
+help "keys: GamerulesPanel Gamerules, PreferencesPanel Settings"
+	`Change it, Enter`
+	`Set it back to its default, X or Delete`
+
+help "keys: PreferencesPanel Settings"
+	`One step down or up for a setting with a number, Left or Right`
+
+help "keys: PreferencesPanel Plugins"
+	`Switch the plugin on or off, Enter`
+
+help "keys: GamerulesPanel Presets"
+	`Take over these rules, Enter`
+
+
+
+help "keys: StartConditionsPanel, GamerulesPanel, LoadPanel, PreferencesPanel"
+	`Back, Escape or Control W`
+
+
+
+# On a planet.
+help "keys: PlanetPanel"
+	`Message log, <View message log>`
+
+help "keys: PlanetPanel, TradingPanel"
+	`Star map, <View star map>`
+
+help "keys: BankPanel, TradingPanel"
+	`Next or previous row, Down or Up`
+
+help "keys: TradingPanel"
+	`Buy, Space or Plus without Shift`
+	`Sell, Minus, Backspace or Delete`
+
+help "keys: TradingPanel e"
+	`Sell all, Shift S`
+
+help "keys: TradingPanel f"
+	`Sell the outfits, Shift O`
+
+help "keys: TradingPanel n"
+	`Sell the minerals, Shift M`
+
+help "keys: TradingPanel u"
+	`Buy all, Shift B`
+
+help "keys: HiringPanel f"
+	`Fire, Minus, Backspace or Delete`
+
+help "keys: HiringPanel h"
+	`Hire, Space or Plus without Shift`
+
+help "keys: TradingPanel, HiringPanel, OutfitterPanel, ShipyardPanel"
+	`5 at once with Shift, 20 with Control, 500 with Alt, together more`
+
+help "keys: OutfitterPanel articles, ShipyardPanel articles"
+	`Another article, Right, Left, Down or Up`
+	`Next or previous kind, Page Down or Page Up`
+
+help "keys: OutfitterPanel ships, ShipyardPanel ships"
+	`Another ship, Right, Left, Down or Up`
+		to display
+			"total ships (all)" > 1
+	`Choose the ships from here on, Shift with the arrows`
+		to display
+			"total ships (all)" > 1
+	`Choose the next ship as well or no longer, Control with the arrows`
+		to display
+			"total ships (all)" > 1
+
+help "keys: OutfitterPanel, ShipyardPanel"
+	`To your ships or to the articles, Tab`
+	`Choose how many at once, Q`
+	`Choose all ships that are the same as this one, A`
+		to display
+			"total ships (all)" > 1
+	`Map of where it is for sale, <View star map>`
+	`Park the ships that you chose or no longer, K or Shift P`
+		to display
+			"total ships (all)" > 1
+	`Leave, Escape, D or Control W`
+
+
+
+# The pilot, the ships and the logs.
+help "keys: PlayerInfoPanel"
+	`Next or previous ship, Down or Up`
+	`Further on or back in the list, Page Down or Page Up`
+	`First or last ship, Home or End`
+	`Choose the ships from here on, Shift Down or Shift Up`
+		to display
+			"total ships (all)" > 1
+	`Choose the next or previous ship as well, Control Down or Control Up`
+		to display
+			"total ships (all)" > 1
+	`Sort by the value that was said last and then the other way round, R`
+		to display
+			"total ships (all)" > 1
+	`Close, Escape or Control W`
+	`Close, <View player info>`
+
+help "keys: PlayerInfoPanel s"
+	`Ship information, Enter or Control Tab`
+
+help "keys: PlayerInfoPanel a"
+	`Move the ships that you chose in the order, Control Shift Down or Control Shift Up`
+
+help "keys: PlayerInfoPanel k, ShipInfoPanel k"
+	`Park or no longer, Shift P`
+
+help "keys: ShipInfoPanel"
+	`Next or previous thing on board, Down or Up`
+	`Next or previous ship, Right or Left`
+		to display
+			"total ships (all)" > 1
+	`Player information, Control Tab`
+	`Close, Escape or Control W`
+
+help "keys: ShipInfoPanel c"
+	`Jettison, J`
+
+help "keys: ShipInfoPanel j"
+	`Jettison, C`
+
+help "keys: LogbookPanel"
+	`Next or previous page, Down or Up`
+
+help "keys: MessageLogPanel"
+	`Older or newer message, Up or Down`
+	`Day before or day after, Page Up or Page Down`
+	`Oldest or newest, Home or End`
+	`Close, Escape, D or Control W`
+	`Close, <View message log>`
+
+
+
+# Boarding, talking and dialogs.
+help "keys: BoardingPanel"
+	`Ship information, <View player info>`
+
+# During a fight none of these does anything.
+help "keys: BoardingPanel d"
+	`Next or previous one, Down or Up`
+	`Further on or back in the list, Page Down or Page Up`
+	`First or last one, Home or End`
+	`Leave, X, Escape or Control W`
+
+help "keys: ConversationPanel list"
+	`Next or previous answer, Down or Up`
+	`Give the answer, Enter`
+	`Give an answer at once, its number`
+
+help "keys: ConversationPanel list, ConversationPanel texts"
+	`Star map, <View star map>`
+
+help "keys: ConversationPanel texts"
+	`Go on, Enter or D`
+
+help "keys: ConversationPanel typing"
+	`First name or last name, Tab`
+
+help "keys: DialogPanel, OptionalInputDialogPanel, ShipNameDialogPanel"
+	`Next or previous paragraph, Down or Up`
+
+help "keys: DialogPanel texts"
+	`Press the button that is chosen, Enter or Space`
+
+help "keys: DialogPanel typing, OptionalInputDialogPanel, ShipNameDialogPanel"
+	`Press the button that is chosen, Enter`
+
+help "keys: ListDialogPanel"
+	`Next or previous one, Down or Up`
+	`Press the button that is chosen, Enter or Space`
+
+help "keys: ListDialogPanel Delete"
+	`Delete, Delete`
+
+help "keys: ListDialogPanel Load"
+	`Load, L`
+
+help "keys: ListDialogPanel, DialogPanel Cancel, DialogPanel Decline, OptionalInputDialogPanel, ShipNameDialogPanel"
+	`Another button, Left, Right or Tab`
+
+help "keys: DialogPanel Accept"
+	`Accept, A`
+	`Decline, D or Control W`
+	`Star map, M`
+
+help "keys: ShipNameDialogPanel, DialogPanel OK, DialogPanel typing, HailPanel, ListDialogPanel, OptionalInputDialogPanel"
+	`Close, Escape or Control W`
+
+help "keys: HailPanel p"
+	`Offer or pay a bribe, B or O`
+
+help "keys: typing"
+	`Take away the last sign, Backspace or Delete`
+	`Copy, cut or paste in a field for text, Control C, Control X or Control V`
+
+
+
+# The maps.
+help "keys: MapDetailPanel Systems, MapOutfitterPanel Systems, MapShipyardPanel Systems, MissionPanel Systems"
+	`Next or previous place, Down or Up`
+	`Next or previous group, Page Down or Page Up`
+
+help "keys: MapDetailPanel, MapOutfitterPanel, MapShipyardPanel, MissionPanel Systems"
+	`Let your route go on to there, Shift Enter`
+
+help "keys: MapDetailPanel list"
+	`Your own system, Home or Space`
+	`Another exit as the end of your route, Tab or <Initiate hyperspace jump>`
+	`One jump more, Shift Tab or Shift <Initiate hyperspace jump>`
+	`One jump less, Backspace or Delete`
+
+help "keys: MapOutfitterPanel articles, MapShipyardPanel articles"
+	`Next or previous article, Down or Up`
+	`Next or previous kind, Page Down or Page Up`
+	`No article but the places of every shop, Home or Space`
+
+help "keys: MapOutfitterPanel Systems, MapShipyardPanel Systems"
+	`Your own system, Home or Space`
+
+help "keys: MissionPanel Systems"
+	`The first job, Home or Space`
+
+help "keys: MissionPanel a"
+	`Accept and make room for it without asking, Control A`
+
+help "keys: MissionPanel, LogbookPanel, MapDetailPanel, MapOutfitterPanel, MapShipyardPanel"
+	`Close, Escape or Control W`
+	`Close, <View star map>`
+
+
+
+# Any screen.
+help "keys: bars"
+	`Next or previous one, Down or Up`
+	`More or less, Right or Left`
+
+help "keys: buttons"
+	`Next or previous button, Down or Up`
+	`Press that button, Enter`
+
+help "keys: menu"
+	`Main menu, <Show main menu>`
+
+help "keys: reading"
+	`Next or previous value, <Say the next value> or <Say the previous value>`
+	`Explain what was said last, <Explain what was said>`
+	`Repeat what was said and what came after, <Repeat what was said> or <Repeat what came after>`
+	`Say where you are, <Say where you are>`
+
+help "keys: whenever"
+	`Fast forward, <Toggle fast-forward>`
+	`Full screen, <Toggle fullscreen>`
+	`Full screen, Alt Enter`
+	`Show how fast the game runs, <Toggle performance info>`
+
+
+
+# How to ask for all this, and before it for the help of the game itself.
+help "keys of help: BankPanel, HiringPanel, MainPanel, MapDetailPanel, MapOutfitterPanel, MapShipyardPanel, MissionPanel, OutfitterPanel, PlayerInfoPanel, ShipInfoPanel, ShipyardPanel, TradingPanel"
+	`Help, <Show help>`
+
+help "keys of help: whenever"
+	`Keyboard help, Control <Show help>`

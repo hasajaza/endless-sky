@@ -15,16 +15,13 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 
 #pragma once
 
-#include "accessibility/AccessPanelId.h"
 #include "MapPanel.h"
 
 #include "ClickZone.h"
 #include "MapPlanetCard.h"
-#include "Point.h"
 #include "ScrollBar.h"
 #include "ScrollVar.h"
 
-#include <map>
 #include <vector>
 
 class Planet;
@@ -42,6 +39,7 @@ class MapDetailPanel : public MapPanel {
 public:
 	explicit MapDetailPanel(PlayerInfo &player, const System *system = nullptr, bool fromMission = false);
 	explicit MapDetailPanel(const MapPanel &panel, bool isStars);
+	virtual ~MapDetailPanel() override;
 
 	virtual void Step() override;
 	virtual void Draw() override;
@@ -71,6 +69,8 @@ private:
 	void ResizeTextArea();
 	void GeneratePlanetCards(const System &system);
 	void DrawInfo();
+	// Send the fleet to this place in the selected system. Whether the player may do that now.
+	bool SendFleet(const Point &place);
 
 	// Set the commodity coloring, and update the player info as well.
 	void SetCommodity(int index);
@@ -95,9 +95,10 @@ private:
 
 	std::shared_ptr<TextArea> description = nullptr;
 	bool descriptionVisible = false;
-	int descriptionXOffset;
+	int descriptionXOffset = 0;
 
 	std::vector<ClickZone<int>> clickZones;
 
-	ES_ACCESSIBLE_PANEL(MapDetailPanel)
+	friend class Chart;
+	friend class Coloring;
 };

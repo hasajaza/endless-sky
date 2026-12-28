@@ -1,0 +1,104 @@
+opened
+	panel MessageLogPanel
+		text `(Response to your hail) Republic planet "New Boston": You are cleared to land, Calico Doubt.` -900 506 0.75 1 "message log category normal" 1 messages chosen
+		text "Landing on New Boston." -900 481 0.75 1 "message log category normal" 2 "other messages"
+		text "Unable to send hail: no target selected." -900 456 1 1 "message log category high" 3 "other messages"
+		text "Entering the Rutilicus system on Thu, 25 Nov 3013." -900 431 1 1 "message log category daily" 4 "other messages"
+		text "You paid 200 credits in crew salaries and 2,503 credits in mortgages." -900 406 0.75 1 "message log category normal" 5 "other messages"
+		text "You receive 750 credits salary." -900 381 0.75 1 "message log category normal" 6 "other messages"
+		text "Landing on New Boston." -900 356 0.75 1 "message log category normal" 7 "other messages"
+		text "Entering the Rutilicus system on Wed, 24 Nov 3013." -900 331 1 1 "message log category daily" 8 "other messages"
+		text "You paid 2,503 credits in mortgages." -900 306 0.75 1 "message log category normal" 9 "other messages"
+		text "Landing on New Boston." -900 281 0.75 1 "message log category normal" 10 "other messages"
+		text "Entering the Rutilicus system on Tue, 23 Nov 3013." -900 256 1 1 "message log category daily" 11 "other messages"
+		text "You paid 2,503 credits in mortgages." -900 231 0.75 1 "message log category normal" 12 "other messages"
+		text `Merchant ship "Jolene": Life as a freelancer merchant has really opened my mind.` -900 206 0.75 1 "message log category normal" 13 "other messages"
+		text "Landing on New Boston." -900 181 0.75 1 "message log category normal" 14 "other messages"
+		text "Entering the Rutilicus system on Mon, 22 Nov 3013." -900 156 1 1 "message log category daily" 15 "other messages"
+		text "You paid 2,503 credits in mortgages." -900 131 0.75 1 "message log category normal" 16 "other messages"
+		text "Engaging autopilot to jump to the Rutilicus system." -900 106 0.75 1 "message log category normal" 17 "other messages"
+		text "Disengaging autopilot." -900 81 0.75 1 "message log category normal" 18 "other messages"
+		text "Landing on New Greenland." -900 56 0.75 1 "message log category normal" 19 "other messages"
+		text "Disengaging autopilot." -900 31 0.75 1 "message log category normal" 20 "other messages"
+		text "Engaging autopilot to jump to the Rutilicus system." -900 6 0.75 1 "message log category normal" 21 "other messages"
+		text "Entering the Arcturus system on Sun, 21 Nov 3013." -900 -19 1 1 "message log category daily" 22 "other messages"
+		text "You paid 2,503 credits in mortgages." -900 -44 0.75 1 "message log category normal" 23 "other messages"
+		text `Merchant ship "Cloudflare": Check out the race in Syndicate space. ` -900 -69 0.75 1 "message log category normal" 24 "other messages"
+		text "Landing on New Greenland." -900 -94 0.75 1 "message log category normal" 25 "other messages"
+		text "Unable to send hail: no target selected." -900 -119 1 1 "message log category high" 26 "other messages"
+		text `Merchant ship "Cloudflare": The Thundergods obliterated the Redeemers, as usual. You shoulda seen it!` -900 -163 0.75 1 "message log category normal" 27 "other messages"
+		text "Unable to send hail: no target selected." -900 -188 1 1 "message log category high" 28 "other messages"
+		text `To see a help message again, press "F1". To see all help messages again, go to the main menu, select Preferences, go to Settings, then locate and select "Reactivate first-time help."` -900 -251 0.75 1 "message log category normal" 29 "other messages"
+		text `For the main menu, press "Escape". The control key bindings can be viewed and changed in the preferences.` -900 -295 0.75 1 "message log category normal" 30 "other messages"
+		text `Press "M" to bring up your map. Select a destination, then close the map and press "J" to jump. Press "L" to land.` -900 -339 0.75 1 "message log category normal" 31 "other messages"
+		text "Entering the Arcturus system on Sat, 20 Nov 3013." -900 -364 1 1 "message log category daily" 32 "other messages"
+		text "You paid 2,503 credits in mortgages." -900 -389 0.75 1 "message log category normal" 33 "other messages"
+		text "" 285 -8 0.75 1 active 34
+		text "" -200 512 0.75 1 active 34
+		text "Hide less _important messages" -261 512 0.75 1 active 34
+		text "" -270 522 0.75 1 active 34
+		text _Clear -274 462 0.75 1 active 34
+		area -905 501 560 44 faint
+		button "" d 1 285 -8 0 16 0
+		button "" A 1 -200 512 0 16 0
+		button "Hide less _important messages" i 1 -261 512 130 44 0
+		button "" i 1 -270 522 0 16 0
+		button _Clear c 1 -273.5 462 35 16 0
+		list messages -910 -550 570 1100 1 33 33 0
+		sprite "ui/right edge" -340 -550 30 1000 0
+		sprite "ui/right edge" -340 450 30 1000 0
+		sprite "ui/message log key" -300 490 200 60 0
+		sprite ui/unchecked -280 510 20 20 0
+		sprite "ui/dialog cancel" -301 445 90 50 0
+down
+	panel MessageLogPanel
+		text `(Response to your hail) Republic planet "New Boston": You are cleared to land, Calico Doubt.` -900 506 0.75 1 "message log category normal" 1 messages chosen
+		text "Landing on New Boston." -900 481 0.75 1 "message log category normal" 2 "other messages"
+		text "Unable to send hail: no target selected." -900 456 1 1 "message log category high" 3 "other messages"
+		text "Entering the Rutilicus system on Thu, 25 Nov 3013." -900 431 1 1 "message log category daily" 4 "other messages"
+		text "You paid 200 credits in crew salaries and 2,503 credits in mortgages." -900 406 0.75 1 "message log category normal" 5 "other messages"
+		text "You receive 750 credits salary." -900 381 0.75 1 "message log category normal" 6 "other messages"
+		text "Landing on New Boston." -900 356 0.75 1 "message log category normal" 7 "other messages"
+		text "Entering the Rutilicus system on Wed, 24 Nov 3013." -900 331 1 1 "message log category daily" 8 "other messages"
+		text "You paid 2,503 credits in mortgages." -900 306 0.75 1 "message log category normal" 9 "other messages"
+		text "Landing on New Boston." -900 281 0.75 1 "message log category normal" 10 "other messages"
+		text "Entering the Rutilicus system on Tue, 23 Nov 3013." -900 256 1 1 "message log category daily" 11 "other messages"
+		text "You paid 2,503 credits in mortgages." -900 231 0.75 1 "message log category normal" 12 "other messages"
+		text `Merchant ship "Jolene": Life as a freelancer merchant has really opened my mind.` -900 206 0.75 1 "message log category normal" 13 "other messages"
+		text "Landing on New Boston." -900 181 0.75 1 "message log category normal" 14 "other messages"
+		text "Entering the Rutilicus system on Mon, 22 Nov 3013." -900 156 1 1 "message log category daily" 15 "other messages"
+		text "You paid 2,503 credits in mortgages." -900 131 0.75 1 "message log category normal" 16 "other messages"
+		text "Engaging autopilot to jump to the Rutilicus system." -900 106 0.75 1 "message log category normal" 17 "other messages"
+		text "Disengaging autopilot." -900 81 0.75 1 "message log category normal" 18 "other messages"
+		text "Landing on New Greenland." -900 56 0.75 1 "message log category normal" 19 "other messages"
+		text "Disengaging autopilot." -900 31 0.75 1 "message log category normal" 20 "other messages"
+		text "Engaging autopilot to jump to the Rutilicus system." -900 6 0.75 1 "message log category normal" 21 "other messages"
+		text "Entering the Arcturus system on Sun, 21 Nov 3013." -900 -19 1 1 "message log category daily" 22 "other messages"
+		text "You paid 2,503 credits in mortgages." -900 -44 0.75 1 "message log category normal" 23 "other messages"
+		text `Merchant ship "Cloudflare": Check out the race in Syndicate space. ` -900 -69 0.75 1 "message log category normal" 24 "other messages"
+		text "Landing on New Greenland." -900 -94 0.75 1 "message log category normal" 25 "other messages"
+		text "Unable to send hail: no target selected." -900 -119 1 1 "message log category high" 26 "other messages"
+		text `Merchant ship "Cloudflare": The Thundergods obliterated the Redeemers, as usual. You shoulda seen it!` -900 -163 0.75 1 "message log category normal" 27 "other messages"
+		text "Unable to send hail: no target selected." -900 -188 1 1 "message log category high" 28 "other messages"
+		text `To see a help message again, press "F1". To see all help messages again, go to the main menu, select Preferences, go to Settings, then locate and select "Reactivate first-time help."` -900 -251 0.75 1 "message log category normal" 29 "other messages"
+		text `For the main menu, press "Escape". The control key bindings can be viewed and changed in the preferences.` -900 -295 0.75 1 "message log category normal" 30 "other messages"
+		text `Press "M" to bring up your map. Select a destination, then close the map and press "J" to jump. Press "L" to land.` -900 -339 0.75 1 "message log category normal" 31 "other messages"
+		text "Entering the Arcturus system on Sat, 20 Nov 3013." -900 -364 1 1 "message log category daily" 32 "other messages"
+		text "You paid 2,503 credits in mortgages." -900 -389 0.75 1 "message log category normal" 33 "other messages"
+		text "" 285 -8 0.75 1 active 34
+		text "" -200 512 0.75 1 active 34
+		text "Hide less _important messages" -261 512 0.75 1 active 34
+		text "" -270 522 0.75 1 active 34
+		text _Clear -274 462 0.75 1 active 34
+		area -905 501 560 44 faint
+		button "" d 1 285 -8 0 16 0
+		button "" A 1 -200 512 0 16 0
+		button "Hide less _important messages" i 1 -261 512 130 44 0
+		button "" i 1 -270 522 0 16 0
+		button _Clear c 1 -273.5 462 35 16 0
+		list messages -910 -550 570 1100 1 33 33 0
+		sprite "ui/right edge" -340 -550 30 1000 0
+		sprite "ui/right edge" -340 450 30 1000 0
+		sprite "ui/message log key" -300 490 200 60 0
+		sprite ui/unchecked -280 510 20 20 0
+		sprite "ui/dialog cancel" -301 445 90 50 0

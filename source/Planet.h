@@ -19,7 +19,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "Port.h"
 #include "Sale.h"
 #include "Shop.h"
-#include "WeightedList.h"
+#include "data_structures/WeightedList.h"
 
 #include <list>
 #include <memory>
@@ -108,6 +108,8 @@ public:
 	bool HasShipyard() const;
 	// Get the list of ships in the permanent shipyard.
 	const Sale<Ship> &ShipyardStock() const;
+	// Whether the permanent shipyard has this ship, without putting together its whole stock.
+	bool Sells(const Ship *ship) const;
 	// Get the list of shipyards currently available on this planet.
 	// This will include conditionally available shops.
 	std::set<const Shop<Ship> *> Shipyards() const;
@@ -116,6 +118,8 @@ public:
 	bool HasOutfitter() const;
 	// Get the list of outfits available from the permanent outfitter.
 	const Sale<Outfit> &OutfitterStock() const;
+	// Whether the permanent outfitter has this outfit, without putting together its whole stock.
+	bool Sells(const Outfit *outfit) const;
 	// Get the list of outitters available on this planet.
 	// This will include conditionally available shops.
 	std::set<const Shop<Outfit> *> Outfitters() const;
@@ -232,4 +236,6 @@ private:
 
 	Wormhole *wormhole = nullptr;
 	std::vector<const System *> systems;
+
+	friend class BridgeWorld;
 };

@@ -15,7 +15,6 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 
 #pragma once
 
-#include "accessibility/AccessPanelId.h"
 #include "Panel.h"
 
 #include "ClickZone.h"
@@ -25,14 +24,12 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 
 #include <map>
 #include <memory>
-#include <set>
 #include <string>
 #include <vector>
 
 class Color;
 class Outfit;
 class PlayerInfo;
-class Rectangle;
 
 
 
@@ -61,7 +58,19 @@ protected:
 private:
 	// Handle a change to what ship is shown.
 	void UpdateInfo();
-	void ClearZones();
+	void ClearInfoZones();
+
+	// Select one of the things aboard by its number, in the order of the zones: outfits, weapons, cargo, and what cannot
+	// be jettisoned. With -1, or a number that nothing has, nothing is selected.
+	void Select(int index);
+	int CountThings() const;
+	bool CanMoveWeapons() const;
+	// Only a gun with a gun, and a turret with a turret.
+	bool CanSwapWeapons() const;
+	// Take up the selected weapon, or swap it with the one that was picked up.
+	void MoveWeapon();
+	// What is drawn from now on is the selected row or the heading over it, or else about the ship if nothing is selected.
+	void Tell(bool isSelected, bool isHeading = false) const;
 
 	// Draw the ship tab (and its subsections).
 	void DrawShipStats(const Rectangle &bounds);
@@ -71,7 +80,7 @@ private:
 
 	// Helper functions.
 	void DrawLine(const Point &from, const Point &to, const Color &color) const;
-	bool Hover(const Point &point);
+	bool Hover();
 	bool Rename(const std::string &name);
 	bool CanDump() const;
 	void Dump();
@@ -90,11 +99,15 @@ private:
 	ShipInfoDisplay info;
 	std::map<std::string, std::vector<const Outfit *>> outfits;
 
+	// Where the name of the ship stands.
+	Rectangle nameZone;
 	// Track all the clickable parts of the UI (other than the buttons).
 	std::vector<ClickZone<int>> zones;
 	std::vector<ClickZone<std::string>> commodityZones;
 	std::vector<ClickZone<const Outfit *>> plunderZones;
 	std::vector<ClickZone<const Outfit *>> outfitZones;
+	// Mission cargo and passengers, by their number.
+	std::vector<ClickZone<int>> otherZones;
 	// Keep track of which item the mouse is hovering over and which item is
 	// currently being dragged.
 	int hoverIndex = -1;
@@ -105,12 +118,14 @@ private:
 
 	InfoPanelState panelState;
 
-	// Track the current mouse location.
-	Point hoverPoint;
 	// Track whether a commodity, plundered outfit, or installed outfit is selected to jettison.
 	std::string selectedCommodity;
 	const Outfit *selectedPlunder = nullptr;
 	const Outfit *selectedOutfit = nullptr;
-
-	ES_ACCESSIBLE_PANEL(ShipInfoPanel)
+	// These, and the weapons, can be selected with the keys as well.
+	int selectedIndex = -1;
+	int selectedWeapon = -1;
+	int selectedOther = -1;
+	// The weapon that is being moved to another hardpoint with the keys.
+	int movingWeapon = -1;
 };

@@ -15,7 +15,6 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 
 #pragma once
 
-#include "accessibility/AccessPanelId.h"
 #include "Panel.h"
 
 #include <string>
@@ -63,8 +62,6 @@ private:
 	double yAmplitude = 0.;
 
 	std::vector<std::string> credits;
-	long long int scroll = 0;
+	int scroll = 0;
 	bool scrollingPaused = false;
-
-	ES_ACCESSIBLE_PANEL(MenuPanel)
 };

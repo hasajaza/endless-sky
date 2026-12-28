@@ -18,11 +18,14 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "text/Alignment.h"
 #include "Color.h"
 #include "Date.h"
+#include "DialogPanel.h"
 #include "text/DisplayText.h"
 #include "shader/FillShader.h"
 #include "text/Font.h"
 #include "text/FontSet.h"
+#include "text/Format.h"
 #include "GameData.h"
+#include "layer/Layer.h"
 #include "text/Layout.h"
 #include "shader/PointerShader.h"
 #include "Preferences.h"
@@ -40,16 +43,16 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 using namespace std;
 
 namespace {
-	const double SIDEBAR_WIDTH = 100.;
-	const double TEXT_WIDTH = 400.;
-	const double PAD = 10.;
-	const double WIDTH = SIDEBAR_WIDTH + TEXT_WIDTH;
-	const double LINE_HEIGHT = 25.;
+	constexpr double SIDEBAR_WIDTH = 100.;
+	constexpr double TEXT_WIDTH = 400.;
+	constexpr double PAD = 10.;
+	constexpr double WIDTH = SIDEBAR_WIDTH + TEXT_WIDTH;
+	constexpr double LINE_HEIGHT = 25.;
 
 	// The minimum distance in pixels between the selected month and the edge of the screen before the month gets centered
-	const double MINIMUM_SELECTION_DISTANCE = LINE_HEIGHT * 3;
+	constexpr double MINIMUM_SELECTION_DISTANCE = LINE_HEIGHT * 3;
 
-	const double GAP = 30.;
+	constexpr double GAP = 30.;
 	const string MONTH[] = {
 		"  January", "  February", "  March", "  April", "  May", "  June",
 		"  July", "  August", "  September", "  October", "  November", "  December"};
@@ -57,14 +60,26 @@ namespace {
 
 
 
-LogbookPanel::LogbookPanel(PlayerInfo &player)
-	: MapPanel(player, SHOW_GOVERNMENT)
+LogbookPanel::LogbookPanel(PlayerInfo &player, const string &text)
+	: MapPanel(player, SHOW_GOVERNMENT), sections(SectionsWith(text))
 {
 	isSimplified = true;
 	SetInterruptible(false);
-	CreateSections();
-	if(!sections.empty())
-		selection = AvailableSelections(false).back();
+	vector<Selection> pages = AvailableSelections(false);
+	erase(pages, Selection());
+	// What was searched for is followed from its beginning.
+	if(!pages.empty())
+		selection = text.empty() ? pages.back() : pages.front();
+	if(!text.empty())
+	{
+		size_t count = 0;
+		for(const Section &section : sections | views::values)
+			for(const Page &page : section | views::values)
+				count += page.entries.size();
+		found = "Entries with \"" + text + "\": " + to_string(count);
+		Layer::Get().Say(found);
+	}
+	ScrollToSelection();
 }
 
 
@@ -78,8 +93,8 @@ void LogbookPanel::Step()
 	if(!hasLoadedScenes)
 	{
 		hasLoadedScenes = true;
-		for(const auto &entry : player.Logbook())
-			for(const Sprite *scene : entry.second.GetScenes())
+		for(const auto &entry : player.Logbook() | views::values)
+			for(const Sprite *scene : entry.GetScenes())
 				SpriteLoadManager::LoadDeferred(GetUI().AsyncQueue(), scene);
 	}
 }
@@ -88,11 +103,15 @@ void LogbookPanel::Step()
 
 void LogbookPanel::Draw()
 {
+	// The map has a screen of its own. Here it only shows where an entry was written, and the entry says that.
+	Capture &capture = Layer::Get().capture;
+	capture.About("map");
 	MapPanel::Draw();
 	DrawOrbits();
 	DrawKey();
 	DrawSelectedEntry();
 	DrawLogbook();
+	capture.About({});
 	FinishDrawing("is ports");
 }
 
@@ -130,11 +149,11 @@ bool LogbookPanel::KeyDown(SDL_Keycode key, Uint16 mod, const Command &command, 
 		if(key == SDLK_DOWN)
 		{
 			++i;
+			if(i >= selections.size())
+				i = 0;
 			// Skip expanded entries.
 			if(selections[i].first.empty())
 				++i;
-			if(i >= selections.size())
-				i = 0;
 		}
 		else if(i)
 		{
@@ -157,25 +176,15 @@ bool LogbookPanel::KeyDown(SDL_Keycode key, Uint16 mod, const Command &command, 
 			selection = selections[i];
 			scroll = 0.;
 			selectedEntry = nullptr;
-
-			selections = AvailableSelections();
-			// Find our currently selected item again
-			for(i = 0 ; i < selections.size(); ++i)
-				if(selections[i] == selection)
-					break;
-
-			if(i == selections.size())
-				return true;
-
-			// Check if it's too far down or up
-			int position = i * LINE_HEIGHT - categoryScroll;
-
-			// If it's out of bounds, recenter it
-			if(position < MINIMUM_SELECTION_DISTANCE || position > (Screen::Height() - MINIMUM_SELECTION_DISTANCE))
-				categoryScroll = position - (Screen::Height() / 2);
-
-			categoryScroll = max(categoryScroll, 0.);
+			ScrollToSelection();
 		}
+	}
+	else if(key == 'f')
+	{
+		GetUI().Push(DialogPanel::RequestStringWithValidation(this, &LogbookPanel::ShowOnly,
+			[this](const string &text) { return !SectionsWith(text).empty(); },
+			"Show only entries with (empty for all):"));
+		sound = UI::UISound::NONE;
 	}
 	else
 		return MapPanel::KeyDown(key, mod, command, isNewPress);
@@ -243,7 +252,6 @@ bool LogbookPanel::Scroll(double dx, double dy)
 
 bool LogbookPanel::Hover(int x, int y)
 {
-	hoverPoint = Point(x, y);
 	return MapPanel::Hover(x, y);
 }
 
@@ -256,24 +264,48 @@ LogbookPanel::Entry::Entry(const string &heading, const BookEntry &body)
 
 
 
-void LogbookPanel::CreateSections()
+OrderedMap<string, LogbookPanel::Section> LogbookPanel::SectionsWith(const string &text) const
 {
-	sections.clear();
+	OrderedMap<string, Section> result;
+	const auto Add = [&text, &result](const string &category, const string &subcategory, PageType type,
+			const string &heading, const BookEntry &entry) {
+		if(Format::Search(heading + '\n' + entry.Text(), text) >= 0)
+			result[category].insert({subcategory, Page(type)}).first->second.entries.emplace_back(heading, entry);
+	};
 	// Special logs aren't expandable, and so they have the same category and subcategory name.
 	for(const auto &[category, entries] : player.SpecialLogs())
-	{
-		Section &section = sections[category];
-		Page &page = section.insert({category, Page(PageType::SPECIAL)}).first->second;
 		for(const auto &[heading, entry] : entries)
-			page.entries.emplace_back(heading, entry);
-	}
+			Add(category, category, PageType::SPECIAL, heading, entry);
 	// For the rest of the logbook, the category is the year, the subcategory is the month.
 	for(const auto &[date, entry] : player.Logbook())
 	{
-		Section &section = sections[to_string(date.Year())];
-		Page &page = section.insert({MONTH[date.Month() - 1], Page(PageType::DATE)}).first->second;
-		page.entries.emplace_back(date.ToString(), entry);
+		// Behind the date stands where the player was.
+		const System *source = entry.SourceSystem();
+		const bool isKnown = source && source->IsValid() && player.CanView(*source);
+		Add(to_string(date.Year()), MONTH[date.Month() - 1], PageType::DATE,
+			date.ToString() + (isKnown ? ", " + source->DisplayName() : ""), entry);
 	}
+	return result;
+}
+
+
+
+void LogbookPanel::ShowOnly(const string &text)
+{
+	GetUI().Pop(this);
+	GetUI().Push(new LogbookPanel(player, text));
+}
+
+
+
+// If the selected page is out of sight, or nearly, center it.
+void LogbookPanel::ScrollToSelection()
+{
+	const vector<Selection> selections = AvailableSelections();
+	const double y = LINE_HEIGHT * (ranges::find(selections, selection) - selections.begin());
+	if(y - categoryScroll < MINIMUM_SELECTION_DISTANCE
+			|| y - categoryScroll > Screen::Height() - MINIMUM_SELECTION_DISTANCE)
+		categoryScroll = max(0., y - Screen::Height() / 2);
 }
 
 
@@ -400,10 +432,18 @@ void LogbookPanel::DrawLogbook()
 	Point pos = Screen::TopLeft() + Point(PAD, PAD - categoryScroll);
 	Point zoneStart;
 	Point zoneSize = Point(SIDEBAR_WIDTH, LINE_HEIGHT);
+	Capture &capture = Layer::Get().capture;
+	vector<Selection> pages = AvailableSelections(false);
+	erase(pages, Selection());
+	capture.List("pages", Rectangle::FromCorner(Screen::TopLeft(), Point(SIDEBAR_WIDTH, Screen::Height())), true,
+		{static_cast<int>(ranges::find(pages, selection) - pages.begin()) + 1, static_cast<int>(pages.size())});
 	for(const auto &[name, section] : sections)
 	{
 		zoneStart = pos;
 		bool isExpandable = section.size() != 1 || name != section.front().first;
+		// Over the selected page stands its year.
+		capture.About(selection.first == name ? "pages" : "other pages");
+		capture.Row(selection.first == name && !isExpandable);
 		if(selection.first == name && !isExpandable)
 		{
 			FillShader::Fill(pos + highlightOffset - Point(1., 0.), highlightSize + Point(0., 2.), lineColor);
@@ -418,6 +458,8 @@ void LogbookPanel::DrawLogbook()
 		for(const auto &pageName : section | views::keys)
 		{
 			zoneStart = pos;
+			capture.About(selection.second == pageName ? "pages" : "other pages");
+			capture.Row(selection.second == pageName);
 			if(selection.second == pageName)
 			{
 				FillShader::Fill(pos + highlightOffset - Point(1., 0.), highlightSize + Point(0., 2.), lineColor);
@@ -429,7 +471,7 @@ void LogbookPanel::DrawLogbook()
 		}
 	}
 
-	maxCategoryScroll = max(0., maxCategoryScroll + pos.Y() - Screen::Bottom());
+	maxCategoryScroll = max(0., categoryScroll + pos.Y() - Screen::Bottom());
 
 	auto it = sections.find(selection.first);
 	if(it == sections.end())
@@ -448,18 +490,33 @@ void LogbookPanel::DrawLogbook()
 	// Draw the main text.
 	pos = Screen::TopLeft() + Point(SIDEBAR_WIDTH + PAD, PAD + .5 * (LINE_HEIGHT - mainFont.Height()) - scroll);
 
+	if(!found.empty())
+	{
+		capture.About({});
+		wrap.Wrap(found);
+		wrap.Draw(pos, bright);
+		pos.Y() += wrap.Height() + GAP;
+	}
+
 	const auto layout = Layout(static_cast<int>(TEXT_WIDTH - 2. * PAD), Alignment::RIGHT);
+	capture.About("pages");
+	capture.Row(false);
 	for(const Entry &entry : page.entries)
 	{
 		zoneStart = pos - Point(.5 * PAD, 0);
 
 		// Dates and special pages only have a heading.
 		// The date page headings are shifted to the right and dimmed.
-		if(page.type == PageType::DATE)
-			mainFont.Draw({entry.heading, layout}, pos + Point(0., textOffset.Y()), dim);
-		else
-			mainFont.Draw(entry.heading, pos + textOffset, bright);
+		{
+			// To who hears it the heading is a label, and all that stands under it one text.
+			const auto label = capture.Text(entry.heading + ':', pos, dim);
+			if(page.type == PageType::DATE)
+				mainFont.Draw({entry.heading, layout}, pos + Point(0., textOffset.Y()), dim);
+			else
+				mainFont.Draw(entry.heading, pos + textOffset, bright);
+		}
 		pos.Y() += LINE_HEIGHT;
+		const auto whole = capture.Text(entry.body.Text(), pos, medium);
 		pos.Y() += entry.body.Draw(pos, wrap, medium);
 
 		zoneSize = Point(TEXT_WIDTH, pos.Y() - zoneStart.Y());
@@ -495,7 +552,7 @@ vector<pair<string, string>> LogbookPanel::AvailableSelections(bool visibleOnly)
 			// the selection should jump to the first page in an expandable
 			// section, instead of falling on the section header, which
 			// has no contents.
-			selections.emplace_back(make_pair("", ""));
+			selections.emplace_back("", "");
 			for(const auto &pageName : section | views::keys)
 				selections.emplace_back(name, pageName);
 		}

@@ -1,0 +1,88 @@
+opened
+	panel MainPanel
+		text "New Boston" 81 -40 0.3775 1 "" 0
+		text (Republic) 95 -21 0.3775 1 "" 0
+		text "Entering the Rutilicus system on Fri, 26 Nov 3013." -790 531 0.90900004 1 "" 0
+		text "You paid 200 credits in crew salaries and 2,503 credits in mortgages." -790 512 0.90900004 1 "" 0
+		text "You receive 750 credits salary." -790 493 0.90900004 1 "" 0
+		text Rutilicus 834 -533 0.5 1 medium 0
+		text "Fri, 26 Nov 3013" 794 -513 0.5 1 medium 0
+		text "4.878M credits" 795 -493 0.5 1 medium 0
+		text Navigation: -695 -538 0.5 1 medium 0
+		text "no destination" -680 -518 0.5 1 medium 0
+		text "no target" -866 -163 0.75 1 bright 0
+		text "" -835 -143 0.5 1 medium 0
+		text "" -835 -123 0.5 1 medium 0
+		text "" -835 -103 0.5 1 medium 0
+		sprite ui/status 690 -550 220 450 0
+		sprite ui/radar -910 -550 256 256 0
+		sprite ui/navigation -710 -550 180 60 0
+		sprite ui/target -910 -310 150 150 0
+		outline "ship/star barge" 804.375 -430 61.25 70
+		outline ship/sparrow -898.75 520 17.5 20
+		outline ship/shuttle -897.14286 490 14.285714 20
+		bar shields 1 775 -455 120 120
+		bar hull 1 780 -450 110 110
+		bar "disabled hull" 0.366 780 -450 110 110
+		bar fuel 1 856.5 -317 0 192
+		bar energy 1 876.5 -327 0 192
+		bar heat 0.20033158 896.5 -339 0 192
+		bar overheat 0 896.5 -339 0 192
+		bar "overheat blink" 0 896.5 -339 0 192
+		bar "target shields" 0 -895 -295 120 120
+		bar "target hull" 0 -890 -290 110 110
+		bar "target disabled hull" 0 -890 -290 110 110
+		bar "shields high" 1 -875 521.5 70 0
+		bar "hull high" 1 -875 525.5 70 0
+		bar "energy high" 1 -870 529.5 65 0
+		bar "heat high" 0.1909692 -870 533.5 65 0
+		bar "fuel high" 1 -870 537.5 65 0
+		bar "shields high" 1 -875 491.5 70 0
+		bar "hull high" 1 -875 495.5 70 0
+		bar "energy high" 0.99935 -870 499.5 65 0
+		bar "heat high" 0.11923523 -870 503.5 65 0
+		bar "fuel high" 1 -870 507.5 65 0
+down
+	panel MainPanel
+		text "New Boston" 81 -40 0.3775 1 "" 0
+		text (Republic) 95 -21 0.3775 1 "" 0
+		text "Entering the Rutilicus system on Fri, 26 Nov 3013." -790 531 0.89600003 1 "" 0
+		text "You paid 200 credits in crew salaries and 2,503 credits in mortgages." -790 512 0.89600003 1 "" 0
+		text "You receive 750 credits salary." -790 493 0.89600003 1 "" 0
+		text Rutilicus 834 -533 0.5 1 medium 0
+		text "Fri, 26 Nov 3013" 794 -513 0.5 1 medium 0
+		text "4.878M credits" 795 -493 0.5 1 medium 0
+		text Navigation: -695 -538 0.5 1 medium 0
+		text "no destination" -680 -518 0.5 1 medium 0
+		text "no target" -866 -163 0.75 1 bright 0
+		text "" -835 -143 0.5 1 medium 0
+		text "" -835 -123 0.5 1 medium 0
+		text "" -835 -103 0.5 1 medium 0
+		sprite ui/status 690 -550 220 450 0
+		sprite ui/radar -910 -550 256 256 0
+		sprite ui/navigation -710 -550 180 60 0
+		sprite ui/target -910 -310 150 150 0
+		outline "ship/star barge" 804.375 -430 61.25 70
+		outline ship/sparrow -898.75 520 17.5 20
+		outline ship/shuttle -897.14286 490 14.285714 20
+		bar shields 1 775 -455 120 120
+		bar hull 1 780 -450 110 110
+		bar "disabled hull" 0.366 780 -450 110 110
+		bar fuel 1 856.5 -317 0 192
+		bar energy 1 876.5 -327 0 192
+		bar heat 0.20033158 896.5 -339 0 192
+		bar overheat 0 896.5 -339 0 192
+		bar "overheat blink" 0 896.5 -339 0 192
+		bar "target shields" 0 -895 -295 120 120
+		bar "target hull" 0 -890 -290 110 110
+		bar "target disabled hull" 0 -890 -290 110 110
+		bar "shields high" 1 -875 521.5 70 0
+		bar "hull high" 1 -875 525.5 70 0
+		bar "energy high" 1 -870 529.5 65 0
+		bar "heat high" 0.1909692 -870 533.5 65 0
+		bar "fuel high" 1 -870 537.5 65 0
+		bar "shields high" 1 -875 491.5 70 0
+		bar "hull high" 1 -875 495.5 70 0
+		bar "energy high" 0.99935 -870 499.5 65 0
+		bar "heat high" 0.11923523 -870 503.5 65 0
+		bar "fuel high" 1 -870 507.5 65 0

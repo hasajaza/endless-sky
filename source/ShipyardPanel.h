@@ -15,7 +15,6 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 
 #pragma once
 
-#include "accessibility/AccessPanelId.h"
 #include "ShopPanel.h"
 
 #include "Sale.h"
@@ -50,6 +49,8 @@ protected:
 	virtual TransactionResult CanDoBuyButton() const;
 	virtual void DoBuyButton();
 	virtual void Sell(bool storeOutfits);
+	virtual TransactionResult CanRewire();
+	virtual void Rewire();
 	virtual int FindItem(const std::string &text) const override;
 	virtual TransactionResult HandleShortcuts(SDL_Keycode key) override;
 
@@ -58,11 +59,14 @@ private:
 	bool BuyShip(const std::string &name);
 	void SellShipAndOutfits();
 	void SellShipChassis();
-	void SellShip(bool toStorage);
+	void SellShip(bool storeOutfits);
+	void RewireShips();
 
 
 private:
 	int modifier;
+
+	std::set<Ship *> shipsToRewire;
 
 	Sale<Ship> shipyard;
 
@@ -70,6 +74,4 @@ private:
 	// Only do this once per opening of the shipyard.
 	int initialFleetUsage;
 	bool hasDoneFleetCapacityWarning = false;
-
-	ES_ACCESSIBLE_PANEL(ShipyardPanel)
 };

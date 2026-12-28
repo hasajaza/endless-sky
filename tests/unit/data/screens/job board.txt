@@ -1,0 +1,284 @@
+opened
+	panel MissionPanel
+		text Achernar 194 -102 0.30000001 1 "" 0
+		text Adhara -382 -456 0.30000001 1 "" 0
+		text "Al Dhanab" 110 -49 0.30000001 1 "" 0
+		text Albireo 17 247 0.30000001 1 "" 0
+		text Algorel -344 -111 0.30000001 1 "" 0
+		text Alioth -333 59 0.30000001 1 "" 0
+		text Alniyat -404 245 0.30000001 1 "" 0
+		text Alphecca -259 52 0.30000001 1 "" 0
+		text Ankaa 57 -156 0.30000001 1 "" 0
+		text Arcturus -302 -30 0.30000001 1 "" 0
+		text Cebalrai -174 26 0.30000001 1 "" 0
+		text "Delta Capricorni" 2 -54 0.30000001 1 "" 0
+		text "Delta Velorum" -453 -166 0.30000001 1 "" 0
+		text Diphda 25 -195 0.30000001 1 "" 0
+		text Dschubba -311 245 0.30000001 1 "" 0
+		text Holeb -303 31 0.30000001 1 "" 0
+		text Izar -497 -25 0.30000001 1 "" 0
+		text Merak -266 -196 0.30000001 1 "" 0
+		text Mirach 121 -6 0.30000001 1 "" 0
+		text Pollux -178 -252 0.30000001 1 "" 0
+		text Rutilicus -248 17 0.60000002 1 "" 0
+		text Sarin -383 37 0.30000001 1 "" 0
+		text Schedar 194 -27 0.60000002 1 "" 0
+		text Talita -232 -282 0.30000001 1 "" 0
+		text Zosma -353 -379 0.30000001 1 "" 0
+		text "Missions available here:" -900 -538 0.75 1 bright 0
+		text "Bulk delivery to Amazon" -900 -513 0.75 1 bright 0
+		text "Delivery to Lodestone" -900 -493 0.5 1 medium 0
+		text "Delivery to Martini" -900 -473 0.5 1 medium 0
+		text "Delivery to Memory" -900 -453 0.5 1 medium 0
+		text "Delivery to New Holland" -900 -433 0.5 1 medium 0
+		text "Delivery to Sundrinker" -900 -413 0.5 1 medium 0
+		text "Delivery to Wyvern Station" -900 -393 0.5 1 medium 0
+		text "Escort to Big Sky" -900 -373 0.5 1 medium 0
+		text "Passenger transport to Hestia" -900 -353 0.5 1 medium 0
+		text "Passenger transport to New Wales" -900 -333 0.5 1 medium 0
+		text "Passenger transport to Tinker" -900 -313 0.5 1 medium 0
+		text "Rush delivery to Burthen" -900 -293 0.5 1 medium 0
+		text "Transport farmers to Bounty" -900 -273 0.5 1 medium 0
+		text "Transport miners to Placer" -900 -253 0.5 1 medium 0
+		text "Transport workers to Tinker" -900 -233 0.5 1 medium 0
+		text "Wanted interceptor near Rutilicus" -900 -213 0.5 1 medium 0
+		text "Bulk delivery to Bounty" -900 -185 0.25 1 dim 0
+		text "Bulk delivery to Muspel" -900 -165 0.25 1 dim 0
+		text "Bulk delivery to Tundra" -900 -145 0.25 1 dim 0
+		text "Large rush delivery to Poseidos" -900 -125 0.25 1 dim 0
+		text "Large rush delivery to Twinstar" -900 -105 0.25 1 dim 0
+		text "Prisoner transport to Foundry" -900 -85 0.25 1 dim 0
+		text "Prisoner transport to Maker" -900 -65 0.25 1 dim 0
+		text "Rush delivery to Sinter" -900 -45 0.25 1 dim 0
+		text "Transport family to New China" -900 -25 0.25 1 dim 0
+		text "Transport family to Thrall" -900 -5 0.25 1 dim 0
+		text "Your current missions:" 640 -538 0.75 1 bright 0
+		text "Bring tourists to Twinstar" 640 -513 0.5 1 medium 0
+		text "Delivery to New Tibet" 640 -493 0.5 1 medium 0
+		text "Available job; can accept" -892 447 0.75 1 bright 1 legend
+		text "Too little space to accept" -892 467 0.25 1 dim 1 legend
+		text "Active job; go here to complete" -892 487 0.25 1 dim 1 legend
+		text "Has unfinished requirements" -892 507 0.25 1 dim 1 legend
+		text "System of importance" -892 527 0.25 1 dim 1 legend
+		text "cargo space free:" -185 457 0.5 1 medium 2 room
+		text "45 tons" -155 477 0.75 1 bright 2 room
+		text "passenger space:" -56 457 0.5 1 medium 2 room
+		text "6 bunks" -26 477 0.75 1 bright 2 room
+		text "today's date:" 89 457 0.5 1 medium 2 room
+		text "Thu, 25 Nov 3013" 78 477 0.75 1 bright 2 room
+		text "_Accept Mission" -95 517 0.75 1 active 2 room
+		text __Abort 51 517 0.25 1 inactive 2 room
+		text "Orde_r Jobs" -91 287 0.75 1 active 3
+		text "Last (_V)" 29 287 0.75 1 active 3
+		text "Selected system: Schedar" -83 -543 0.75 1 bright 3
+		text _Shipyards 390 517 0.75 1 active 3
+		text _Outfitters 487 517 0.75 1 active 3
+		text M_issions 583 517 0.25 1 inactive 3
+		text _Ports 673 517 0.75 1 active 3
+		text S_tars 754 517 0.75 1 active 3
+		text _Done 847 517 0.75 1 active 3
+		text _Find 851 477 0.75 1 active 3
+		text _+ 880 436 0.75 1 active 3
+		text _- 842 436 0.75 1 active 3
+		text "You have not yet mapped a route to this system." -185 -501 1 1 "map route error text" 3
+		text "Deliver 32 tons of uniforms to Amazon in the Schedar system. Payment is 42,400 credits." -190 336 0.75 1 bright 3
+		area -910 -550 280 560 "map side panel background"
+		area -900 -523.5 270 1 medium
+		area -900 -515 270 20 faint
+		area 630 -550 280 80 "map side panel background"
+		area 640 -523.5 270 1 medium
+		button "_Accept Mission" a 1 -94.5 517 99 16 0
+		button __Abort A 0 50.5 517 39 16 0
+		button "Orde_r Jobs" r 1 -91 287 72 16 0
+		button "Last (_V)" v 1 29 287 52 16 0
+		button _Shipyards s 1 389.5 517 63 16 0
+		button _Outfitters o 1 487 517 68 16 0
+		button M_issions i 0 582.5 517 57 16 0
+		button _Ports p 1 673 517 36 16 0
+		button S_tars t 1 753.5 517 35 16 0
+		button _Done d 1 847 517 36 16 0
+		button _Find f 1 851 477 28 16 0
+		button _+ + 1 879.5 436 11 18 0
+		button _- - 1 841.5 436 7 18 0
+		sprite "ui/milky way" -1655.3434 -2273.6807 4096 4096 0
+		sprite "ui/patir cluster" 9935.6566 -873.68075 780 780 0
+		sprite label/core -31.343375 -203.68075 352 172 0
+		sprite label/deep -418.34337 -730.68075 82 366 0
+		sprite "label/dirt belt" -452.34337 -200.68075 436 426 0
+		sprite label/earth -247.34337 -178.68075 216 50 0
+		sprite label/north -238.34337 -679.68075 390 200 0
+		sprite label/paradise -230.34337 -515.68075 332 264 0
+		sprite label/rim -608.34337 -125.68075 222 286 0
+		sprite label/south -506.34337 219.31925 442 68 0
+		sprite ui/pleiades 10055.657 6552.3193 450 400 0
+		sprite "ui/bottom edge" -930 10 320 30 0
+		sprite "ui/left edge" -940 -990 30 1000 0
+		sprite "ui/right edge" -630 -990 30 1000 0
+		sprite "ui/sort ascending" -645 -540.5 20 20 0
+		sprite "ui/sort abc" -676 -538.5 22 16 0
+		sprite "ui/sort unacceptable separate" -706 -538.5 22 16 0
+		sprite "ui/sort rush include" -736 -538.5 22 16 0
+		sprite "ui/fast forward" -910 -371 12 12 0
+		sprite "ui/fast forward" -910 -291 12 12 0
+		sprite "ui/fast forward" -910 -211 12 12 0
+		sprite "ui/fast forward" -910 -123 12 12 0
+		sprite "ui/fast forward" -910 -103 12 12 0
+		sprite "ui/fast forward" -910 -43 12 12 0
+		sprite "ui/bottom edge" 610 -470 320 30 0
+		sprite "ui/left edge" 600 -1470 30 1000 0
+		sprite "ui/right edge" 910 -1470 30 1000 0
+		sprite "ui/mission key" -910 410 260 140 0 legend
+		sprite ui/mission -210 320 420 230 0 room
+		sprite "ui/wide button" -110 270 110 50 0
+		sprite "ui/wide button" 0 270 110 50 0
+		sprite "ui/selected system" -210 -550 420 40 0
+		sprite "ui/wide button" 366 500 110 50 0
+		sprite "ui/wide button" 466 500 110 50 0
+		sprite "ui/dialog cancel" 566 500 90 50 0
+		sprite "ui/dialog cancel" 646 500 90 50 0
+		sprite "ui/dialog cancel" 726 500 90 50 0
+		sprite "ui/dialog cancel" 820 500 90 50 0
+		sprite "ui/dialog cancel" 820 460 90 50 0
+		sprite ui/zoom 820 420 90 50 0
+down
+	panel MissionPanel
+		text Achernar 138 -4 0.30000001 1 "" 0
+		text Adhara -438 -358 0.30000001 1 "" 0
+		text "Al Dhanab" 54 49 0.30000001 1 "" 0
+		text Albireo -39 345 0.30000001 1 "" 0
+		text Algorel -400 -13 0.30000001 1 "" 0
+		text Alioth -389 157 0.30000001 1 "" 0
+		text Alniyat -460 343 0.30000001 1 "" 0
+		text Alphecca -315 150 0.30000001 1 "" 0
+		text Ankaa 1 -58 0.60000002 1 "" 0
+		text Arcturus -358 68 0.30000001 1 "" 0
+		text Cebalrai -230 124 0.30000001 1 "" 0
+		text "Delta Capricorni" -54 44 0.30000001 1 "" 0
+		text "Delta Velorum" -509 -68 0.30000001 1 "" 0
+		text Diphda -31 -97 0.30000001 1 "" 0
+		text Dschubba -367 343 0.30000001 1 "" 0
+		text Holeb -359 129 0.30000001 1 "" 0
+		text Izar -553 73 0.30000001 1 "" 0
+		text Merak -322 -98 0.30000001 1 "" 0
+		text Mirach 65 92 0.30000001 1 "" 0
+		text Pollux -234 -154 0.30000001 1 "" 0
+		text Rutilicus -304 115 0.60000002 1 "" 0
+		text Sarin -439 135 0.30000001 1 "" 0
+		text Schedar 138 71 0.30000001 1 "" 0
+		text Talita -288 -184 0.30000001 1 "" 0
+		text Zosma -409 -281 0.30000001 1 "" 0
+		text "Missions available here:" -900 -538 0.75 1 bright 0
+		text "Bulk delivery to Amazon" -900 -513 0.5 1 medium 0
+		text "Delivery to Lodestone" -900 -493 0.75 1 bright 0
+		text "Delivery to Martini" -900 -473 0.5 1 medium 0
+		text "Delivery to Memory" -900 -453 0.5 1 medium 0
+		text "Delivery to New Holland" -900 -433 0.5 1 medium 0
+		text "Delivery to Sundrinker" -900 -413 0.5 1 medium 0
+		text "Delivery to Wyvern Station" -900 -393 0.5 1 medium 0
+		text "Escort to Big Sky" -900 -373 0.5 1 medium 0
+		text "Passenger transport to Hestia" -900 -353 0.5 1 medium 0
+		text "Passenger transport to New Wales" -900 -333 0.5 1 medium 0
+		text "Passenger transport to Tinker" -900 -313 0.5 1 medium 0
+		text "Rush delivery to Burthen" -900 -293 0.5 1 medium 0
+		text "Transport farmers to Bounty" -900 -273 0.5 1 medium 0
+		text "Transport miners to Placer" -900 -253 0.5 1 medium 0
+		text "Transport workers to Tinker" -900 -233 0.5 1 medium 0
+		text "Wanted interceptor near Rutilicus" -900 -213 0.5 1 medium 0
+		text "Bulk delivery to Bounty" -900 -185 0.25 1 dim 0
+		text "Bulk delivery to Muspel" -900 -165 0.25 1 dim 0
+		text "Bulk delivery to Tundra" -900 -145 0.25 1 dim 0
+		text "Large rush delivery to Poseidos" -900 -125 0.25 1 dim 0
+		text "Large rush delivery to Twinstar" -900 -105 0.25 1 dim 0
+		text "Prisoner transport to Foundry" -900 -85 0.25 1 dim 0
+		text "Prisoner transport to Maker" -900 -65 0.25 1 dim 0
+		text "Rush delivery to Sinter" -900 -45 0.25 1 dim 0
+		text "Transport family to New China" -900 -25 0.25 1 dim 0
+		text "Transport family to Thrall" -900 -5 0.25 1 dim 0
+		text "Your current missions:" 640 -538 0.75 1 bright 0
+		text "Bring tourists to Twinstar" 640 -513 0.5 1 medium 0
+		text "Delivery to New Tibet" 640 -493 0.5 1 medium 0
+		text "Available job; can accept" -892 447 0.75 1 bright 1 legend
+		text "Too little space to accept" -892 467 0.25 1 dim 1 legend
+		text "Active job; go here to complete" -892 487 0.25 1 dim 1 legend
+		text "Has unfinished requirements" -892 507 0.25 1 dim 1 legend
+		text "System of importance" -892 527 0.25 1 dim 1 legend
+		text "cargo space free:" -185 457 0.5 1 medium 2 room
+		text "45 tons" -155 477 0.75 1 bright 2 room
+		text "passenger space:" -56 457 0.5 1 medium 2 room
+		text "6 bunks" -26 477 0.75 1 bright 2 room
+		text "today's date:" 89 457 0.5 1 medium 2 room
+		text "Thu, 25 Nov 3013" 78 477 0.75 1 bright 2 room
+		text "_Accept Mission" -95 517 0.75 1 active 2 room
+		text __Abort 51 517 0.25 1 inactive 2 room
+		text "Orde_r Jobs" -91 287 0.75 1 active 3
+		text "Last (_V)" 29 287 0.75 1 active 3
+		text "Selected system: Ankaa" -77 -543 0.75 1 bright 3
+		text _Shipyards 390 517 0.75 1 active 3
+		text _Outfitters 487 517 0.75 1 active 3
+		text M_issions 583 517 0.25 1 inactive 3
+		text _Ports 673 517 0.75 1 active 3
+		text S_tars 754 517 0.75 1 active 3
+		text _Done 847 517 0.75 1 active 3
+		text _Find 851 477 0.75 1 active 3
+		text _+ 880 436 0.75 1 active 3
+		text _- 842 436 0.75 1 active 3
+		text "You have not yet mapped a route to this system." -185 -501 1 1 "map route error text" 3
+		text "Deliver 7 tons of linen sheets to Lodestone in the Ankaa system. Payment is 7,350 credits." -190 336 0.75 1 bright 3
+		area -910 -550 280 560 "map side panel background"
+		area -900 -523.5 270 1 medium
+		area -900 -495 270 20 faint
+		area 630 -550 280 80 "map side panel background"
+		area 640 -523.5 270 1 medium
+		button "_Accept Mission" a 1 -94.5 517 99 16 0
+		button __Abort A 0 50.5 517 39 16 0
+		button "Orde_r Jobs" r 1 -91 287 72 16 0
+		button "Last (_V)" v 1 29 287 52 16 0
+		button _Shipyards s 1 389.5 517 63 16 0
+		button _Outfitters o 1 487 517 68 16 0
+		button M_issions i 0 582.5 517 57 16 0
+		button _Ports p 1 673 517 36 16 0
+		button S_tars t 1 753.5 517 35 16 0
+		button _Done d 1 847 517 36 16 0
+		button _Find f 1 851 477 28 16 0
+		button _+ + 1 879.5 436 11 18 0
+		button _- - 1 841.5 436 7 18 0
+		sprite "ui/milky way" -1710.505 -2175.6531 4096 4096 0
+		sprite "ui/patir cluster" 9880.495 -775.65314 780 780 0
+		sprite label/core -86.505001 -105.65314 352 172 0
+		sprite label/deep -473.505 -632.65314 82 366 0
+		sprite "label/dirt belt" -507.505 -102.65314 436 426 0
+		sprite label/earth -302.505 -80.653139 216 50 0
+		sprite label/north -293.505 -581.65314 390 200 0
+		sprite label/paradise -285.505 -417.65314 332 264 0
+		sprite label/rim -663.505 -27.653139 222 286 0
+		sprite label/south -561.505 317.34686 442 68 0
+		sprite ui/pleiades 10000.495 6650.3469 450 400 0
+		sprite "ui/bottom edge" -930 10 320 30 0
+		sprite "ui/left edge" -940 -990 30 1000 0
+		sprite "ui/right edge" -630 -990 30 1000 0
+		sprite "ui/sort ascending" -645 -540.5 20 20 0
+		sprite "ui/sort abc" -676 -538.5 22 16 0
+		sprite "ui/sort unacceptable separate" -706 -538.5 22 16 0
+		sprite "ui/sort rush include" -736 -538.5 22 16 0
+		sprite "ui/fast forward" -910 -371 12 12 0
+		sprite "ui/fast forward" -910 -291 12 12 0
+		sprite "ui/fast forward" -910 -211 12 12 0
+		sprite "ui/fast forward" -910 -123 12 12 0
+		sprite "ui/fast forward" -910 -103 12 12 0
+		sprite "ui/fast forward" -910 -43 12 12 0
+		sprite "ui/bottom edge" 610 -470 320 30 0
+		sprite "ui/left edge" 600 -1470 30 1000 0
+		sprite "ui/right edge" 910 -1470 30 1000 0
+		sprite "ui/mission key" -910 410 260 140 0 legend
+		sprite ui/mission -210 320 420 230 0 room
+		sprite "ui/wide button" -110 270 110 50 0
+		sprite "ui/wide button" 0 270 110 50 0
+		sprite "ui/selected system" -210 -550 420 40 0
+		sprite "ui/wide button" 366 500 110 50 0
+		sprite "ui/wide button" 466 500 110 50 0
+		sprite "ui/dialog cancel" 566 500 90 50 0
+		sprite "ui/dialog cancel" 646 500 90 50 0
+		sprite "ui/dialog cancel" 726 500 90 50 0
+		sprite "ui/dialog cancel" 820 500 90 50 0
+		sprite "ui/dialog cancel" 820 460 90 50 0
+		sprite ui/zoom 820 420 90 50 0

@@ -1,0 +1,178 @@
+opened
+	panel BoardingPanel
+		text "Blaster Turret" -306 -168 0.75 1 bright 1 plunder chosen
+		text 50,000 -104 -168 0.75 1 bright 1 plunder chosen
+		text "2 x 15" -26 -168 0.75 1 bright 1 plunder chosen
+		text "Heavy Anti-Missile Turret" -306 -148 0.5 1 medium 2 "other plunder"
+		text 37,500 -102 -148 0.5 1 medium 2 "other plunder"
+		text 30 -7 -148 0.5 1 medium 2 "other plunder"
+		text "Heavy Metals" -306 -128 0.5 1 medium 3 "other plunder"
+		text 101,370 -105 -128 0.5 1 medium 3 "other plunder"
+		text "109 x 1" -32 -128 0.5 1 medium 3 "other plunder"
+		text Industrial -306 -108 0.5 1 medium 4 "other plunder"
+		text 17,138 -98 -108 0.5 1 medium 4 "other plunder"
+		text "22 x 1" -27 -108 0.5 1 medium 4 "other plunder"
+		text "Scram Drive" -306 -88 0.5 1 medium 5 "other plunder"
+		text 22,500 -104 -88 0.5 1 medium 5 "other plunder"
+		text 30 -7 -88 0.5 1 medium 5 "other plunder"
+		text "nGVF-DD Fuel Cell" -306 -68 0.25 1 "no room" 6 "other plunder"
+		text 29,500 -104 -68 0.25 1 "no room" 6 "other plunder"
+		text 60 -8 -68 0.25 1 "no room" 6 "other plunder"
+		text "D14-RN Shield Generator" -306 -48 0.5 1 medium 7 "other plunder"
+		text 5,000 -96 -48 0.5 1 medium 7 "other plunder"
+		text 15 -4 -48 0.5 1 medium 7 "other plunder"
+		text "X2200 Ion Steering" -306 -28 0.5 1 medium 8 "other plunder"
+		text 5,250 -95 -28 0.5 1 medium 8 "other plunder"
+		text 20 -8 -28 0.5 1 medium 8 "other plunder"
+		text "X2700 Ion Thruster" -306 -8 0.5 1 medium 9 "other plunder"
+		text 6,500 -96 -8 0.5 1 medium 9 "other plunder"
+		text 27 -7 -8 0.5 1 medium 9 "other plunder"
+		text Clothing -306 12 0.5 1 medium 10 "other plunder"
+		text 3,120 -93 12 0.5 1 medium 10 "other plunder"
+		text "16 x 1" -24 12 0.5 1 medium 10 "other plunder"
+		text "X1100 Ion Reverse Thruster" -306 32 0.5 1 medium 11 "other plunder"
+		text 3,000 -96 32 0.5 1 medium 11 "other plunder"
+		text 16 -5 32 0.5 1 medium 11 "other plunder"
+		text "LP072a Battery Pack" -306 52 0.5 1 medium 12 "other plunder"
+		text 3,500 -95 52 0.5 1 medium 12 "other plunder"
+		text 20 -8 52 0.5 1 medium 12 "other plunder"
+		text item -320 -197 0.5 1 medium 13
+		text value -96 -197 0.5 1 medium 13
+		text size -18 -197 0.5 1 medium 13
+		text "cargo space free:" -320 67 0.5 1 medium 13
+		text 45 -7 67 0.75 1 bright 13
+		text crew 157 -120 0.5 1 medium 13
+		text attack 218 -120 0.5 1 medium 13
+		text defense 275 -120 0.5 1 medium 13
+		text "your ship:" 50 -100 0.5 1 medium 13
+		text 1 183 -100 0.75 1 bright 13
+		text 1.0 242 -100 0.75 1 bright 13
+		text 2.0 309 -100 0.75 1 bright 13
+		text "enemy ship:" 50 -80 0.5 1 medium 13
+		text 7 181 -80 0.75 1 bright 13
+		text 7.0 240 -80 0.75 1 bright 13
+		text 14.0 303 -80 0.75 1 bright 13
+		text "capture odds (attacking):" 50 -50 0.5 1 medium 13
+		text 0.0% 297 -50 0.75 1 bright 13
+		text "expected casualties:" 50 -30 0.5 1 medium 13
+		text 0.0 309 -30 0.75 1 bright 13
+		text "survival odds (defending):" 50 0 0.5 1 medium 13
+		text 0.1% 300 0 0.75 1 bright 13
+		text "expected casualties:" 50 20 0.5 1 medium 13
+		text 0.9 309 20 0.75 1 bright 13
+		text _Take -251 107 0.75 1 active 13
+		text _Done -173 107 0.75 1 active 13
+		text "Attempt _Capture" -96 107 0.25 1 inactive 13
+		text _Attack 98 177 0.25 1 inactive 13
+		text __Defend 185 177 0.25 1 inactive 13
+		area -330 -180 350 240 "panel background"
+		area -330 -170 350 20 faint
+		area -330 -180.5 350 1 medium
+		button _Take t 1 -251 107 32 16 0
+		button _Done d 1 -173 107 36 16 0
+		button "Attempt _Capture" c 0 -95.5 107 111 16 0
+		button _Attack a 0 97.5 177 45 16 0
+		button __Defend D 0 185 177 50 16 0
+		list plunder -330 -180 350 240 1 1 12 0
+		sprite ui/installed -326 -170 20 20 0 plunder
+		sprite ui/installed -326 -150 20 20 0 "other plunder"
+		sprite "ui/in cargo" -326 -130 20 20 0 "other plunder"
+		sprite "ui/in cargo" -326 -110 20 20 0 "other plunder"
+		sprite ui/installed -326 -90 20 20 0 "other plunder"
+		sprite ui/installed -326 -70 20 20 0 "other plunder"
+		sprite ui/installed -326 -50 20 20 0 "other plunder"
+		sprite ui/installed -326 -30 20 20 0 "other plunder"
+		sprite ui/installed -326 -10 20 20 0 "other plunder"
+		sprite "ui/in cargo" -326 10 20 20 0 "other plunder"
+		sprite ui/installed -326 30 20 20 0 "other plunder"
+		sprite ui/installed -326 50 20 20 0 "other plunder"
+		sprite "ui/boarding dialog" -350 -210 700 420 0
+down
+	panel BoardingPanel
+		text "Blaster Turret" -306 -168 0.5 1 medium 1 "other plunder"
+		text 50,000 -104 -168 0.5 1 medium 1 "other plunder"
+		text "2 x 15" -26 -168 0.5 1 medium 1 "other plunder"
+		text "Heavy Anti-Missile Turret" -306 -148 0.75 1 bright 2 plunder chosen
+		text 37,500 -102 -148 0.75 1 bright 2 plunder chosen
+		text 30 -7 -148 0.75 1 bright 2 plunder chosen
+		text "Heavy Metals" -306 -128 0.5 1 medium 3 "other plunder"
+		text 101,370 -105 -128 0.5 1 medium 3 "other plunder"
+		text "109 x 1" -32 -128 0.5 1 medium 3 "other plunder"
+		text Industrial -306 -108 0.5 1 medium 4 "other plunder"
+		text 17,138 -98 -108 0.5 1 medium 4 "other plunder"
+		text "22 x 1" -27 -108 0.5 1 medium 4 "other plunder"
+		text "Scram Drive" -306 -88 0.5 1 medium 5 "other plunder"
+		text 22,500 -104 -88 0.5 1 medium 5 "other plunder"
+		text 30 -7 -88 0.5 1 medium 5 "other plunder"
+		text "nGVF-DD Fuel Cell" -306 -68 0.25 1 "no room" 6 "other plunder"
+		text 29,500 -104 -68 0.25 1 "no room" 6 "other plunder"
+		text 60 -8 -68 0.25 1 "no room" 6 "other plunder"
+		text "D14-RN Shield Generator" -306 -48 0.5 1 medium 7 "other plunder"
+		text 5,000 -96 -48 0.5 1 medium 7 "other plunder"
+		text 15 -4 -48 0.5 1 medium 7 "other plunder"
+		text "X2200 Ion Steering" -306 -28 0.5 1 medium 8 "other plunder"
+		text 5,250 -95 -28 0.5 1 medium 8 "other plunder"
+		text 20 -8 -28 0.5 1 medium 8 "other plunder"
+		text "X2700 Ion Thruster" -306 -8 0.5 1 medium 9 "other plunder"
+		text 6,500 -96 -8 0.5 1 medium 9 "other plunder"
+		text 27 -7 -8 0.5 1 medium 9 "other plunder"
+		text Clothing -306 12 0.5 1 medium 10 "other plunder"
+		text 3,120 -93 12 0.5 1 medium 10 "other plunder"
+		text "16 x 1" -24 12 0.5 1 medium 10 "other plunder"
+		text "X1100 Ion Reverse Thruster" -306 32 0.5 1 medium 11 "other plunder"
+		text 3,000 -96 32 0.5 1 medium 11 "other plunder"
+		text 16 -5 32 0.5 1 medium 11 "other plunder"
+		text "LP072a Battery Pack" -306 52 0.5 1 medium 12 "other plunder"
+		text 3,500 -95 52 0.5 1 medium 12 "other plunder"
+		text 20 -8 52 0.5 1 medium 12 "other plunder"
+		text item -320 -197 0.5 1 medium 13
+		text value -96 -197 0.5 1 medium 13
+		text size -18 -197 0.5 1 medium 13
+		text "cargo space free:" -320 67 0.5 1 medium 13
+		text 45 -7 67 0.75 1 bright 13
+		text crew 157 -120 0.5 1 medium 13
+		text attack 218 -120 0.5 1 medium 13
+		text defense 275 -120 0.5 1 medium 13
+		text "your ship:" 50 -100 0.5 1 medium 13
+		text 1 183 -100 0.75 1 bright 13
+		text 1.0 242 -100 0.75 1 bright 13
+		text 2.0 309 -100 0.75 1 bright 13
+		text "enemy ship:" 50 -80 0.5 1 medium 13
+		text 7 181 -80 0.75 1 bright 13
+		text 7.0 240 -80 0.75 1 bright 13
+		text 14.0 303 -80 0.75 1 bright 13
+		text "capture odds (attacking):" 50 -50 0.5 1 medium 13
+		text 0.0% 297 -50 0.75 1 bright 13
+		text "expected casualties:" 50 -30 0.5 1 medium 13
+		text 0.0 309 -30 0.75 1 bright 13
+		text "survival odds (defending):" 50 0 0.5 1 medium 13
+		text 0.1% 300 0 0.75 1 bright 13
+		text "expected casualties:" 50 20 0.5 1 medium 13
+		text 0.9 309 20 0.75 1 bright 13
+		text _Take -251 107 0.75 1 active 13
+		text _Done -173 107 0.75 1 active 13
+		text "Attempt _Capture" -96 107 0.25 1 inactive 13
+		text _Attack 98 177 0.25 1 inactive 13
+		text __Defend 185 177 0.25 1 inactive 13
+		area -330 -180 350 240 "panel background"
+		area -330 -150 350 20 faint
+		area -330 -180.5 350 1 medium
+		button _Take t 1 -251 107 32 16 0
+		button _Done d 1 -173 107 36 16 0
+		button "Attempt _Capture" c 0 -95.5 107 111 16 0
+		button _Attack a 0 97.5 177 45 16 0
+		button __Defend D 0 185 177 50 16 0
+		list plunder -330 -180 350 240 1 2 12 0
+		sprite ui/installed -326 -170 20 20 0 "other plunder"
+		sprite ui/installed -326 -150 20 20 0 plunder
+		sprite "ui/in cargo" -326 -130 20 20 0 "other plunder"
+		sprite "ui/in cargo" -326 -110 20 20 0 "other plunder"
+		sprite ui/installed -326 -90 20 20 0 "other plunder"
+		sprite ui/installed -326 -70 20 20 0 "other plunder"
+		sprite ui/installed -326 -50 20 20 0 "other plunder"
+		sprite ui/installed -326 -30 20 20 0 "other plunder"
+		sprite ui/installed -326 -10 20 20 0 "other plunder"
+		sprite "ui/in cargo" -326 10 20 20 0 "other plunder"
+		sprite ui/installed -326 30 20 20 0 "other plunder"
+		sprite ui/installed -326 50 20 20 0 "other plunder"
+		sprite "ui/boarding dialog" -350 -210 700 420 0

@@ -1,0 +1,212 @@
+opened
+	panel PreferencesPanel
+		text _Controls -329 -238 0.5 1 medium 0
+		text _Settings -328 -198 0.75 1 bright 0
+		text _Plugins -324 -158 0.5 1 medium 0
+		text _Audio -320 -118 0.5 1 medium 0
+		text "Additional info" -370 34 0.75 1 bright 0
+		text "Press '_x' over a setting to reset it to its default value." -420 59 0.5 1 medium 0
+		text _Next -131 202 0.75 1 active 0
+		text P_revious -238 202 0.75 1 active 0
+		text "_Back to Menu..." 147 202 0.75 1 active 0
+		text "Flagship Behavior" -245 -236 0.75 1 bright 0
+		text "Control ship with mouse" -245 -211 0.25 1 dim 0
+		text off -37 -211 0.5 1 medium 0
+		text "Control ship with orders" -245 -191 0.5 1 medium 0
+		text on -33 -191 0.75 1 bright 0
+		text "Aim turrets with mouse" -245 -171 0.25 1 dim 0
+		text off -37 -171 0.5 1 medium 0
+		text "Automatic aiming" -245 -151 0.5 1 medium 0
+		text "when firing" -88 -151 0.75 1 bright 0
+		text "Automatic firing" -245 -131 0.5 1 medium 0
+		text on -33 -131 0.75 1 bright 0
+		text "Asteroid targeting" -245 -111 0.5 1 medium 0
+		text proximity -75 -111 0.75 1 bright 0
+		text "Boarding target priority" -245 -91 0.5 1 medium 0
+		text proximity -75 -91 0.75 1 bright 0
+		text "Rehire extra crew when lost" -245 -71 0.25 1 dim 0
+		text off -37 -71 0.5 1 medium 0
+		text "Automatically unpark flagship" -245 -51 0.25 1 dim 0
+		text off -37 -51 0.5 1 medium 0
+		text "Prioritize flagship use" -245 -31 0.5 1 medium 0
+		text passengers -90 -31 0.75 1 bright 0
+		text "Fleet Behavior" -245 -1 0.75 1 bright 0
+		text "Turret tracking" -245 24 0.5 1 medium 0
+		text focused -69 24 0.75 1 bright 0
+		text "Escorts expend ammo" -245 44 0.5 1 medium 0
+		text frugally -66 44 0.75 1 bright 0
+		text "   Regenerating ammo" -245 64 0.25 1 dim 0
+		text default -64 64 0.5 1 medium 0
+		text "Flotsam collection" -245 84 0.5 1 medium 0
+		text on -33 84 0.75 1 bright 0
+		text "Repair fighters in" -245 104 0.5 1 medium 0
+		text parallel -64 104 0.75 1 bright 0
+		text "Damaged fighters retreat" -245 124 0.5 1 medium 0
+		text on -33 124 0.75 1 bright 0
+		text "Fighters transfer cargo" -245 144 0.25 1 dim 0
+		text off -37 144 0.5 1 medium 0
+		text "Auto refill ammo" -245 164 0.5 1 medium 0
+		text ask -38 164 0.75 1 bright 0
+		text HUD 15 -236 0.75 1 bright 0
+		text "Show status overlays" 15 -211 0.25 1 dim 0
+		text off 223 -211 0.5 1 medium 0
+		text "   Show flagship overlay" 15 -191 0.25 1 dim 0
+		text -- 234 -191 0.5 1 medium 0
+		text "   Show escort overlays" 15 -171 0.25 1 dim 0
+		text -- 234 -171 0.5 1 medium 0
+		text "   Show enemy overlays" 15 -151 0.25 1 dim 0
+		text -- 234 -151 0.5 1 medium 0
+		text "   Show neutral overlays" 15 -131 0.25 1 dim 0
+		text -- 234 -131 0.5 1 medium 0
+		text "Show missile overlays" 15 -111 0.25 1 dim 0
+		text off 223 -111 0.5 1 medium 0
+		text "Turret overlays" 15 -91 0.5 1 medium 0
+		text "blindspots only" 146 -91 0.75 1 bright 0
+		text "Show asteroid scanner overlay" 15 -71 0.5 1 medium 0
+		text on 227 -71 0.75 1 bright 0
+		text "Highlight ships" 15 -51 0.25 1 dim 0
+		text off 223 -51 0.5 1 medium 0
+		text "Rotate flagship in HUD" 15 -31 0.25 1 dim 0
+		text off 223 -31 0.5 1 medium 0
+		text "Show planet labels" 15 -11 0.5 1 medium 0
+		text on 227 -11 0.75 1 bright 0
+		text "Show mini-map" 15 9 0.5 1 medium 0
+		text "when jumping" 154 9 0.75 1 bright 0
+		text "Clickable radar display" 15 29 0.25 1 dim 0
+		text off 223 29 0.5 1 medium 0
+		text "Alert indicator" 15 49 0.5 1 medium 0
+		text both 213 49 0.75 1 bright 0
+		text "Extra fleet status messages" 15 69 0.5 1 medium 0
+		text on 227 69 0.75 1 bright 0
+		area -400 48 130 1 medium
+		area 275.25 -214.5 10.5 235 "volume bar background"
+		area -250 -221.5 240 1 medium
+		area -249.5 -213 165 20 faint
+		area -250 13.5 240 1 medium
+		area 10 -221.5 240 1 medium
+		button _Controls c 1 -328.5 -238 57 16 0
+		button _Settings s 1 -328 -198 56 16 1
+		button _Plugins p 1 -324 -158 48 16 0
+		button _Audio a 1 -319.5 -118 39 16 0
+		button _Next n 1 -131 202 32 16 0
+		button P_revious r 1 -238 202 56 16 0
+		button "_Back to Menu..." b 1 146.5 202 97 16 0
+		sprite _menu/g5 -44 -324 88 88 0
+		sprite _menu/forest2 -95 185 190 190 0
+		sprite _menu/oberon 110 150 60 60 0
+		sprite _menu/compass -160 -160 320 320 0
+		sprite _menu/title -150 -220 300 40 0
+		sprite "ui/settings four buttons" -445 -275 216 190 0
+		sprite "ui/settings audio bar" 255 -275 60 386 0
+		sprite "ui/settings keys box" -445 14 190 176 0
+		sprite "ui/settings base panel" -274 -275 546 510 0
+		sprite "ui/dialog cancel" -160 185 90 50 0
+		sprite "ui/wide button" -265 185 110 50 0
+		sprite "ui/audio none" 271 25 20 20 0
+		bar volume 0.125 280.5 -207 0 220
+down
+	panel PreferencesPanel
+		text _Controls -329 -238 0.5 1 medium 0
+		text _Settings -328 -198 0.75 1 bright 0
+		text _Plugins -324 -158 0.5 1 medium 0
+		text _Audio -320 -118 0.5 1 medium 0
+		text "Additional info" -370 34 0.75 1 bright 0
+		text "Press '_x' over a setting to reset it to its default value." -420 59 0.5 1 medium 0
+		text _Next -131 202 0.75 1 active 0
+		text P_revious -238 202 0.75 1 active 0
+		text "_Back to Menu..." 147 202 0.75 1 active 0
+		text "Flagship Behavior" -245 -236 0.75 1 bright 0
+		text "Control ship with mouse" -245 -211 0.25 1 dim 0
+		text off -37 -211 0.5 1 medium 0
+		text "Control ship with orders" -245 -191 0.5 1 medium 0
+		text on -33 -191 0.75 1 bright 0
+		text "Aim turrets with mouse" -245 -171 0.25 1 dim 0
+		text off -37 -171 0.5 1 medium 0
+		text "Automatic aiming" -245 -151 0.5 1 medium 0
+		text "when firing" -88 -151 0.75 1 bright 0
+		text "Automatic firing" -245 -131 0.5 1 medium 0
+		text on -33 -131 0.75 1 bright 0
+		text "Asteroid targeting" -245 -111 0.5 1 medium 0
+		text proximity -75 -111 0.75 1 bright 0
+		text "Boarding target priority" -245 -91 0.5 1 medium 0
+		text proximity -75 -91 0.75 1 bright 0
+		text "Rehire extra crew when lost" -245 -71 0.25 1 dim 0
+		text off -37 -71 0.5 1 medium 0
+		text "Automatically unpark flagship" -245 -51 0.25 1 dim 0
+		text off -37 -51 0.5 1 medium 0
+		text "Prioritize flagship use" -245 -31 0.5 1 medium 0
+		text passengers -90 -31 0.75 1 bright 0
+		text "Fleet Behavior" -245 -1 0.75 1 bright 0
+		text "Turret tracking" -245 24 0.5 1 medium 0
+		text focused -69 24 0.75 1 bright 0
+		text "Escorts expend ammo" -245 44 0.5 1 medium 0
+		text frugally -66 44 0.75 1 bright 0
+		text "   Regenerating ammo" -245 64 0.25 1 dim 0
+		text default -64 64 0.5 1 medium 0
+		text "Flotsam collection" -245 84 0.5 1 medium 0
+		text on -33 84 0.75 1 bright 0
+		text "Repair fighters in" -245 104 0.5 1 medium 0
+		text parallel -64 104 0.75 1 bright 0
+		text "Damaged fighters retreat" -245 124 0.5 1 medium 0
+		text on -33 124 0.75 1 bright 0
+		text "Fighters transfer cargo" -245 144 0.25 1 dim 0
+		text off -37 144 0.5 1 medium 0
+		text "Auto refill ammo" -245 164 0.5 1 medium 0
+		text ask -38 164 0.75 1 bright 0
+		text HUD 15 -236 0.75 1 bright 0
+		text "Show status overlays" 15 -211 0.25 1 dim 0
+		text off 223 -211 0.5 1 medium 0
+		text "   Show flagship overlay" 15 -191 0.25 1 dim 0
+		text -- 234 -191 0.5 1 medium 0
+		text "   Show escort overlays" 15 -171 0.25 1 dim 0
+		text -- 234 -171 0.5 1 medium 0
+		text "   Show enemy overlays" 15 -151 0.25 1 dim 0
+		text -- 234 -151 0.5 1 medium 0
+		text "   Show neutral overlays" 15 -131 0.25 1 dim 0
+		text -- 234 -131 0.5 1 medium 0
+		text "Show missile overlays" 15 -111 0.25 1 dim 0
+		text off 223 -111 0.5 1 medium 0
+		text "Turret overlays" 15 -91 0.5 1 medium 0
+		text "blindspots only" 146 -91 0.75 1 bright 0
+		text "Show asteroid scanner overlay" 15 -71 0.5 1 medium 0
+		text on 227 -71 0.75 1 bright 0
+		text "Highlight ships" 15 -51 0.25 1 dim 0
+		text off 223 -51 0.5 1 medium 0
+		text "Rotate flagship in HUD" 15 -31 0.25 1 dim 0
+		text off 223 -31 0.5 1 medium 0
+		text "Show planet labels" 15 -11 0.5 1 medium 0
+		text on 227 -11 0.75 1 bright 0
+		text "Show mini-map" 15 9 0.5 1 medium 0
+		text "when jumping" 154 9 0.75 1 bright 0
+		text "Clickable radar display" 15 29 0.25 1 dim 0
+		text off 223 29 0.5 1 medium 0
+		text "Alert indicator" 15 49 0.5 1 medium 0
+		text both 213 49 0.75 1 bright 0
+		text "Extra fleet status messages" 15 69 0.5 1 medium 0
+		text on 227 69 0.75 1 bright 0
+		area -400 48 130 1 medium
+		area 275.25 -214.5 10.5 235 "volume bar background"
+		area -250 -221.5 240 1 medium
+		area -250 -193 164 20 faint
+		area -250 13.5 240 1 medium
+		area 10 -221.5 240 1 medium
+		button _Controls c 1 -328.5 -238 57 16 0
+		button _Settings s 1 -328 -198 56 16 1
+		button _Plugins p 1 -324 -158 48 16 0
+		button _Audio a 1 -319.5 -118 39 16 0
+		button _Next n 1 -131 202 32 16 0
+		button P_revious r 1 -238 202 56 16 0
+		button "_Back to Menu..." b 1 146.5 202 97 16 0
+		sprite _menu/g5 -44 -324 88 88 0
+		sprite _menu/forest2 -95 185 190 190 0
+		sprite _menu/oberon 110 150 60 60 0
+		sprite _menu/compass -160 -160 320 320 0
+		sprite _menu/title -150 -220 300 40 0
+		sprite "ui/settings four buttons" -445 -275 216 190 0
+		sprite "ui/settings audio bar" 255 -275 60 386 0
+		sprite "ui/settings keys box" -445 14 190 176 0
+		sprite "ui/settings base panel" -274 -275 546 510 0
+		sprite "ui/dialog cancel" -160 185 90 50 0
+		sprite "ui/wide button" -265 185 110 50 0
+		sprite "ui/audio none" 271 25 20 20 0
+		bar volume 0.125 280.5 -207 0 220

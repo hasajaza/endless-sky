@@ -1,0 +1,99 @@
+opened
+	panel LogbookPanel
+		text Arcturus -48 -55 0.30000001 1 "" 1 map
+		text Holeb -49 6 0.30000001 1 "" 1 map
+		text Rutilicus 6 -8 0.60000002 1 "" 1 map
+		text Rutilicus 782 -543 0.5 1 medium 1 map
+		text Government: 775 -248 0.5 1 medium 1 map
+		text Republic 790 -228 0.25 1 dim 1 map
+		text Uninhabited 790 -208 0.25 1 dim 1 map
+		text Unexplored 790 -188 0.25 1 dim 1 map
+		text Factions -900 -536 0.75 1 bright 2 "other pages"
+		text "Minor People" -900 -511 0.75 1 bright 3 "other pages"
+		text People -900 -486 0.75 1 bright 4 "other pages"
+		text 3013 -900 -461 0.75 1 bright 5 pages
+		text "  November" -900 -436 0.5 1 medium 6 pages chosen
+		text "Tue, 16 Nov 3013, Rutilicus:" -800 -536 0.25 1 dim 7 pages
+		text "Finally scraped together enough money to buy a pilot's license. The interest on the mortgage for my starship is exorbitant. Getting some basic instructions on making a living as a merchant from an old captain named James." -800 -511 0.5 1 medium 7 pages
+		text "Selected system: Rutilicus" -84 -543 0.75 1 bright 8
+		text _Done 847 517 0.75 1 active 8
+		text _Find 851 477 0.75 1 active 8
+		text _+ 880 436 0.75 1 active 8
+		text _- 842 436 0.75 1 active 8
+		text "" 0 -501 1 1 "map route error text" 8
+		area -907 -441 96 27 "logbook line"
+		area -906 -440 96 25 "logbook background"
+		button _Done d 1 847 517 36 16 0
+		button _Find f 1 851 477 28 16 0
+		button _+ + 1 879.5 436 11 18 0
+		button _- - 1 841.5 436 7 18 0
+		list pages -910 -550 100 1100 1 4 4 0
+		sprite "ui/milky way" -1401 -2299 4096 4096 0 map
+		sprite "ui/patir cluster" 10190 -899 780 780 0 map
+		sprite label/core 223 -229 352 172 0 map
+		sprite label/deep -164 -756 82 366 0 map
+		sprite "label/dirt belt" -198 -226 436 426 0 map
+		sprite label/earth 7 -204 216 50 0 map
+		sprite label/north 16 -705 390 200 0 map
+		sprite label/paradise 24 -541 332 264 0 map
+		sprite label/rim -354 -151 222 286 0 map
+		sprite label/south -252 194 442 68 0 map
+		sprite ui/pleiades 10310 6527 450 400 0 map
+		sprite "ui/orbits and key" 660 -550 250 490 0 map
+		sprite "ui/right edge" -410 -550 30 1000 0 map
+		sprite "ui/right edge" -410 450 30 1000 0 map
+		sprite "ui/selected system" -210 -550 420 40 0
+		sprite "ui/dialog cancel" 820 500 90 50 0
+		sprite "ui/dialog cancel" 820 460 90 50 0
+		sprite ui/zoom 820 420 90 50 0
+down
+	panel LogbookPanel
+		text Arcturus -48 -55 0.30000001 1 "" 1 map
+		text Holeb -49 6 0.30000001 1 "" 1 map
+		text Rutilicus 6 -8 0.60000002 1 "" 1 map
+		text Rutilicus 782 -543 0.5 1 medium 1 map
+		text Government: 775 -248 0.5 1 medium 1 map
+		text Republic 790 -228 0.25 1 dim 1 map
+		text Uninhabited 790 -208 0.25 1 dim 1 map
+		text Unexplored 790 -188 0.25 1 dim 1 map
+		text Factions -900 -536 0.75 1 bright 2 pages chosen
+		text "Minor People" -900 -511 0.75 1 bright 3 "other pages"
+		text People -900 -486 0.75 1 bright 4 "other pages"
+		text 3013 -900 -461 0.75 1 bright 5 "other pages"
+		text Pirates: -800 -536 0.25 1 dim 6 pages
+		text "In poorer and more remote star systems, where the Navy seldom patrols, pirate attacks on merchant ships are frequent. Pirates are also known to attack large, unguarded convoys of freighters even in more populated areas. Most pirate fleets come from lawless worlds on the outskirts of human space." -800 -511 0.5 1 medium 6 pages
+		text Republic: -800 -361 0.25 1 dim 6 pages
+		text `The government of most of human space. Hundreds of years ago, the independent territories in different parts of human space agreed to join together into a single democratic government, with Earth as its capital. The rise of the Republic ushered in a long period of peace and prosperity in human history. Representation in the Republic Parliament is based on population. That means that some individual "Paradise Worlds" have more representatives than entire regions of space like the Dirt Belt that are more sparsely settled.` -800 -336 0.5 1 medium 6 pages
+		text Syndicate: -800 -98 0.25 1 dim 6 pages
+		text "The Syndicate is a megacorporation, the largest employer in human space. People who cannot find steady work elsewhere flock to the Syndicate factory worlds, where they are almost guaranteed to find a job. Although the Syndicate is technically part of the Republic, Syndicate worlds are governed directly by the corporation. The Syndicate is a central part of the Republic's economy, but they are also well known for selling shoddy products and for doing damage to the environment on the worlds they control. Their treatment of workers is questionable, and their opposition to organized labor is legendary. Some Syndicate factory towns have even been accused of human rights abuses." -800 -73 0.5 1 medium 6 pages
+		text "Selected system: Rutilicus" -84 -543 0.75 1 bright 7
+		text _Done 847 517 0.75 1 active 7
+		text _Find 851 477 0.75 1 active 7
+		text _+ 880 436 0.75 1 active 7
+		text _- 842 436 0.75 1 active 7
+		text "" 0 -501 1 1 "map route error text" 7
+		area -907 -541 96 27 "logbook line"
+		area -906 -540 96 25 "logbook background"
+		button _Done d 1 847 517 36 16 0
+		button _Find f 1 851 477 28 16 0
+		button _+ + 1 879.5 436 11 18 0
+		button _- - 1 841.5 436 7 18 0
+		list pages -910 -550 100 1100 1 1 4 0
+		sprite "ui/milky way" -1401 -2299 4096 4096 0 map
+		sprite "ui/patir cluster" 10190 -899 780 780 0 map
+		sprite label/core 223 -229 352 172 0 map
+		sprite label/deep -164 -756 82 366 0 map
+		sprite "label/dirt belt" -198 -226 436 426 0 map
+		sprite label/earth 7 -204 216 50 0 map
+		sprite label/north 16 -705 390 200 0 map
+		sprite label/paradise 24 -541 332 264 0 map
+		sprite label/rim -354 -151 222 286 0 map
+		sprite label/south -252 194 442 68 0 map
+		sprite ui/pleiades 10310 6527 450 400 0 map
+		sprite "ui/orbits and key" 660 -550 250 490 0 map
+		sprite "ui/right edge" -410 -550 30 1000 0 map
+		sprite "ui/right edge" -410 450 30 1000 0 map
+		sprite "ui/selected system" -210 -550 420 40 0
+		sprite "ui/dialog cancel" 820 500 90 50 0
+		sprite "ui/dialog cancel" 820 460 90 50 0
+		sprite ui/zoom 820 420 90 50 0

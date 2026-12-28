@@ -1,0 +1,588 @@
+# Copyright (c) 2026 by aradix85
+#
+# Endless Sky is free software: you can redistribute it and/or modify it under the
+# terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# Endless Sky is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE. See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with
+# this program. If not, see <https://www.gnu.org/licenses/>.
+
+# What the keys of the accessibility layer must never do by accident.
+
+
+test "Accessibility - One Enter does not delete a pilot"
+	status active
+	description "No name has to be typed, so the dialog has to start on Cancel."
+	sequence
+		inject "Conversation Conditions Test Save"
+		input
+			key "l"
+		input
+			key "d"
+		input
+			key "return"
+		input
+			key "l"
+		assert
+			"name: Bobbi Bughunter" == 1
+
+
+test "Accessibility - A pilot is deleted without typing its name"
+	status active
+	description "By ear a capital or a space in the name was hard to find out."
+	sequence
+		inject "Conversation Conditions Test Save"
+		input
+			key "l"
+		input
+			key "d"
+		input
+			key "right"
+		input
+			key "return"
+		input
+			key "l"
+		assert
+			"name: Bobbi Bughunter" == 0
+
+
+test "Accessibility - Enter loads the chosen saved game"
+	status active
+	description "Only a double click and the letter did."
+	sequence
+		inject "Conversation Conditions Test Save"
+		input
+			key "l"
+		input
+			key "return"
+		assert
+			"name: Bobbi Bughunter" == 1
+
+
+test "Accessibility - A bracket in a name is typed"
+	status active
+	description "The brackets repeat what was said, but in a field to type in they belong to the name."
+	sequence
+		input
+			key "l"
+		input
+			key "n"
+		input
+			key "s"
+		input
+			key "["
+		input
+			key "return"
+		input
+			key "b"
+		input
+			key "return"
+		assert
+			"name: [ b" == 1
+
+
+test "Accessibility - Shift with D disowns a ship"
+	status active
+	description "The game asked for a capital, which no key sends. Without Shift the same key closes the screen."
+	sequence
+		inject "Fighters and Carriers and Escorts Save"
+		call "Load First Savegame"
+		apply
+			"test: ships" = "total ships"
+		input
+			key "i"
+		# At a first visit a help window opens.
+		input
+			key "return"
+		input
+			key "down"
+		input
+			key "down"
+		input
+			key "return"
+		input
+			key "d"
+				shift
+		input
+			key "return"
+		assert
+			"total ships" == "test: ships" - 1
+
+
+test "Accessibility - Enter in flight lands on what was said last"
+	status active
+	description "Down says the nearest planet, and Enter sends the ship there."
+	sequence
+		inject "Fighters and Carriers and Escorts Save"
+		call "Load First Savegame"
+		call "Depart"
+		input
+			key "down"
+		# Down alone must not make the ship land.
+		apply
+			"test: steps to wait" = 20
+		label "take-off"
+		input
+		apply
+			"test: steps to wait" = "test: steps to wait" - 1
+		branch "take-off"
+			"test: steps to wait" > 0
+		assert
+			"flagship landed" == 0
+		input
+			key "return"
+		label "landing"
+		branch "landing"
+			"flagship landed" == 0
+		assert
+			"flagship landed" == 1
+
+
+test "Accessibility - Enter on an exit of the map sends the ship there"
+	status active
+	description "Right goes into the system where the ship is, Page Down to its exits, clockwise from the north, and Enter plans the route."
+	sequence
+		inject "Three Earthly Barges Save"
+		call "Load First Savegame"
+		call "Depart"
+		input
+			key "m"
+		# The systems in the order of what the map is coloured by, and back in that of their distance.
+		input
+			key "r"
+		input
+			key "r"
+		input
+			key "r"
+		input
+			key "home"
+		input
+			key "right"
+		input
+			key "pagedown"
+		input
+			key "return"
+		# Looking around changes nothing of it.
+		input
+			key "down"
+		input
+			key "escape"
+		input
+			command jump
+		label "jump"
+		branch "jump"
+			not "flagship system: Sirius"
+
+
+test "Accessibility - Enter on the map of ships sends the ship to the nearest shipyard"
+	status active
+	description "Of a shop in this system the way is to land there. Going into it and back out changes nothing."
+	sequence
+		inject "Three Earthly Barges Save"
+		call "Load First Savegame"
+		call "Depart"
+		input
+			key "m"
+		input
+			key "s"
+		# Only what this system sells, and everything again. Nothing is drawn here, so there is nothing to compare.
+		input
+			key "v"
+		input
+			key "c"
+		input
+			key "v"
+		input
+			key "right"
+		input
+			key "right"
+		input
+			key "left"
+		input
+			key "left"
+		input
+			key "return"
+		input
+			key "escape"
+		input
+			command land
+		label "landing"
+		branch "landing"
+			"flagship landed" == 0
+		assert
+			"flagship planet: Luna" == 1
+
+
+test-data "Prospector Save"
+	category "savegame"
+	contents
+		pilot Rocky Prospector
+		date 16 11 3013
+		system "Asteroid Test"
+		planet "Asteroid Test"
+		clearance
+		ship Shuttle
+			name "Pebble"
+			sprite ship/shuttle
+			attributes
+				category Transport
+				cost 180000
+				mass 80
+				bunks 6
+				"cargo space" 20
+				drag 1.8
+				"engine capacity" 60
+				"fuel capacity" 400
+				"gun ports" 1
+				"heat dissipation" 0.77
+				hull 600
+				"outfit space" 120
+				"required crew" 1
+				shields 500
+				"weapon capacity" 10
+			outfits
+				"Beam Laser"
+				"D14-RN Shield Generator"
+				"LP036a Battery Pack"
+				"Test Asteroid Scanner"
+				"X2200 Ion Steering"
+				"X2700 Ion Thruster"
+				"nGVF-AA Fuel Cell"
+			crew 1
+			fuel 400
+			shields 500
+			hull 600
+			position 0 0
+			gun 0 -31 "Beam Laser"
+			system "Asteroid Test"
+			planet "Asteroid Test"
+		account
+			credits 100000
+			score 400
+			history
+		visited "Asteroid Test"
+		"visited planet" "Asteroid Test"
+
+
+test-data "Prospector without a Scanner Save"
+	category "savegame"
+	contents
+		pilot Rocky Prospector
+		date 16 11 3013
+		system "Asteroid Test"
+		planet "Asteroid Test"
+		clearance
+		ship Shuttle
+			name "Pebble"
+			sprite ship/shuttle
+			attributes
+				category Transport
+				cost 180000
+				mass 80
+				bunks 6
+				"cargo space" 20
+				drag 1.8
+				"engine capacity" 60
+				"fuel capacity" 400
+				"gun ports" 1
+				"heat dissipation" 0.77
+				hull 600
+				"outfit space" 120
+				"required crew" 1
+				shields 500
+				"weapon capacity" 10
+			outfits
+				"Beam Laser"
+				"D14-RN Shield Generator"
+				"LP036a Battery Pack"
+				"X2200 Ion Steering"
+				"X2700 Ion Thruster"
+				"nGVF-AA Fuel Cell"
+			crew 1
+			fuel 400
+			shields 500
+			hull 600
+			position 0 0
+			gun 0 -31 "Beam Laser"
+			system "Asteroid Test"
+			planet "Asteroid Test"
+		account
+			credits 100000
+			score 400
+			history
+		visited "Asteroid Test"
+		"visited planet" "Asteroid Test"
+
+
+test "Accessibility - Enter on the nearest asteroid"
+	status partial
+	description "Helper function: down says the only planet, and right goes to the next kind, the asteroids."
+	sequence
+		call "Load First Savegame"
+		call "Depart and Ignore Warning Message"
+		apply
+			"test: steps to wait" = 20
+		label "take-off"
+		input
+		apply
+			"test: steps to wait" = "test: steps to wait" - 1
+		branch "take-off"
+			"test: steps to wait" > 0
+		assert
+			"flagship landed" == 0
+		input
+			key "down"
+		input
+			key "right"
+		input
+			key "return"
+
+
+test "Accessibility - Enter mines an asteroid out of scanner range"
+	status active
+	description "The ship goes after it, fires at it when it gets there, and picks up what comes out. Else this never ends."
+	sequence
+		inject "Prospector Save"
+		call "Accessibility - Enter on the nearest asteroid"
+		label "mining"
+		branch "mining"
+			"outfit (flagship cargo): Copper" == 0
+
+
+test "Accessibility - Enter mines nothing without a scanner"
+	status active
+	description "As in the game itself, where no asteroid can be chosen then."
+	sequence
+		inject "Prospector without a Scanner Save"
+		call "Accessibility - Enter on the nearest asteroid"
+		apply
+			"test: steps to wait" = 40
+		label "waiting"
+		input
+		apply
+			"test: steps to wait" = "test: steps to wait" - 1
+		branch "waiting"
+			"test: steps to wait" > 0
+		assert
+			"outfit (flagship cargo): Copper" == 0
+
+
+test-data "Errands Save"
+	category "savegame"
+	contents
+		pilot Bobbi Bughunter
+		date 16 11 3013
+		system Sol
+		planet Earth
+		clearance
+		"reputation with"
+			Bounty 1
+			"Bounty Hunter" 1
+			Pirate 1
+		ship Shuttle
+			name "Pebble"
+			sprite ship/shuttle
+			attributes
+				category Transport
+				cost 180000
+				mass 80
+				bunks 6
+				"cargo space" 20
+				drag 1.8
+				"engine capacity" 60
+				"fuel capacity" 400
+				"gun ports" 1
+				"heat dissipation" 0.77
+				hull 600
+				"outfit space" 120
+				"required crew" 1
+				shields 500
+				"weapon capacity" 10
+			outfits
+				"D14-RN Shield Generator"
+				Hyperdrive
+				"LP036a Battery Pack"
+				"X2200 Ion Steering"
+				"X2700 Ion Thruster"
+				"nGVF-AA Fuel Cell"
+			crew 1
+			fuel 400
+			shields 500
+			hull 600
+			position 0 0
+			system Sol
+			planet Earth
+		account
+			credits 100000
+			score 400
+			history
+		visited Sol
+		visited Denebola
+		"visited planet" Earth
+		"available job" "Errand to the Moon"
+			name "A small errand"
+			uuid 8fdba276-5761-4c5c-b2fb-27881ebb9b01
+			description "Bring a letter to Luna for 100 credits."
+			"apparent payment" 100
+			job
+			destination Luna
+		"available job" "Heavy Errand"
+			name "Big errand"
+			uuid 8fdba276-5761-4c5c-b2fb-27881ebb9b02
+			description "Bring 900 tons of letters to Luna for 90,000 credits."
+			"apparent payment" 90000
+			cargo letters 900
+			job
+			destination Luna
+		"available job" "Errand to New Boston"
+			name "Good errand"
+			uuid 8fdba276-5761-4c5c-b2fb-27881ebb9b03
+			description "Bring a letter to New Boston for 5,000 credits."
+			"apparent payment" 5000
+			job
+			waypoint "Alpha Centauri"
+			destination "New Boston"
+		"available job" "Errand to New China"
+			name "Urgent errand"
+			uuid 8fdba276-5761-4c5c-b2fb-27881ebb9b04
+			description "Bring a letter to New China by the 19th of November for 50 credits."
+			deadline 19 11 3013
+			"apparent payment" 50
+			job
+			destination "New China"
+
+
+test "Accessibility - The best paid job is taken and flown to"
+	status active
+	description "The board opens at the first job, R puts the best paid first and those without room for them last, and Enter on the mission sends the ship to its first stop."
+	sequence
+		inject "Errands Save"
+		call "Load First Savegame"
+		input
+			key "j"
+		# The first by name; and to the last and back again.
+		input
+			key "down"
+		input
+			key "down"
+		input
+			key "home"
+		input
+			key "r"
+		input
+			key "a"
+		assert
+			"Errand to New Boston: active" == 1
+			"Errand to the Moon: active" == 0
+			"Heavy Errand: active" == 0
+		# Past the job that is left with room for it, and the one without, to the missions of the player.
+		input
+			key "pagedown"
+		# Behind it stands first where it has to stop. Going there and back out changes nothing.
+		input
+			key "right"
+		input
+			key "left"
+		input
+			key "return"
+		input
+			key "escape"
+		call "Depart"
+		input
+			command jump
+		label "jump"
+		branch "jump"
+			not "flagship system: Alpha Centauri"
+
+
+test "Accessibility - A job is found by its name and taken from behind it and given up"
+	status active
+	description "A takes the job while the player is among its places, and Page Down leads to the mission that it is then."
+	sequence
+		inject "Errands Save"
+		call "Load First Savegame"
+		input
+			key "j"
+		input
+			key "f"
+		input
+			key "g"
+		input
+			key "o"
+		input
+			key "o"
+		input
+			key "d"
+		input
+			key "return"
+		input
+			key "right"
+		input
+			key "a"
+		assert
+			"Errand to New Boston: active" == 1
+		input
+			key "pagedown"
+		input
+			key "a"
+				shift
+		input
+			key "return"
+		assert
+			"Errand to New Boston: active" == 0
+
+
+test "Accessibility - The route past all missions comes in time for the urgent one"
+	status active
+	description "W on the map goes to the mission that is two jumps away first, for by way of the one that is nearer it would come too late."
+	sequence
+		inject "Errands Save"
+		call "Load First Savegame"
+		input
+			key "j"
+		input
+			key "f"
+		input
+			key "g"
+		input
+			key "o"
+		input
+			key "o"
+		input
+			key "d"
+		input
+			key "return"
+		input
+			key "a"
+		input
+			key "f"
+		input
+			key "u"
+		input
+			key "r"
+		input
+			key "return"
+		input
+			key "a"
+		assert
+			"Errand to New Boston: active" == 1
+			"Errand to New China: active" == 1
+		input
+			key "p"
+		input
+			key "w"
+		input
+			key "escape"
+		call "Depart"
+		input
+			command jump
+		# The first system that it comes to.
+		label "jump"
+		branch "jump"
+			"flagship system: Sol"
+		assert
+			"flagship system: Denebola" == 1

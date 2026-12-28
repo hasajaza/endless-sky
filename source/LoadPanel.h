@@ -15,7 +15,6 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 
 #pragma once
 
-#include "accessibility/AccessPanelId.h"
 #include "Panel.h"
 
 #include "Point.h"
@@ -24,7 +23,6 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "Tooltip.h"
 
 #include <filesystem>
-#include <map>
 #include <memory>
 #include <optional>
 #include <string>
@@ -59,16 +57,17 @@ protected:
 
 private:
 	void UpdateLists();
+	void ScrollToSelected();
 
 	std::optional<std::filesystem::path> SnapshotPathBase() const;
 	// Snapshot name callbacks.
-	bool SnapshotNameFilter(const std::string &name, char ch);
+	bool SnapshotNameFilter(const std::string &name, char ch) const;
 	void SnapshotCallback(const std::string &name);
 	void WriteSnapshot(const std::filesystem::path &sourceFile, const std::filesystem::path &snapshotName);
 	// Load snapshot callback.
 	void LoadCallback();
 	// Delete callbacks.
-	void DeletePilot(const std::string &);
+	void DeletePilot();
 	void DeleteSave();
 
 
@@ -86,7 +85,6 @@ private:
 	const Rectangle pilotBox;
 	const Rectangle snapshotBox;
 
-	Point hoverPoint;
 	Tooltip tooltip;
 	bool hasHover = false;
 	bool sideHasFocus = false;
@@ -95,6 +93,4 @@ private:
 
 	std::string hoverFile;
 	std::string hoverFileTimestamp;
-
-	ES_ACCESSIBLE_PANEL(LoadPanel)
 };

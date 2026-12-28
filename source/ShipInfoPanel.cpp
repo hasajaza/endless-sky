@@ -22,12 +22,14 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "Command.h"
 #include "DialogPanel.h"
 #include "text/DisplayText.h"
+#include "shader/FillShader.h"
 #include "text/Font.h"
 #include "text/FontSet.h"
 #include "text/Format.h"
 #include "GameData.h"
 #include "Information.h"
 #include "Interface.h"
+#include "layer/Layer.h"
 #include "shader/LineShader.h"
 #include "LogbookPanel.h"
 #include "Messages.h"
@@ -36,6 +38,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "PlayerInfo.h"
 #include "PlayerInfoPanel.h"
 #include "Rectangle.h"
+#include "Screen.h"
 #include "Ship.h"
 #include "ShipNameDialogPanel.h"
 #include "image/Sprite.h"
@@ -124,6 +127,12 @@ void ShipInfoPanel::Draw()
 		if(CanDump())
 			interfaceInfo.SetCondition("enable dump/jettison");
 	}
+	if(CanMoveWeapons() && selectedWeapon >= 0)
+	{
+		interfaceInfo.SetCondition(movingWeapon < 0 ? "show move weapon" : "show swap weapon");
+		if(CanSwapWeapons())
+			interfaceInfo.SetCondition("can swap weapon");
+	}
 	if(player.Ships().size() > 1)
 		interfaceInfo.SetCondition("five buttons");
 	else
@@ -136,7 +145,7 @@ void ShipInfoPanel::Draw()
 	infoPanelUi->Draw(interfaceInfo, this);
 
 	// Draw all the different information sections.
-	ClearZones();
+	ClearInfoZones();
 	if(shipIt == panelState.Ships().end())
 		return;
 	Rectangle cargoBounds = infoPanelUi->GetBox("cargo");
@@ -144,6 +153,14 @@ void ShipInfoPanel::Draw()
 	DrawOutfits(infoPanelUi->GetBox("outfits"), cargoBounds);
 	DrawWeapons(infoPanelUi->GetBox("weapons"));
 	DrawCargo(cargoBounds);
+	// What was selected may be gone.
+	Select(min(selectedIndex, CountThings() - 1));
+	Capture &capture = Layer::Get().capture;
+	if(selectedIndex < 0)
+		capture.List("ship", nameZone, true, {static_cast<int>(shipIt - panelState.Ships().begin()) + 1,
+			static_cast<int>(panelState.Ships().size())});
+	else
+		capture.List("aboard", Rectangle(Point(), Screen::Dimensions()), true, {selectedIndex + 1, CountThings()});
 
 	// If the player hovers their mouse over a ship attribute, show its tooltip.
 	info.DrawTooltips();
@@ -155,28 +172,38 @@ bool ShipInfoPanel::KeyDown(SDL_Keycode key, Uint16 mod, const Command &command,
 {
 	bool control = (mod & (KMOD_CTRL | KMOD_GUI));
 	bool shift = (mod & KMOD_SHIFT);
-	if(key == 'd' || key == SDLK_ESCAPE || (key == 'w' && control))
+	if((key == 'd' && !shift) || key == SDLK_ESCAPE || (key == 'w' && control))
 		GetUI().Pop(this);
 	else if(command.Has(Command::HELP))
 		DoHelp("ship info", true);
-	else if(!player.Ships().empty() && ((key == 'p' && !shift) || key == SDLK_LEFT || key == SDLK_UP))
+	else if(!player.Ships().empty() && ((key == 'p' && !shift) || key == SDLK_LEFT))
 	{
 		if(shipIt == panelState.Ships().begin())
 			shipIt = panelState.Ships().end();
 		--shipIt;
+		Select(-1);
 		UpdateInfo();
 	}
-	else if(!panelState.Ships().empty() && (key == 'n' || key == SDLK_RIGHT || key == SDLK_DOWN))
+	else if(!panelState.Ships().empty() && (key == 'n' || key == SDLK_RIGHT))
 	{
 		++shipIt;
 		if(shipIt == panelState.Ships().end())
 			shipIt = panelState.Ships().begin();
+		Select(-1);
 		UpdateInfo();
 	}
+	else if(key == SDLK_UP || key == SDLK_DOWN)
+	{
+		// After the last thing comes the ship itself again.
+		const int count = CountThings() + 1;
+		Select((selectedIndex + 1 + (key == SDLK_DOWN ? 1 : count - 1)) % count - 1);
+	}
+	else if(key == 'w' && CanMoveWeapons() && selectedWeapon >= 0)
+		MoveWeapon();
 	else if(key == 'i' || command.Has(Command::INFO) || (control && key == SDLK_TAB))
 	{
 		GetUI().Pop(this);
-		GetUI().Push(new PlayerInfoPanel(player, std::move(panelState)));
+		GetUI().Push(new PlayerInfoPanel(player, panelState));
 	}
 	else if(key == 'r')
 		GetUI().Push(ShipNameDialogPanel::Create(
@@ -187,7 +214,7 @@ bool ShipInfoPanel::KeyDown(SDL_Keycode key, Uint16 mod, const Command &command,
 		if(shipIt->get() != player.Flagship() || (*shipIt)->IsParked())
 			player.ParkShip(shipIt->get(), !(*shipIt)->IsParked());
 	}
-	else if(panelState.CanEdit() && key == 'D')
+	else if(panelState.CanEdit() && (key == 'D' || (key == 'd' && shift)))
 	{
 		if(shipIt->get() != player.Flagship())
 		{
@@ -247,7 +274,7 @@ bool ShipInfoPanel::KeyDown(SDL_Keycode key, Uint16 mod, const Command &command,
 				"How many tons of " + Format::LowerCase(selectedCommodity)
 					+ " do you want to jettison?", amount));
 		}
-		else if(plunderAmount > 0 && selectedPlunder->Get("installable") < 0.)
+		else if(plunderAmount > 0 && selectedPlunder->Get("uninstallable"))
 		{
 			GetUI().Push(DialogPanel::RequestPositiveInteger(this, &ShipInfoPanel::DumpPlunder,
 				"How many tons of " + Format::LowerCase(selectedPlunder->DisplayName())
@@ -275,7 +302,7 @@ bool ShipInfoPanel::KeyDown(SDL_Keycode key, Uint16 mod, const Command &command,
 		{
 			GetUI().Push(DialogPanel::RequestPositiveInteger(this, &ShipInfoPanel::DumpInstalled,
 				AddUniqueMessage("How many " + selectedOutfit->PluralName() + " do you want to jettison?",
-				selectedOutfit), plunderAmount));
+				selectedOutfit), outfitAmount));
 		}
 		else if(commodities)
 		{
@@ -310,22 +337,27 @@ bool ShipInfoPanel::Click(int x, int y, MouseButton button, int /* clicks */)
 		return true;
 
 	draggingIndex = -1;
-	if(panelState.CanEdit() && hoverIndex >= 0 && (*shipIt)->GetSystem() == player.GetSystem() && !(*shipIt)->IsDisabled())
+	if(CanMoveWeapons() && hoverIndex >= 0)
 		draggingIndex = hoverIndex;
 
-	selectedCommodity.clear();
-	selectedPlunder = nullptr;
-	selectedOutfit = nullptr;
 	Point point(x, y);
-	for(const auto &zone : commodityZones)
-		if(zone.Contains(point))
-			selectedCommodity = zone.Value();
-	for(const auto &zone : plunderZones)
-		if(zone.Contains(point))
-			selectedPlunder = zone.Value();
-	for(const auto &zone : outfitZones)
-		if(zone.Contains(point))
-			selectedOutfit = zone.Value();
+	int index = 0;
+	int clicked = -1;
+	const auto Find = [&point, &index, &clicked](const auto &zones)
+	{
+		for(const auto &zone : zones)
+		{
+			if(zone.Contains(point))
+				clicked = index;
+			++index;
+		}
+	};
+	Find(outfitZones);
+	Find(zones);
+	Find(commodityZones);
+	Find(plunderZones);
+	Find(otherZones);
+	Select(clicked);
 
 	return true;
 }
@@ -334,16 +366,15 @@ bool ShipInfoPanel::Click(int x, int y, MouseButton button, int /* clicks */)
 
 bool ShipInfoPanel::Hover(int x, int y)
 {
-	Point point(x, y);
-	info.Hover(point);
-	return Hover(point);
+	info.Hover();
+	return Hover();
 }
 
 
 
 bool ShipInfoPanel::Drag(double dx, double dy)
 {
-	return Hover(hoverPoint + Point(dx, dy));
+	return Hover();
 }
 
 
@@ -366,7 +397,7 @@ void ShipInfoPanel::UpdateInfo()
 {
 	draggingIndex = -1;
 	hoverIndex = -1;
-	ClearZones();
+	ClearInfoZones();
 	if(shipIt == panelState.Ships().end())
 		return;
 
@@ -379,20 +410,100 @@ void ShipInfoPanel::UpdateInfo()
 	}
 
 	outfits.clear();
-	for(const auto &it : ship.Outfits())
-		outfits[it.first->Category()].push_back(it.first);
+	for(const auto &outfit : ship.Outfits() | views::keys)
+		outfits[outfit->Category()].push_back(outfit);
 
-	panelState.SelectOnly(shipIt - panelState.Ships().begin());
+	panelState.SelectOnly(static_cast<int>(shipIt - panelState.Ships().begin()));
 }
 
 
 
-void ShipInfoPanel::ClearZones()
+void ShipInfoPanel::ClearInfoZones()
 {
 	zones.clear();
 	commodityZones.clear();
 	plunderZones.clear();
 	outfitZones.clear();
+	otherZones.clear();
+}
+
+
+
+void ShipInfoPanel::Select(int index)
+{
+	selectedIndex = index;
+	selectedOutfit = nullptr;
+	selectedWeapon = -1;
+	selectedCommodity.clear();
+	selectedPlunder = nullptr;
+	selectedOther = -1;
+	if(index < 0)
+		movingWeapon = -1;
+	for(const auto &zone : outfitZones)
+		if(!index--)
+			selectedOutfit = zone.Value();
+	for(const auto &zone : zones)
+		if(!index--)
+			selectedWeapon = zone.Value();
+	for(const auto &zone : commodityZones)
+		if(!index--)
+			selectedCommodity = zone.Value();
+	for(const auto &zone : plunderZones)
+		if(!index--)
+			selectedPlunder = zone.Value();
+	for(const auto &zone : otherZones)
+		if(!index--)
+			selectedOther = zone.Value();
+}
+
+
+
+int ShipInfoPanel::CountThings() const
+{
+	return outfitZones.size() + zones.size() + commodityZones.size() + plunderZones.size() + otherZones.size();
+}
+
+
+
+bool ShipInfoPanel::CanMoveWeapons() const
+{
+	return panelState.CanEdit() && shipIt != panelState.Ships().end()
+		&& (*shipIt)->GetSystem() == player.GetSystem() && !(*shipIt)->IsDisabled();
+}
+
+
+
+bool ShipInfoPanel::CanSwapWeapons() const
+{
+	const vector<Hardpoint> &weapons = (*shipIt)->Weapons();
+	return movingWeapon >= 0 && weapons[movingWeapon].IsTurret() == weapons[selectedWeapon].IsTurret();
+}
+
+
+
+void ShipInfoPanel::MoveWeapon()
+{
+	if(movingWeapon < 0)
+		movingWeapon = selectedWeapon;
+	else if(CanSwapWeapons())
+	{
+		(*shipIt)->GetArmament().Swap(selectedWeapon, movingWeapon);
+		movingWeapon = -1;
+	}
+}
+
+
+
+void ShipInfoPanel::Tell(bool isSelected, bool isHeading) const
+{
+	Capture &capture = Layer::Get().capture;
+	if(isSelected)
+		capture.About("aboard");
+	else if(selectedIndex < 0)
+		capture.About("ship");
+	else
+		capture.About({});
+	capture.Row(isSelected && !isHeading);
 }
 
 
@@ -416,9 +527,16 @@ void ShipInfoPanel::DrawShipStats(const Rectangle &bounds)
 	table.SetUnderline(0, COLUMN_WIDTH);
 	table.DrawAt(bounds.TopLeft() + Point(10., 8.));
 
-	if(table.GetRowBounds().Contains(hoverPoint))
+	const bool isSelected = selectedIndex < 0;
+	Capture &capture = Layer::Get().capture;
+	nameZone = table.GetRowBounds();
+	Tell(false);
+	if(isSelected || table.GetRowBounds().Contains(hoverPoint))
 		table.DrawHighlight(backColor);
-	table.DrawTruncatedPair("ship:", dim, ship.GivenName(), bright, Truncate::MIDDLE, true);
+	capture.Row(isSelected);
+	table.DrawTruncatedPair(ship.IsLocked() ? "ship (locked):" : "ship:",
+		dim, ship.GivenName(), bright, Truncate::MIDDLE, true);
+	capture.Row(false);
 
 	info.DrawAttributes(table.GetRowBounds().TopLeft() - Point(10., 10.));
 }
@@ -472,6 +590,8 @@ void ShipInfoPanel::DrawOutfits(const Rectangle &bounds, Rectangle &cargoBounds)
 		}
 
 		// Draw the category label.
+		const bool isOverSelected = selectedOutfit && selectedOutfit->Category() == category;
+		Tell(isOverSelected, true);
 		table.Draw(category, bright);
 		table.Advance();
 		for(const Outfit *outfit : validOutfits)
@@ -483,6 +603,7 @@ void ShipInfoPanel::DrawOutfits(const Rectangle &bounds, Rectangle &cargoBounds)
 				if(start.X() + COLUMN_WIDTH > bounds.Right())
 					break;
 				table.DrawAt(start);
+				Tell(isOverSelected, true);
 				table.Draw(category, bright);
 				table.Advance();
 			}
@@ -492,6 +613,7 @@ void ShipInfoPanel::DrawOutfits(const Rectangle &bounds, Rectangle &cargoBounds)
 				table.DrawHighlight(backColor);
 
 			// Draw the outfit name and count.
+			Tell(outfit == selectedOutfit);
 			table.DrawTruncatedPair(outfit->DisplayName(), dim,
 				to_string(ship.OutfitCount(outfit)), bright, Truncate::BACK, false);
 		}
@@ -538,9 +660,9 @@ void ShipInfoPanel::DrawWeapons(const Rectangle &bounds)
 	}
 	// If necessary, shrink the sprite to keep the hardpoints inside the labels.
 	// The width of this UI block will be 2 * (LABEL_WIDTH + HARDPOINT_DX).
-	static const double LABEL_WIDTH = 150.;
-	static const double LABEL_DX = 95.;
-	static const double LABEL_PAD = 5.;
+	static constexpr double LABEL_WIDTH = 150.;
+	static constexpr double LABEL_DX = 95.;
+	static constexpr double LABEL_PAD = 5.;
 	if(maxX > (LABEL_DX - LABEL_PAD))
 		scale = min(scale, (LABEL_DX - LABEL_PAD) / (2. * maxX));
 
@@ -567,7 +689,7 @@ void ShipInfoPanel::DrawWeapons(const Rectangle &bounds)
 	const double centerX = bounds.Center().X();
 	const double labelCenter[2] = {centerX - .5 * LABEL_WIDTH - LABEL_DX, centerX + LABEL_DX + .5 * LABEL_WIDTH};
 	const double fromX[2] = { centerX - LABEL_DX + LABEL_PAD, centerX + LABEL_DX - LABEL_PAD};
-	static const double LINE_HEIGHT = 20.;
+	static constexpr double LINE_HEIGHT = 20.;
 	static const double TEXT_OFF = .5 * (LINE_HEIGHT - font.Height());
 	static const Point LINE_SIZE(LABEL_WIDTH, LINE_HEIGHT);
 	Point topFrom;
@@ -575,6 +697,8 @@ void ShipInfoPanel::DrawWeapons(const Rectangle &bounds)
 	Color topColor;
 	bool hasTop = false;
 	auto layout = Layout(static_cast<int>(LABEL_WIDTH), Truncate::BACK);
+	Capture &capture = Layer::Get().capture;
+	int numbers[2] = {0, 0};
 	for(const Hardpoint &hardpoint : ship.Weapons())
 	{
 		string name = "[empty]";
@@ -588,9 +712,19 @@ void ShipInfoPanel::DrawWeapons(const Rectangle &bounds)
 		double x = centerX + (isRight ? LABEL_DX : -LABEL_DX - LABEL_WIDTH);
 		bool isHover = (index == hoverIndex);
 		layout.align = isRight ? Alignment::LEFT : Alignment::RIGHT;
-		font.Draw({name, layout}, Point(x, y + TEXT_OFF), isHover ? bright : dim);
 		Point zoneCenter(labelCenter[isRight], y + .5 * LINE_HEIGHT);
 		zones.emplace_back(zoneCenter, LINE_SIZE, index);
+		Tell(index == selectedWeapon);
+		if(index == movingWeapon)
+			FillShader::Fill(zones.back(), *GameData::Colors().Get("picked up"));
+		else if(index == selectedWeapon)
+			FillShader::Fill(zones.back(), *GameData::Colors().Get("faint"));
+		// The colour of the line and where it ends show what it is and its place on the ship.
+		capture.Sprite(isTurret ? "turret" : "gun", zones.back(), ++numbers[isTurret]);
+		capture.Sprite(hardpoint.GetPoint().Y() < 0. ? "front" : "rear", zones.back());
+		if(hardpoint.GetPoint().X())
+			capture.Sprite(isRight ? "right" : "left", zones.back());
+		font.Draw({name, layout}, Point(x, y + TEXT_OFF), isHover ? bright : dim);
 
 		// Determine what color to use for the line.
 		Color color;
@@ -649,27 +783,30 @@ void ShipInfoPanel::DrawCargo(const Rectangle &bounds)
 	table.SetUnderline(-5, COLUMN_WIDTH + 5);
 	table.DrawAt(bounds.TopLeft() + Point(10., 8.));
 
+	const int missions = cargo.MissionCargo().size();
+	Tell(!selectedCommodity.empty() || selectedPlunder || (selectedOther >= 0 && selectedOther < missions), true);
 	double endY = bounds.Bottom() - 30. * (cargo.Passengers() != 0);
 	bool hasSpace = (table.GetRowBounds().Bottom() < endY);
 	if((cargo.CommoditiesSize() || cargo.HasOutfits() || cargo.MissionCargoSize()) && hasSpace)
 	{
 		table.Draw("Cargo", bright);
-		table.Advance();
+		table.Draw("tons", dim);
 		hasSpace = (table.GetRowBounds().Bottom() < endY);
 	}
 	if(cargo.CommoditiesSize() && hasSpace)
 	{
-		for(const auto &it : cargo.Commodities())
+		for(const auto &[commodity, count] : cargo.Commodities())
 		{
-			if(!it.second)
+			if(!count)
 				continue;
 
-			commodityZones.emplace_back(table.GetCenterPoint(), table.GetRowSize(), it.first);
-			if(it.first == selectedCommodity || it.first == hoverCommodity)
+			commodityZones.emplace_back(table.GetCenterPoint(), table.GetRowSize(), commodity);
+			if(commodity == selectedCommodity || commodity == hoverCommodity)
 				table.DrawHighlight(backColor);
 
-			table.Draw(it.first, dim);
-			table.Draw(to_string(it.second), bright);
+			Tell(commodity == selectedCommodity);
+			table.Draw(commodity, dim);
+			table.Draw(to_string(count), bright);
 
 			// Truncate the list if there is not enough space.
 			if(table.GetRowBounds().Bottom() >= endY)
@@ -682,23 +819,23 @@ void ShipInfoPanel::DrawCargo(const Rectangle &bounds)
 	}
 	if(cargo.HasOutfits() && hasSpace)
 	{
-		for(const auto &it : cargo.Outfits())
+		for(const auto &[outfit, count] : cargo.Outfits())
 		{
-			if(!it.second)
+			if(!count)
 				continue;
 
-			plunderZones.emplace_back(table.GetCenterPoint(), table.GetRowSize(), it.first);
-			if(it.first == selectedPlunder || it.first == hoverPlunder)
+			plunderZones.emplace_back(table.GetCenterPoint(), table.GetRowSize(), outfit);
+			if(outfit == selectedPlunder || outfit == hoverPlunder)
 				table.DrawHighlight(backColor);
 
 			// For outfits, show how many of them you have and their total mass.
-			bool isSingular = (it.second == 1 || it.first->Get("installable") < 0.);
-			string name = (isSingular ? it.first->DisplayName() : it.first->PluralName());
-			if(!isSingular)
-				name += " (" + to_string(it.second) + "x)";
+			bool isSingular = (count == 1 || outfit->Get("uninstallable"));
+			string name = (isSingular ? outfit->DisplayName() : outfit->PluralName());
+			name += " (" + to_string(count) + "x)";
+			Tell(outfit == selectedPlunder);
 			table.Draw(name, dim);
 
-			double mass = it.first->Mass() * it.second;
+			double mass = outfit->Mass() * count;
 			table.Draw(Format::Number(mass), bright);
 
 			// Truncate the list if there is not enough space.
@@ -710,13 +847,19 @@ void ShipInfoPanel::DrawCargo(const Rectangle &bounds)
 		}
 		table.DrawGap(10.);
 	}
+	Tell(false);
 	if(cargo.HasMissionCargo() && hasSpace)
 	{
-		for(const auto &it : cargo.MissionCargo())
+		for(const auto &[mission, count] : cargo.MissionCargo())
 		{
+			const int number = otherZones.size();
+			otherZones.emplace_back(table.GetCenterPoint(), table.GetRowSize(), number);
+			if(number == selectedOther)
+				table.DrawHighlight(backColor);
+			Tell(number == selectedOther);
 			// Capitalize the name of the cargo.
-			table.Draw(Format::Capitalize(it.first->Cargo()), dim);
-			table.Draw(to_string(it.second), bright);
+			table.Draw(Format::Capitalize(mission->Cargo()), dim);
+			table.Draw(to_string(count), bright);
 
 			// Truncate the list if there is not enough space.
 			if(table.GetRowBounds().Bottom() >= endY)
@@ -727,6 +870,10 @@ void ShipInfoPanel::DrawCargo(const Rectangle &bounds)
 	if(cargo.Passengers() && endY >= bounds.Top())
 	{
 		table.DrawAt(Point(bounds.Left(), endY) + Point(10., 8.));
+		otherZones.emplace_back(table.GetCenterPoint(), table.GetRowSize(), missions);
+		if(missions == selectedOther)
+			table.DrawHighlight(backColor);
+		Tell(missions == selectedOther);
 		table.Draw("passengers:", dim);
 		table.Draw(to_string(cargo.Passengers()), bright);
 	}
@@ -747,12 +894,10 @@ void ShipInfoPanel::DrawLine(const Point &from, const Point &to, const Color &co
 
 
 
-bool ShipInfoPanel::Hover(const Point &point)
+bool ShipInfoPanel::Hover()
 {
 	if(shipIt == panelState.Ships().end())
 		return true;
-
-	hoverPoint = point;
 
 	hoverIndex = -1;
 	hoverCommodity = "";
@@ -828,36 +973,34 @@ void ShipInfoPanel::Dump()
 	else if(plunderAmount > 0)
 	{
 		loss += plunderAmount * selectedPlunder->Cost();
-		(*shipIt)->Jettison(selectedPlunder, plunderAmount);
+		(*shipIt)->Jettison(selectedPlunder, plunderAmount, false, &player);
 	}
 	else if(outfitAmount > 0)
 	{
-		(*shipIt)->JettisonInstalled(selectedOutfit, outfitAmount);
+		(*shipIt)->JettisonInstalled(selectedOutfit, outfitAmount, false, &player);
 		Messages::Add({"You jettisoned " + to_string(outfitAmount) + " "
 				+ (outfitAmount == 1 ? selectedOutfit->DisplayName() : selectedOutfit->PluralName()),
 			GameData::MessageCategories().Get("normal")});
 	}
 	else if(commodities)
 	{
-		for(const auto &it : cargo.Commodities())
+		for(const auto &[commodity, count] : cargo.Commodities())
 		{
-			int64_t basis = player.GetBasis(it.first, it.second);
+			int64_t basis = player.GetBasis(commodity, count);
 			loss += basis;
-			player.AdjustBasis(it.first, -basis);
-			(*shipIt)->Jettison(it.first, it.second);
+			player.AdjustBasis(commodity, -basis);
+			(*shipIt)->Jettison(commodity, count);
 		}
 	}
 	else
 	{
-		for(const auto &it : cargo.Outfits())
+		for(const auto &[outfit, count] : cargo.Outfits())
 		{
-			loss += it.first->Cost() * max(0, it.second);
-			(*shipIt)->Jettison(it.first, it.second);
+			loss += outfit->Cost() * max(0, count);
+			(*shipIt)->Jettison(outfit, count, false, &player);
 		}
 	}
-	selectedCommodity.clear();
-	selectedPlunder = nullptr;
-	selectedOutfit = nullptr;
+	Select(-1);
 
 	UpdateInfo();
 	if(loss)
@@ -874,7 +1017,7 @@ void ShipInfoPanel::DumpPlunder(int count)
 	if(count > 0)
 	{
 		loss += count * selectedPlunder->Cost();
-		(*shipIt)->Jettison(selectedPlunder, count);
+		(*shipIt)->Jettison(selectedPlunder, count, false, &player);
 		UpdateInfo();
 
 		if(loss)
@@ -933,5 +1076,6 @@ void ShipInfoPanel::Disown()
 
 	player.DisownShip(ship->get());
 	panelState.Disown(ship);
+	Select(-1);
 	UpdateInfo();
 }

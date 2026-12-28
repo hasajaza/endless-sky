@@ -3,47 +3,95 @@ add_library(EndlessSkyLib OBJECT)
 # Set the appropriate compiler flags.
 target_include_directories(EndlessSkyLib PUBLIC "${LIBMAD_INCLUDE_DIR}")
 if(MSVC)
-	target_compile_options(EndlessSkyLib PUBLIC "/W3" "/permissive-" "/sdl" "/GR-" "/analyze-"
+	target_compile_options(EndlessSkyLib PUBLIC "/W3" "/permissive-" "/sdl" "/analyze-"
 		"-Wno-nonportable-include-path" "$<$<CONFIG:Release>:/Gy;/Oi>")
 	target_compile_definitions(EndlessSkyLib PUBLIC "_UNICODE" "UNICODE")
 else()
-	target_compile_options(EndlessSkyLib PUBLIC
-		"-Wall" "-pedantic-errors" "-Wold-style-cast" "$<$<CONFIG:Release>:-fno-rtti>")
+	target_compile_options(EndlessSkyLib PUBLIC "-Wall" "-pedantic-errors" "-Wold-style-cast")
 endif()
 
 # Every source file (and header file) should be listed here, except main.cpp.
 # If you add a new file, add it to this list.
 target_sources(EndlessSkyLib PRIVATE
-	accessibility/AccessAudio.cpp
-	accessibility/AccessAudio.h
-	accessibility/AccessCapture.cpp
-	accessibility/AccessCapture.h
-	accessibility/AccessContext.h
-	accessibility/AccessCrash.cpp
-	accessibility/AccessCrash.h
-	accessibility/AccessFlight.cpp
-	accessibility/AccessFlight.h
-	accessibility/AccessFormat.cpp
-	accessibility/AccessFormat.h
-	accessibility/AccessInspector.h
-	accessibility/AccessKeys.cpp
-	accessibility/AccessKeys.h
-	accessibility/AccessMissionHelper.cpp
-	accessibility/AccessMissionHelper.h
-	accessibility/AccessPanelId.h
-	accessibility/AccessReader.h
-	accessibility/AccessReaders.cpp
-	accessibility/AccessReaders.h
-	accessibility/AccessSpeech.cpp
-	accessibility/AccessSpeech.h
-	accessibility/Accessibility.cpp
-	accessibility/Accessibility.h
-	accessibility/ReadersDialog.cpp
-	accessibility/ReadersInfo.cpp
-	accessibility/ReadersMap.cpp
-	accessibility/ReadersMenu.cpp
-	accessibility/ReadersPlanet.cpp
-	accessibility/ReadersShop.cpp
+	bridge/Bridge.cpp
+	bridge/Bridge.h
+	bridge/BridgeWorld.cpp
+	bridge/BridgeWorld.h
+	bridge/Channel.cpp
+	bridge/Channel.h
+	bridge/Questions.cpp
+	bridge/Questions.h
+	layer/Alarm.cpp
+	layer/Alarm.h
+	layer/Around.cpp
+	layer/Around.h
+	layer/Board.cpp
+	layer/Board.h
+	layer/Capture.cpp
+	layer/Capture.h
+	layer/Chart.cpp
+	layer/Chart.h
+	layer/Coloring.cpp
+	layer/Coloring.h
+	layer/Course.cpp
+	layer/Course.h
+	layer/Events.cpp
+	layer/Events.h
+	layer/Flight.cpp
+	layer/Flight.h
+	layer/Gauges.cpp
+	layer/Gauges.h
+	layer/Help.cpp
+	layer/Help.h
+	layer/Here.cpp
+	layer/Here.h
+	layer/Job.cpp
+	layer/Job.h
+	layer/Keys.cpp
+	layer/Keys.h
+	layer/Layer.cpp
+	layer/Layer.h
+	layer/Listing.cpp
+	layer/Listing.h
+	layer/Lookout.cpp
+	layer/Lookout.h
+	layer/Map.cpp
+	layer/Map.h
+	layer/Market.cpp
+	layer/Market.h
+	layer/Loose.cpp
+	layer/Loose.h
+	layer/Order.cpp
+	layer/Order.h
+	layer/Outcome.cpp
+	layer/Outcome.h
+	layer/Picture.cpp
+	layer/Picture.h
+	layer/Pointer.cpp
+	layer/Pointer.h
+	layer/Read.cpp
+	layer/Read.h
+	layer/Reader.cpp
+	layer/Reader.h
+	layer/Route.cpp
+	layer/Route.h
+	layer/Signs.cpp
+	layer/Signs.h
+	layer/Thing.h
+	layer/Tiles.cpp
+	layer/Tiles.h
+	layer/Tour.cpp
+	layer/Tour.h
+	layer/Trail.cpp
+	layer/Trail.h
+	layer/Trigger.cpp
+	layer/Trigger.h
+	layer/Voice.cpp
+	layer/Voice.h
+	layer/Wares.cpp
+	layer/Wares.h
+	layer/Wording.cpp
+	layer/Wording.h
 	AI.cpp
 	AI.h
 	Account.cpp
@@ -61,14 +109,14 @@ target_sources(EndlessSkyLib PRIVATE
 	AsteroidField.h
 	BankPanel.cpp
 	BankPanel.h
-	Bitset.cpp
-	Bitset.h
 	BoardingPanel.cpp
 	BoardingPanel.h
 	Body.cpp
 	Body.h
 	Camera.cpp
 	Camera.h
+	CapacityList.cpp
+	CapacityList.h
 	CaptureOdds.cpp
 	CaptureOdds.h
 	Caret.cpp
@@ -88,6 +136,8 @@ target_sources(EndlessSkyLib PRIVATE
 	Color.h
 	Command.cpp
 	Command.h
+	ConditionAlias.cpp
+	ConditionAlias.h
 	ConditionAssignments.cpp
 	ConditionAssignments.h
 	ConditionEntry.cpp
@@ -123,8 +173,6 @@ target_sources(EndlessSkyLib PRIVATE
 	DialogPanel.h
 	DialogSettings.cpp
 	DialogSettings.h
-	Dictionary.cpp
-	Dictionary.h
 	DistanceCalculationSettings.h
 	DistanceCalculationSettings.cpp
 	DistanceMap.cpp
@@ -149,8 +197,6 @@ target_sources(EndlessSkyLib PRIVATE
 	EsUuid.h
 	EscortDisplay.cpp
 	EscortDisplay.h
-	ExclusiveItem.h
-	FighterHitHelper.h
 	Files.cpp
 	Files.h
 	FireCommand.cpp
@@ -159,6 +205,8 @@ target_sources(EndlessSkyLib PRIVATE
 	Fleet.h
 	FleetCargo.cpp
 	FleetCargo.h
+	FleetPlacement.cpp
+	FleetPlacement.h
 	Flotsam.cpp
 	Flotsam.h
 	FormationPattern.cpp
@@ -196,6 +244,7 @@ target_sources(EndlessSkyLib PRIVATE
 	Hazard.h
 	HiringPanel.cpp
 	HiringPanel.h
+	HitHelper.h
 	InfoPanelState.cpp
 	InfoPanelState.h
 	Information.cpp
@@ -205,6 +254,8 @@ target_sources(EndlessSkyLib PRIVATE
 	ItemInfoDisplay.cpp
 	ItemInfoDisplay.h
 	JumpType.h
+	ListDialogPanel.cpp
+	ListDialogPanel.h
 	Logger.cpp
 	Logger.h
 	LoadingCircle.cpp
@@ -264,7 +315,8 @@ target_sources(EndlessSkyLib PRIVATE
 	News.h
 	OptionalInputDialogPanel.cpp
 	OptionalInputDialogPanel.h
-	OrderedMap.h
+	Orbit.cpp
+	Orbit.h
 	Outfit.cpp
 	Outfit.h
 	OutfitInfoDisplay.cpp
@@ -338,7 +390,8 @@ target_sources(EndlessSkyLib PRIVATE
 	ScrollArea.h
 	ScrollVar.h
 	SDL.h
-	Set.h
+	Setting.cpp
+	Setting.h
 	Ship.cpp
 	Ship.h
 	Shop.h
@@ -370,8 +423,6 @@ target_sources(EndlessSkyLib PRIVATE
 	StellarObject.h
 	StellarObjectSpriteData.cpp
 	StellarObjectSpriteData.h
-	StringInterner.cpp
-	StringInterner.h
 	Swizzle.cpp
 	Swizzle.h
 	System.cpp
@@ -403,7 +454,6 @@ target_sources(EndlessSkyLib PRIVATE
 	Weapon.h
 	Weather.cpp
 	Weather.h
-	WeightedList.h
 	Wormhole.cpp
 	Wormhole.h
 	WormholeStrategy.h
@@ -441,6 +491,16 @@ target_sources(EndlessSkyLib PRIVATE
 	comparators/ByName.h
 	comparators/BySeriesAndIndex.h
 	comparators/ByUUID.h
+	data_structures/Bitset.cpp
+	data_structures/Bitset.h
+	data_structures/Dictionary.cpp
+	data_structures/Dictionary.h
+	data_structures/ExclusiveItem.h
+	data_structures/OrderedMap.h
+	data_structures/Set.h
+	data_structures/StringInterner.cpp
+	data_structures/StringInterner.h
+	data_structures/WeightedList.h
 	orders/OrderSet.cpp
 	orders/OrderSet.h
 	orders/OrderSingle.cpp

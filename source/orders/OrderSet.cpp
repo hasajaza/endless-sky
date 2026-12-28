@@ -82,6 +82,27 @@ bool OrderSet::Empty() const noexcept
 
 
 
+bool OrderSet::AnyExcept(Types type) const noexcept
+{
+	auto copy = types;
+	copy.reset(static_cast<size_t>(type));
+	return copy.any();
+}
+
+
+
+bool OrderSet::IsNew(const OrderSingle &newOrder) const
+{
+	const size_t type = static_cast<size_t>(newOrder.type);
+	const bool isHeld = newOrder.type == Types::HOLD_POSITION && Has(Types::HOLD_ACTIVE);
+	const bool hasShip = HAS_TARGET_SHIP[type] || HAS_TARGET_SHIP_OR_ASTEROID[type];
+	const bool hasAsteroid = HAS_TARGET_ASTEROID[type] || HAS_TARGET_SHIP_OR_ASTEROID[type];
+	return !(Has(newOrder.type) || isHeld) || (hasShip && GetTargetShip() != newOrder.GetTargetShip())
+		|| (hasAsteroid && GetTargetAsteroid() != newOrder.GetTargetAsteroid());
+}
+
+
+
 void OrderSet::Add(const OrderSingle &newOrder, bool *hasMismatch, bool *alreadyHarvesting)
 {
 	// HOLD_ACTIVE cannot be given as manual order, but is used internally by ship AI.
@@ -96,9 +117,7 @@ void OrderSet::Add(const OrderSingle &newOrder, bool *hasMismatch, bool *already
 	bool newTargetAsteroidRelevant = HAS_TARGET_ASTEROID[static_cast<size_t>(newOrder.type)]
 		|| HAS_TARGET_SHIP_OR_ASTEROID[static_cast<size_t>(newOrder.type)];
 
-	bool individualHasMismatch = !Has(newOrder.type)
-		|| (newTargetShipRelevant && GetTargetShip() != newTargetShip)
-		|| (newTargetAsteroidRelevant && GetTargetAsteroid() != newTargetAsteroid);
+	bool individualHasMismatch = IsNew(newOrder);
 	if(hasMismatch)
 		*hasMismatch |= individualHasMismatch;
 

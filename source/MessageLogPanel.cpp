@@ -15,7 +15,6 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 
 #include "MessageLogPanel.h"
 
-#include "text/Alignment.h"
 #include "audio/Audio.h"
 #include "Color.h"
 #include "Command.h"
@@ -26,6 +25,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "GameData.h"
 #include "Information.h"
 #include "Interface.h"
+#include "layer/Layer.h"
 #include "Preferences.h"
 #include "Screen.h"
 #include "image/SpriteSet.h"
@@ -35,8 +35,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 using namespace std;
 
 namespace {
-	const double PAD = 10.;
-	const double LINE_HEIGHT = 25.;
+	constexpr double PAD = 10.;
 }
 
 
@@ -85,18 +84,44 @@ void MessageLogPanel::Draw()
 
 		// Draw messages.
 		Point pos = Screen::BottomLeft() + Point(PAD, scroll);
-		for(const auto &[text, category] : messages)
+		Capture &capture = Layer::Get().capture;
+		int count = 0;
+		int countNewer = 0;
+		double toScroll = 0.;
+		for(size_t i = 0; i < messages.size(); ++i)
 		{
-			if(importantOnly && !category->IsImportant())
+			if(!IsShown(i))
 				continue;
 
+			const auto &[text, category] = messages[i];
 			messageLine.Wrap(text);
 			pos.Y() -= messageLine.Height();
-			if(pos.Y() >= Screen::Top() - 3 * font.Height())
+			++count;
+			const bool isSelected = i == selected;
+			if(isSelected)
+			{
+				countNewer = count - 1;
+				if(isMoved)
+					toScroll = max(0., Screen::Top() + PAD - pos.Y())
+						+ min(0., Screen::Bottom() - pos.Y() - messageLine.Height());
+				FillShader::Fill(Rectangle::FromCorner(pos - .5 * Point(PAD, PAD),
+					Point(width - PAD, messageLine.Height())), *GameData::Colors().Get("faint"));
+			}
+			// The selected one is drawn before it has come into view as well, for who does not see it.
+			if(isSelected || pos.Y() >= Screen::Top() - 3 * font.Height())
+			{
+				capture.About(isSelected ? "messages" : "other messages");
+				capture.Row(isSelected);
 				messageLine.Draw(pos, category->LogColor());
+			}
 		}
+		capture.About({});
+		capture.List("messages", Rectangle::FromCorner(Screen::TopLeft(), Point(width, Screen::Height())), true,
+			{count - countNewer, count});
 
 		maxScroll = max(0., scroll - pos.Y() + Screen::Top());
+		scroll += toScroll;
+		isMoved = false;
 	}
 
 	if(importantOnly)
@@ -113,24 +138,22 @@ bool MessageLogPanel::KeyDown(SDL_Keycode key, Uint16 mod, const Command &comman
 			|| (key == 'w' && (mod & (KMOD_CTRL | KMOD_GUI))))
 		GetUI().Pop(this);
 	else if(key == SDLK_PAGEUP || key == SDLK_PAGEDOWN)
-	{
-		double direction = (key == SDLK_PAGEUP) - (key == SDLK_PAGEDOWN);
-		Drag(0., (Screen::Height() - 100.) * direction);
-	}
+		Select(key == SDLK_PAGEUP, Until::DAY);
 	else if(key == SDLK_HOME || key == SDLK_END)
-	{
-		double direction = (key == SDLK_HOME) - (key == SDLK_END);
-		Drag(0., maxScroll * direction);
-	}
+		Select(key == SDLK_HOME, Until::LAST);
 	else if(key == SDLK_UP || key == SDLK_DOWN)
-	{
-		double direction = (key == SDLK_UP) - (key == SDLK_DOWN);
-		Drag(0., LINE_HEIGHT * direction);
-	}
+		Select(key == SDLK_UP, Until::NEXT);
 	else if(key == 'i')
+	{
 		importantOnly = !importantOnly;
+		// In place of one that is hidden now comes the one before it, or if there is none the one after it.
+		for(const bool isOlder : {true, false})
+			if(!messages.empty() && !IsShown(selected))
+				Select(isOlder, Until::NEXT);
+		isMoved = true;
+	}
 	else if(key == 'c' && !messages.empty())
-		GetUI().Push(DialogPanel::CallFunctionIfOk(&Messages::ClearLog, "Clear the message log?", false));
+		GetUI().Push(DialogPanel::CallFunctionIfOk(&Messages::ClearLog, "Clear the message log?", 2));
 
 	return true;
 }
@@ -149,4 +172,27 @@ bool MessageLogPanel::Drag(double dx, double dy)
 bool MessageLogPanel::Scroll(double dx, double dy)
 {
 	return Drag(0., dy * Preferences::ScrollSpeed());
+}
+
+
+
+bool MessageLogPanel::IsShown(size_t index) const
+{
+	return !importantOnly || messages[index].second->IsImportant();
+}
+
+
+
+void MessageLogPanel::Select(bool isOlder, Until until)
+{
+	const Message::Category *day = GameData::MessageCategories().Get("daily");
+	// Before the first one comes a number that no message has.
+	for(size_t i = selected + (isOlder ? 1 : -1); i < messages.size(); i += (isOlder ? 1 : -1))
+		if(IsShown(i))
+		{
+			selected = i;
+			if(until == Until::NEXT || (until == Until::DAY && messages[i].second == day))
+				break;
+		}
+	isMoved = true;
 }

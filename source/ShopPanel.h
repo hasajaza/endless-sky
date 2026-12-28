@@ -15,7 +15,6 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 
 #pragma once
 
-#include "accessibility/AccessPanelId.h"
 #include "Panel.h"
 
 #include "ClickZone.h"
@@ -31,9 +30,11 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "Swizzle.h"
 #include "Tooltip.h"
 
+#include <cstdint>
 #include <map>
 #include <set>
 #include <string>
+#include <utility>
 #include <vector>
 
 class CategoryList;
@@ -93,6 +94,7 @@ protected:
 		const Swizzle *swizzle) const;
 	void DrawThumbnail(const Drawable &thumbnail, bool animate, const Point &center, float zoom = 1.f,
 		const Swizzle *swizzle = Swizzle::None()) const;
+	int DrawShipInfo(const Point &point, const Ship &ship, bool isSale);
 
 	void CheckForMissions(Mission::Location location) const;
 	void ValidateSelectedShips();
@@ -126,6 +128,8 @@ protected:
 
 	void DrawButton(const std::string &name, const Rectangle &buttonShape, bool isActive, bool hovering, char keyCode);
 	void CheckSelection();
+	// Whether the player has the credits for this price and for the licenses that it takes.
+	bool IsAffordable(int64_t cost, const Outfit *attributes) const;
 
 
 protected:
@@ -206,6 +210,9 @@ protected:
 	std::vector<ClickZone<std::string>> categoryZones;
 
 	std::map<std::string, std::vector<std::string>> catalog;
+	// Toggles for what is shown, with the names that they have in the list where the player chooses.
+	std::vector<std::pair<std::string, bool *>> filters;
+	bool showExpensive = true;
 	const CategoryList &categories;
 	std::set<std::string> &collapsed;
 	bool hasFleetCapacity;
@@ -214,7 +221,6 @@ protected:
 	OutfitInfoDisplay outfitInfo;
 
 	bool delayedAutoScroll = false;
-	Point hoverPoint;
 
 	Tooltip shipsTooltip;
 	Tooltip creditsTooltip;
@@ -223,6 +229,8 @@ protected:
 
 	std::shared_ptr<Dropdown> selectedQuantity;
 	bool quantityIsModifier = false;
+	// What stands there again once the modifier keys are released.
+	std::string chosenQuantity;
 
 
 private:
@@ -242,11 +250,15 @@ private:
 	void MainRight();
 	void MainUp();
 	void MainDown();
+	void MainCategory(bool isNext);
 	void CategoryAdvance(const std::string &category);
+	void DrawFilters();
+	void SelectFilters();
+	void SetQuantity(int quantity);
 	std::vector<Zone>::const_iterator Selected() const;
 	// Check if the given point is within the button zone, and if so return the
 	// letter of the button (or ' ' if it's not on a button).
-	char CheckButton(int x, int y);
+	char CheckButton(int x, int y) const;
 
 
 private:
@@ -260,6 +272,4 @@ private:
 	const Color &back;
 
 	bool checkedHelp = false;
-
-	ES_ACCESSIBLE_PANEL(ShopPanel)
 };

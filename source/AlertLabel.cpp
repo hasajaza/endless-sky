@@ -23,12 +23,10 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "Ship.h"
 #include "Weapon.h"
 
-#include <algorithm>
-
 using namespace std;
 
 namespace {
-	const double DANGEROUS_ABOVE = .1;
+	constexpr double DANGEROUS_ABOVE = .1;
 }
 
 
@@ -42,9 +40,7 @@ AlertLabel::AlertLabel(const Point &position, const Projectile &projectile, cons
 	if(flagship)
 	{
 		isTargetingFlagship = projectile.Target() == flagship.get();
-		double maxHP = flagship->MaxHull() + flagship->MaxShields();
-		double missileDamage = projectile.GetWeapon().HullDamage() + projectile.GetWeapon().ShieldDamage();
-		isDangerous = (missileDamage / maxHP) > DANGEROUS_ABOVE;
+		isDangerous = IsDangerous(projectile, *flagship);
 	}
 
 	if(isDangerous)
@@ -62,7 +58,7 @@ AlertLabel::AlertLabel(const Point &position, const Projectile &projectile, cons
 
 void AlertLabel::Draw() const
 {
-	const double angle[3] = {330., 210., 90.};
+	constexpr double angle[3] = {330., 210., 90.};
 	for(int i = 0; i < 3; i++)
 	{
 		RingShader::Draw(position * zoom, radius, 1.2f, .16f, *color, 0.f, angle[i] + rotation);
@@ -70,4 +66,13 @@ void AlertLabel::Draw() const
 			PointerShader::Draw(position * zoom, Angle(angle[i] + 30. + rotation).Unit(),
 				7.5f, (i ? 10.f : 22.f) * zoom, radius + (i ? 10.f : 20.f) * zoom, *color);
 	}
+}
+
+
+
+bool AlertLabel::IsDangerous(const Projectile &projectile, const Ship &ship)
+{
+	double maxHP = ship.MaxHull() + ship.MaxShields();
+	double missileDamage = projectile.GetWeapon().HullDamage() + projectile.GetWeapon().ShieldDamage();
+	return (missileDamage / maxHP) > DANGEROUS_ABOVE;
 }

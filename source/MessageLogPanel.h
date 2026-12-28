@@ -15,7 +15,6 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 
 #pragma once
 
-#include "accessibility/AccessPanelId.h"
 #include "Panel.h"
 
 #include "Messages.h"
@@ -39,13 +38,30 @@ protected:
 
 
 private:
+	// How far a key goes through the messages: to the next one, to the next that begins a day, or to the last.
+	enum class Until {
+		NEXT,
+		DAY,
+		LAST
+	};
+
+
+private:
+	bool IsShown(size_t index) const;
+	// Select an older or a newer message, of those that are shown. If there is none the selected one stays.
+	void Select(bool isOlder, Until until);
+
+
+private:
 	const std::deque<std::pair<std::string, const Message::Category *>> &messages;
 
 	const double width;
 	bool importantOnly = false;
+	// The number of the selected message; the newest is the first.
+	size_t selected = 0;
+	// It was selected just now, so it has to come into view.
+	bool isMoved = false;
 	// Current scroll:
 	double scroll = 0.;
 	double maxScroll = 0.;
-
-	ES_ACCESSIBLE_PANEL(MessageLogPanel)
 };

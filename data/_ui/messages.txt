@@ -84,6 +84,12 @@ message "disengaging autopilot"
 message "coming to a stop"
 	text "Coming to a stop."
 
+message "cloaking fail"
+	text "One of your ships could not engage its cloaking device."
+
+message "cloaking fail multiple"
+	text "Several of your ships could not engage their cloaking devices."
+
 message "engaging cloaking device"
 	text "Engaging cloaking device."
 
@@ -92,6 +98,25 @@ message "disengaging cloaking device"
 
 message "no landables"
 	text "There are no planets in this system that you can land on."
+	category "high"
+
+message "nothing to pick up"
+	text "Your ship can pick up nothing more here."
+
+message "no asteroids"
+	text "There are no asteroids within range of your scanner."
+	category "high"
+
+message "no asteroid scanner"
+	text "You have no working asteroid scanner."
+	category "high"
+
+message "no route"
+	text "No route, so your ship will jump to the exit ahead of it. Press <Reverse> to cancel."
+	category "high"
+
+message "route gone"
+	text "Your route is gone: <system>."
 	category "high"
 
 message "no hyperdrive"

@@ -15,18 +15,41 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 
 #include "UI.h"
 
-#include "accessibility/AccessCapture.h"
-
 #include "audio/Audio.h"
 #include "Command.h"
+#include "layer/Layer.h"
 #include "Panel.h"
 #include "Screen.h"
 
 #include "SDL.h"
 
 #include <algorithm>
+#include <ranges>
 
 using namespace std;
+
+
+
+void UI::SetHoverPoint()
+{
+	Point hoverPoint = GetMouse();
+	for(shared_ptr<Panel> &panel : stack)
+		panel->SetHoverPoint(hoverPoint);
+}
+
+
+
+bool UI::CaptureAllKeyboardInput() const
+{
+	return capturingAllKeyboardInput;
+}
+
+
+
+void UI::SetCaptureAllKeyboardInput(bool capture)
+{
+	capturingAllKeyboardInput = capture;
+}
 
 
 
@@ -41,7 +64,7 @@ bool UI::Handle(const SDL_Event &event)
 	{
 		--it;
 		// Panels that are about to be popped cannot handle any other events.
-		if(count(toPop.begin(), toPop.end(), it->get()))
+		if(ranges::count(toPop, it->get()))
 			continue;
 
 		if(event.type == SDL_MOUSEMOTION)
@@ -131,13 +154,16 @@ void UI::DrawAll()
 		if((*--it)->IsFullScreen())
 			break;
 
-	AccessCapture::BeginFrame();
+	Layer::Get().capture.Begin();
 	for( ; it != stack.end(); ++it)
 	{
-		AccessCapture::SetPanel(it->get());
+		// Panels that are about to be popped shouldn't get drawn.
+		if(ranges::count(toPop, it->get()))
+			continue;
+		Layer::Get().capture.On(it->get());
 		(*it)->DoDraw();
 	}
-	AccessCapture::EndFrame();
+	Layer::Get().capture.On(nullptr);
 }
 
 
@@ -194,10 +220,10 @@ void UI::Pop(const Panel *panel)
 // Remove the given panel and every panel that is higher in the stack.
 void UI::PopThrough(const Panel *panel)
 {
-	for(auto it = stack.rbegin(); it != stack.rend(); ++it)
+	for(auto &it : stack | views::reverse)
 	{
-		toPop.push_back(it->get());
-		if(it->get() == panel)
+		toPop.push_back(it.get());
+		if(it.get() == panel)
 			break;
 	}
 }
@@ -314,9 +340,19 @@ void UI::AdjustTextDisplay() const
 
 
 
+void UI::TooltipUpdate() const
+{
+	for(auto &it : stack)
+		it->UpdateTooltipActivation();
+}
+
+
+
 // Get the current mouse position.
 Point UI::GetMouse()
 {
+	if(const auto &at = Layer::Get().pointer.At())
+		return *at;
 	mouse_pos_t x = 0;
 	mouse_pos_t y = 0;
 	SDL_GetMouseState(&x, &y);

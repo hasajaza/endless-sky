@@ -30,11 +30,12 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "GameData.h"
 #include "Information.h"
 #include "Interface.h"
+#include "layer/Layer.h"
 #include "shader/LineShader.h"
+#include "ListDialogPanel.h"
 #include "Mission.h"
 #include "Planet.h"
 #include "PlayerInfo.h"
-#include "shader/PointerShader.h"
 #include "Preferences.h"
 #include "shader/RingShader.h"
 #include "Screen.h"
@@ -49,6 +50,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 
 #include <algorithm>
 #include <cmath>
+#include <ranges>
 #include <sstream>
 
 using namespace std;
@@ -91,20 +93,20 @@ namespace {
 	{
 		// We don't need to scroll at all if the selection must be within the viewport. The current
 		// scroll could be non-zero if missions were added/aborted, so return the delta that will reset it.
-		const auto maxViewable = MaxDisplayedMissions(checkVisibility);
-		const auto missionCount = missionList.size();
+		int maxViewable = MaxDisplayedMissions(checkVisibility);
+		int missionCount = missionList.size();
 		if(missionCount < maxViewable)
-			sideScroll = 0;
+			sideScroll = 0.;
 		else
 		{
-			const auto countBefore = static_cast<size_t>(checkVisibility
+			const int countBefore = static_cast<size_t>(checkVisibility
 					? count_if(missionList.begin(), it, [](const Mission &m) { return m.IsVisible(); })
 					: distance(missionList.begin(), it));
 
-			const auto maximumScroll = (missionCount - maxViewable) * 20.;
-			const auto pageScroll = maxViewable * 20.;
-			const auto desiredScroll = countBefore * 20.;
-			const auto bottomOfPage = sideScroll + pageScroll;
+			double maximumScroll = (missionCount - maxViewable) * 20.;
+			double pageScroll = maxViewable * 20.;
+			double desiredScroll = countBefore * 20.;
+			double bottomOfPage = sideScroll + pageScroll;
 			if(desiredScroll < sideScroll)
 			{
 				// Scroll upwards.
@@ -143,14 +145,12 @@ MissionPanel::MissionPanel(PlayerInfo &player)
 	// Select the first available or accepted mission in the currently selected
 	// system, or along the travel plan.
 	if(!FindMissionForSystem(selectedSystem) && player.HasTravelPlan())
-	{
-		const auto &tp = player.TravelPlan();
-		for(auto it = tp.crbegin(); it != tp.crend(); ++it)
-			if(FindMissionForSystem(*it))
+		for(const System *system : player.TravelPlan() | views::reverse)
+			if(FindMissionForSystem(system))
 				break;
-	}
 
 	SetSelectedScrollAndCenter(true);
+	Layer::Get().board.Open(*this, true);
 }
 
 
@@ -186,13 +186,20 @@ MissionPanel::MissionPanel(const MapPanel &panel)
 		&& !(player.GetSystem() != selectedSystem && FindMissionForSystem(player.GetSystem()))
 		&& player.HasTravelPlan())
 	{
-		const auto &tp = player.TravelPlan();
-		for(auto it = tp.crbegin(); it != tp.crend(); ++it)
-			if(FindMissionForSystem(*it))
+		for(const System *system : player.TravelPlan() | views::reverse)
+			if(FindMissionForSystem(system))
 				break;
 	}
 
 	SetSelectedScrollAndCenter();
+	Layer::Get().board.Open(*this, false);
+}
+
+
+
+MissionPanel::~MissionPanel()
+{
+	Layer::Get().board.Close(*this);
 }
 
 
@@ -200,6 +207,9 @@ MissionPanel::MissionPanel(const MapPanel &panel)
 void MissionPanel::Step()
 {
 	MapPanel::Step();
+	// The map that a conversation opens over this one leads to another one of these, and the layer has gone along.
+	if(GetUI().IsTop(this) && !Layer::Get().board.IsOn(this))
+		Layer::Get().board.Open(*this, false);
 
 	// If a job or mission that launches the player triggers,
 	// immediately close the map.
@@ -239,7 +249,10 @@ void MissionPanel::Step()
 
 void MissionPanel::Draw()
 {
+	Capture &capture = Layer::Get().capture;
+	capture.About("map");
 	MapPanel::Draw();
+	capture.About({});
 
 	// Update the tooltip timer.
 	if(hoverSort >= 0)
@@ -254,10 +267,8 @@ void MissionPanel::Draw()
 	const double jumpRange = flagship ? flagship->JumpNavigation().JumpRange() : 0.;
 	const System *previous = player.GetSystem();
 	const vector<const System *> plan = distance.Plan(*selectedSystem);
-	for(auto it = plan.rbegin(); it != plan.rend(); ++it)
+	for(const System *next : plan | views::reverse)
 	{
-		const System *next = *it;
-
 		bool isJump, isWormhole, isMappable;
 		if(!GetTravelInfo(previous, next, jumpRange, isJump, isWormhole, isMappable, nullptr))
 			break;
@@ -296,18 +307,23 @@ void MissionPanel::Draw()
 			"Missions available here:",
 			available.size(),
 			true);
-		DrawList(available, pos, availableIt, true);
+		DrawList(available, pos, availableIt, hoverAvailableIt, true);
 	}
 
 	pos = DrawPanel(
 		Screen::TopRight() + Point(-SIDE_WIDTH, -acceptedScroll),
 		"Your current missions:",
 		AcceptedVisible());
-	DrawList(accepted, pos, acceptedIt);
+	DrawList(accepted, pos, acceptedIt, hoverAcceptedIt);
 
 	// Now that the mission lists and map elements are drawn, draw the top-most UI elements.
-	DrawKey();
+	capture.About("legend");
+	DrawMissionKey();
+	capture.About("room");
 	DrawMissionInfo();
+	capture.About({});
+	if(player.GetPlanet() && !available.empty())
+		GameData::Interfaces().Get("map: mission buttons")->Draw(Information(), this);
 	DrawTooltips();
 	FinishDrawing("is missions");
 }
@@ -325,6 +341,8 @@ void MissionPanel::UpdateTooltipActivation()
 // Only override the ones you need; the default action is to return false.
 bool MissionPanel::KeyDown(SDL_Keycode key, Uint16 mod, const Command &command, bool isNewPress)
 {
+	if(Layer::Get().OnMap(key, mod, *this))
+		return true;
 	UI::UISound sound = UI::UISound::NORMAL;
 	if(command.Has(Command::HELP))
 	{
@@ -344,6 +362,12 @@ bool MissionPanel::KeyDown(SDL_Keycode key, Uint16 mod, const Command &command, 
 				"Abort mission \"" + acceptedIt->DisplayName() + "\"?"));
 		return true;
 	}
+	else if(key == 'r' && !available.empty())
+		Layer::Get().OrderJobs();
+	else if(key == 'v' && !available.empty())
+		SelectLast();
+	else if(key == 'f')
+		GetUI().Push(DialogPanel::RequestString(this, &MissionPanel::DoFind, "Search for:"));
 	else if(key == SDLK_LEFT && availableIt == available.end())
 	{
 		// Switch to the first mission in the "available missions" list.
@@ -425,16 +449,16 @@ bool MissionPanel::Click(int x, int y, MouseButton button, int clicks)
 
 	if(x < Screen::Left() + SIDE_WIDTH)
 	{
-		// Panel header
+		// Panel header:
 		if(y + static_cast<int>(availableScroll) < Screen::Top() + 30)
 		{
 			dragSide = -1;
 			if(y + static_cast<int>(availableScroll) < Screen::Top() + 10)
 			{
-				// empty space
+				// Empty space.
 				return false;
 			}
-			// Sorter buttons
+			// Sorter buttons:
 			else if(hoverSort >= 0)
 			{
 				if(hoverSort == 0)
@@ -453,7 +477,7 @@ bool MissionPanel::Click(int x, int y, MouseButton button, int clicks)
 			}
 			return false;
 		}
-		// Available missions
+		// Available missions:
 		unsigned index = max(0, (y + static_cast<int>(availableScroll) - 36 - Screen::Top()) / 20);
 		if(index < available.size())
 		{
@@ -474,7 +498,10 @@ bool MissionPanel::Click(int x, int y, MouseButton button, int clicks)
 	}
 	else if(x >= Screen::Right() - SIDE_WIDTH)
 	{
-		// Accepted missions
+		// Panel header:
+		if(y + static_cast<int>(acceptedScroll) < Screen::Top() + 30)
+			return false;
+		// Accepted missions:
 		int index = max(0, (y + static_cast<int>(acceptedScroll) - 36 - Screen::Top()) / 20);
 		if(index < AcceptedVisible())
 		{
@@ -518,7 +545,7 @@ bool MissionPanel::Click(int x, int y, MouseButton button, int clicks)
 		if((availableIt != available.end() && !Involves(*availableIt, system)) ||
 			(acceptedIt != accepted.end() && !Involves(*acceptedIt, system)))
 		{
-			auto firstExistingIt = find_if(available.begin(), available.end(),
+			auto firstExistingIt = ranges::find_if(available,
 				[&system](const Mission &m) { return Involves(m, system); });
 
 			if(firstExistingIt != available.end())
@@ -528,7 +555,7 @@ bool MissionPanel::Click(int x, int y, MouseButton button, int clicks)
 			}
 			else
 			{
-				firstExistingIt = find_if(accepted.begin(), accepted.end(),
+				firstExistingIt = ranges::find_if(accepted,
 					[&system](const Mission &m) { return m.IsVisible() && Involves(m, system); });
 
 				if(firstExistingIt != accepted.end())
@@ -614,6 +641,8 @@ bool MissionPanel::Hover(int x, int y)
 	dragSide = 0;
 	int oldSort = hoverSort;
 	hoverSort = -1;
+	hoverAcceptedIt = accepted.end();
+	hoverAvailableIt = available.end();
 	unsigned index = max(0, (y + static_cast<int>(availableScroll) - 36 - Screen::Top()) / 20);
 	if(x < Screen::Left() + SIDE_WIDTH)
 	{
@@ -621,20 +650,37 @@ bool MissionPanel::Hover(int x, int y)
 		{
 			dragSide = -1;
 
-			// Hovering over sort buttons
-			if(y + static_cast<int>(availableScroll) < Screen::Top() + 30 && y >= Screen::Top() + 10
-				&& x >= Screen::Left() + SIDE_WIDTH - 110)
+			// Panel header:
+			if(y + static_cast<int>(availableScroll) < Screen::Top() + 30)
 			{
-				hoverSort = (x - Screen::Left() - SIDE_WIDTH + 110) / 30;
-				if(hoverSort > 3)
-					hoverSort = -1;
+				// Hovering over sort buttons.
+				if(y >= Screen::Top() + 10 && x >= Screen::Left() + SIDE_WIDTH - 110)
+				{
+					hoverSort = (x - Screen::Left() - SIDE_WIDTH + 110) / 30;
+					if(hoverSort > 3)
+						hoverSort = -1;
+				}
+			}
+			else
+			{
+				hoverAvailableIt = available.begin();
+				while(index--)
+					++hoverAvailableIt;
 			}
 		}
 	}
-	else if(x >= Screen::Right() - SIDE_WIDTH)
+	else if(x >= Screen::Right() - SIDE_WIDTH && y + static_cast<int>(acceptedScroll) >= Screen::Top() + 30)
 	{
 		if(static_cast<int>(index) < AcceptedVisible())
+		{
 			dragSide = 1;
+			hoverAcceptedIt = accepted.begin();
+			while(index || !hoverAcceptedIt->IsVisible())
+			{
+				index -= hoverAcceptedIt->IsVisible();
+				++hoverAcceptedIt;
+			}
+		}
 	}
 
 	if(oldSort != hoverSort)
@@ -704,7 +750,7 @@ void MissionPanel::SetSelectedScrollAndCenter(bool immediate)
 
 
 
-void MissionPanel::DrawKey() const
+void MissionPanel::DrawMissionKey() const
 {
 	static const string CONDITIONS[] = {
 		"available",
@@ -844,7 +890,7 @@ Point MissionPanel::DrawPanel(Point pos, const string &label, int entries, bool 
 
 
 Point MissionPanel::DrawList(const list<Mission> &missionList, Point pos, const list<Mission>::const_iterator &selectIt,
-	bool separateDeadlineOrPossible) const
+	const list<Mission>::const_iterator &hoverIt, bool separateDeadlineOrPossible) const
 {
 	const Font &font = FontSet::Get(14);
 	const Color &highlight = *GameData::Colors().Get("faint");
@@ -869,7 +915,7 @@ Point MissionPanel::DrawList(const list<Mission> &missionList, Point pos, const 
 		}
 
 		bool isSelected = it == selectIt;
-		if(isSelected)
+		if(isSelected || it == hoverIt)
 			FillShader::Fill(
 				pos + Point(.5 * SIDE_WIDTH - 5., 8.),
 				Point(SIDE_WIDTH - 10., 20.),
@@ -878,7 +924,7 @@ Point MissionPanel::DrawList(const list<Mission> &missionList, Point pos, const 
 		if(it->Deadline())
 			SpriteShader::Draw(fast, pos + Point(-4., 8.));
 
-		const Color *color = nullptr;
+		const Color *color;
 		bool canAccept = (&missionList == &available ? it->CanAccept(player) : IsSatisfied(*it));
 		if(!canAccept)
 		{
@@ -927,8 +973,18 @@ void MissionPanel::DrawMissionInfo()
 	if(availableIt != available.end() || acceptedIt != accepted.end())
 		info.SetCondition("has description");
 
-	info.SetString("cargo free", Format::SimplePluralization(player.Cargo().Free(), "ton"));
-	info.SetString("bunks free", Format::SimplePluralization(player.Cargo().BunksFree(), "bunk"));
+	int cargoFree = player.Cargo().Free();
+	int bunksFree = player.Cargo().BunksFree();
+	// In flight each ship has its own hold.
+	if(!player.GetPlanet())
+		for(const shared_ptr<Ship> &ship : player.Ships())
+			if(!ship->IsDestroyed() && !ship->IsParked() && ship->GetSystem() == player.GetSystem())
+			{
+				cargoFree += ship->Cargo().Free();
+				bunksFree += ship->Cargo().BunksFree();
+			}
+	info.SetString("cargo free", Format::SimplePluralization(cargoFree, "ton"));
+	info.SetString("bunks free", Format::SimplePluralization(bunksFree, "bunk"));
 
 	info.SetString("today", player.GetDate().ToString());
 
@@ -962,7 +1018,7 @@ void MissionPanel::DrawMissionInfo()
 
 
 
-void MissionPanel::DrawTooltips()
+void MissionPanel::DrawTooltips() const
 {
 	if(hoverSort < 0 || !tooltip.ShouldDraw())
 		return;
@@ -990,7 +1046,8 @@ void MissionPanel::DrawTooltips()
 					break;
 				case 3:
 					text = "Sort by convenience: "
-							"Prioritize missions going to a planet or system that is already a destination of one of your missions";
+							"Prioritize missions going to a planet or system that is already a destination "
+							"of one of your missions, and those along your travel plan";
 					break;
 			}
 		}
@@ -1044,6 +1101,7 @@ void MissionPanel::Accept(bool force)
 		return;
 	}
 
+	Layer::Get().Say(Layer::Words("layer: accepted", {{"<name>", toAccept.DisplayName()}}));
 	++availableIt;
 	player.AcceptJob(toAccept, GetUI());
 
@@ -1103,17 +1161,17 @@ void MissionPanel::MakeSpaceAndAccept()
 	if(crewToFire > 0)
 		player.Flagship()->AddCrew(-crewToFire);
 
-	for(const auto &it : player.Cargo().Commodities())
+	for(const auto &[commodity, count] : player.Cargo().Commodities())
 	{
 		if(cargoToSell <= 0)
 			break;
 
-		int toSell = min(cargoToSell, it.second);
-		int64_t price = player.GetSystem()->Trade(it.first);
+		int toSell = min(cargoToSell, count);
+		int64_t price = player.GetSystem()->Trade(commodity);
 
-		int64_t basis = player.GetBasis(it.first, toSell);
-		player.AdjustBasis(it.first, -basis);
-		player.Cargo().Remove(it.first, toSell);
+		int64_t basis = player.GetBasis(commodity, toSell);
+		player.AdjustBasis(commodity, -basis);
+		player.Cargo().Remove(commodity, toSell);
 		player.Accounts().AddCredits(toSell * price);
 		cargoToSell -= toSell;
 	}
@@ -1185,6 +1243,59 @@ bool MissionPanel::SelectAnyMission()
 		return availableIt != available.end() || acceptedIt != accepted.end();
 	}
 	return false;
+}
+
+
+
+const Mission *MissionPanel::Selected() const
+{
+	if(availableIt != available.end())
+		return &*availableIt;
+	return acceptedIt != accepted.end() ? &*acceptedIt : nullptr;
+}
+
+
+
+void MissionPanel::Choose(const Mission &mission)
+{
+	const auto IsIt = [&mission](const Mission &it) { return &it == &mission; };
+	availableIt = ranges::find_if(available, IsIt);
+	acceptedIt = ranges::find_if(accepted, IsIt);
+	SetSelectedScrollAndCenter();
+}
+
+
+
+void MissionPanel::DoFind(const string &text)
+{
+	for(const list<Mission> *missions : {&available, &accepted})
+		for(const Mission &mission : *missions)
+			if(mission.IsVisible() && Format::Search(mission.DisplayName(), text) >= 0)
+			{
+				Choose(mission);
+				return;
+			}
+	Layer::Get().Say(Layer::Words("layer: not in list", {}));
+}
+
+
+
+void MissionPanel::SelectLast()
+{
+	const string unavailable = "jobs you cannot take";
+	const string rush = "jobs with a deadline";
+	const auto IsLast = [this, rush](const string &name) {
+		return name == rush ? player.ShouldSortSeparateDeadline() : player.ShouldSortSeparatePossible();
+	};
+	const auto Toggle = [this, rush](const string &name) {
+		if(name == rush)
+			player.ToggleSortSeparateDeadline();
+		else
+			player.ToggleSortSeparatePossible();
+		return false;
+	};
+	GetUI().Push(ListDialogPanel::ShowList("Show last:", {unavailable, rush}, unavailable,
+		DialogPanel::FunctionButton("Toggle", SDLK_SPACE, Toggle, nullptr), {}, IsLast));
 }
 
 

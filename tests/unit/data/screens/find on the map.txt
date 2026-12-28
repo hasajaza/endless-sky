@@ -1,0 +1,24 @@
+opened
+	panel DialogPanel
+		text OK 79 37 0.75 1 bright 2
+		text Cancel -13 37 0.5 1 medium 2
+		text "Search for:" -115 -50 0.5 1 medium 2
+		area -115 -10 230 20 faint
+		area -108.5 -8 1 16 medium
+		button OK " " 1 79 37 0 0 1
+		button Cancel " " 1 -12.5 37 0 0 0
+		sprite "ui/dialog top" -145 -70 290 50 0
+		sprite "ui/dialog bottom" -145 -20 290 90 0
+		sprite "ui/dialog cancel" -35 20 90 50 0
+down
+	panel DialogPanel
+		text OK 79 37 0.75 1 bright 2
+		text Cancel -13 37 0.5 1 medium 2
+		text "Search for:" -115 -50 0.5 1 medium 2
+		area -115 -10 230 20 faint
+		area -108.5 -8 1 16 medium
+		button OK " " 1 79 37 0 0 1
+		button Cancel " " 1 -12.5 37 0 0 0
+		sprite "ui/dialog top" -145 -70 290 50 0
+		sprite "ui/dialog bottom" -145 -20 290 90 0
+		sprite "ui/dialog cancel" -35 20 90 50 0

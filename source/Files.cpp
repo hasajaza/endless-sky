@@ -39,6 +39,7 @@ namespace {
 	filesystem::path soundPath;
 	filesystem::path savePath;
 	filesystem::path pilotPath;
+	filesystem::path controlsPath;
 	filesystem::path userPluginPath;
 	filesystem::path globalPluginPath;
 	filesystem::path testPath;
@@ -144,24 +145,6 @@ void Files::Init(const char *const *argv)
 			resources = STANDARD_PATH / RESOURCE_PATH;
 #endif
 	}
-	// Accessibility package: an installer may record the location of the
-	// original game's resources in "resources-path.txt" next to the executable,
-	// so the accessible build can run from its own folder without touching the
-	// original installation.
-	if(!Exists(resources / "credits.txt") && Exists(resources / "resources-path.txt"))
-	{
-		string recorded = Read(resources / "resources-path.txt");
-		// Ignore a UTF-8 byte order mark written by some editors.
-		if(recorded.starts_with("\xEF\xBB\xBF"))
-			recorded.erase(0, 3);
-		while(!recorded.empty() && (recorded.back() == '\n' || recorded.back() == '\r' || recorded.back() == ' '))
-			recorded.pop_back();
-		// The file is written as UTF-8.
-		filesystem::path recordedPath(u8string(recorded.begin(), recorded.end()));
-		if(!recorded.empty() && Exists(recordedPath / "credits.txt"))
-			resources = recordedPath;
-	}
-
 	// If the resources are not here, search in the directories containing this
 	// one. This allows, for example, a Mac app that does not actually have the
 	// resources embedded within it.
@@ -195,6 +178,8 @@ void Files::Init(const char *const *argv)
 	CreateFolder(savePath);
 	pilotPath = config / "pilots";
 	CreateFolder(pilotPath);
+	controlsPath = config / "controls";
+	CreateFolder(controlsPath);
 
 	// Create the "plugins" directory if it does not yet exist, so that it is
 	// clear to the user where plugins should go.
@@ -206,6 +191,8 @@ void Files::Init(const char *const *argv)
 		throw runtime_error("Unable to find the resource directories!");
 	if(!Exists(savePath))
 		throw runtime_error("Unable to create saves directory!");
+	if(!Exists(controlsPath))
+		throw runtime_error("Unable to create controls directory!");
 	if(!Exists(pilotPath))
 		throw runtime_error("Unable to create pilots directory!");
 	if(!Exists(userPluginPath))
@@ -295,7 +282,7 @@ vector<filesystem::path> Files::List(const filesystem::path &directory)
 		if(zip)
 		{
 			list = zip->ListFiles(directory, false, false);
-			sort(list.begin(), list.end());
+			ranges::sort(list);
 		}
 		return list;
 	}
@@ -305,7 +292,7 @@ vector<filesystem::path> Files::List(const filesystem::path &directory)
 		if(entry.is_regular_file())
 			list.emplace_back(entry);
 
-	sort(list.begin(), list.end());
+	ranges::sort(list);
 
 	return list;
 }
@@ -324,7 +311,7 @@ vector<filesystem::path> Files::ListDirectories(const filesystem::path &director
 		if(zip)
 		{
 			list = zip->ListFiles(directory, false, true);
-			sort(list.begin(), list.end());
+			ranges::sort(list);
 		}
 		return list;
 	}
@@ -333,7 +320,7 @@ vector<filesystem::path> Files::ListDirectories(const filesystem::path &director
 		if(entry.is_directory())
 			list.emplace_back(entry);
 
-	sort(list.begin(), list.end());
+	ranges::sort(list);
 	return list;
 }
 
@@ -349,7 +336,7 @@ vector<filesystem::path> Files::RecursiveList(const filesystem::path &directory)
 		if(zip)
 		{
 			list = zip->ListFiles(directory, true, false);
-			sort(list.begin(), list.end());
+			ranges::sort(list);
 		}
 		return list;
 	}
@@ -358,7 +345,7 @@ vector<filesystem::path> Files::RecursiveList(const filesystem::path &directory)
 		if(entry.is_regular_file())
 			list.emplace_back(entry);
 
-	sort(list.begin(), list.end());
+	ranges::sort(list);
 	return list;
 }
 
@@ -435,12 +422,12 @@ std::string Files::NameNoExtension(const std::filesystem::path &path)
 
 
 // Validate that a filename doesn't contain any illegal characters.
-bool Files::IsValidCharacter(char32_t ch)
+bool Files::IsValidCharacter(char ch)
 {
 	// Don't allow characters that can't be used in a file name.
 	static const string FORBIDDEN = "/\\?*:|\"<>";
 
-	return FORBIDDEN.find(ch) == FORBIDDEN.npos;
+	return FORBIDDEN.find(ch) == string::npos;
 }
 
 
@@ -448,7 +435,7 @@ bool Files::IsValidCharacter(char32_t ch)
 // Check if a filename is valid.
 bool Files::IsValid(const string &filename)
 {
-	return !filename.empty() && all_of(filename.begin(), filename.end(), IsValidCharacter);
+	return !filename.empty() && ranges::all_of(filename, IsValidCharacter);
 }
 
 
@@ -483,7 +470,7 @@ shared_ptr<iostream> Files::Open(const filesystem::path &path, bool write)
 		// Writing to a zip is not supported.
 		shared_ptr<ZipFile> zip = GetZipFile(path);
 		if(zip)
-			return shared_ptr<iostream>(new stringstream(zip->ReadFile(path), ios::in | ios::binary));
+			return shared_ptr<iostream>{new stringstream{zip->ReadFile(path), ios::in | ios::binary}};
 		return {};
 	}
 
@@ -505,11 +492,11 @@ string Files::Read(const filesystem::path &path)
 
 
 
-string Files::Read(shared_ptr<iostream> file)
+string Files::Read(const shared_ptr<iostream> &file)
 {
 	if(!file)
 		return "";
-	return string{istreambuf_iterator<char>{*file}, {}};
+	return string{istreambuf_iterator{*file}, {}};
 }
 
 
@@ -521,7 +508,7 @@ void Files::Write(const filesystem::path &path, const string &data)
 
 
 
-void Files::Write(shared_ptr<iostream> file, const string &data)
+void Files::Write(const shared_ptr<iostream> &file, const string &data)
 {
 	if(!file)
 		return;
@@ -536,9 +523,7 @@ void Files::CreateFolder(const filesystem::path &path)
 	if(Exists(path))
 		return;
 
-	if(filesystem::create_directory(path))
-		filesystem::permissions(path, filesystem::perms(filesystem::perms::owner_all));
-	else
+	if(!filesystem::create_directory(path))
 		throw runtime_error("Error creating directory!");
 }
 

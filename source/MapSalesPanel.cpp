@@ -30,6 +30,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "Information.h"
 #include "Interface.h"
 #include "ItemInfoDisplay.h"
+#include "layer/Layer.h"
 #include "text/Layout.h"
 #include "PlayerInfo.h"
 #include "Point.h"
@@ -44,6 +45,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "UI.h"
 
 #include <algorithm>
+#include <ranges>
 
 using namespace std;
 
@@ -78,6 +80,13 @@ MapSalesPanel::MapSalesPanel(const MapPanel &panel, bool isOutfitters)
 
 
 
+MapSalesPanel::~MapSalesPanel()
+{
+	Layer::Get().market.Close(*this);
+}
+
+
+
 void MapSalesPanel::Step()
 {
 	MapPanel::Step();
@@ -98,27 +107,50 @@ void MapSalesPanel::Step()
 
 void MapSalesPanel::Draw()
 {
+	Capture &capture = Layer::Get().capture;
+	capture.About("map");
 	MapPanel::Draw();
 
 	zones.clear();
+	headers.clear();
 	hidPrevious = true;
+	isListed = false;
 
 	// Adjust the scroll amount if for some reason the display has changed so
 	// that no items are visible.
 	scroll = min(0., max(-maxScroll, scroll));
 
 	Information info;
+	capture.About("legend");
 	DrawSalesKey(info);
 	DrawPanel();
+	capture.About("articles");
 	DrawItems();
+	DrawCounts();
+	// If what was selected is gone from the list, it is what stands nearest to that place.
+	if(isNewList && !isListed)
+		Choose(min(selected, static_cast<int>(zones.size()) - 1));
+	isNewList = false;
+	capture.List("articles", Rectangle::FromCorner(Screen::TopLeft(), Point(WIDTH, maxScroll + Screen::Height())), true,
+		{isListed ? selected + 1 : 0, static_cast<int>(zones.size())});
 	DrawInfo();
+	capture.About({});
+	if(isListed || compare >= 0)
+		info.SetCondition("can compare");
+	GameData::Interfaces().Get("map: sales buttons")->Draw(info, this);
 	FinishDrawing(isOutfitters ? "is outfitters" : "is shipyards");
+	if(selected >= 0)
+		SelectedInfo().DrawTooltips();
+	if(compare >= 0)
+		CompareInfo().DrawTooltips();
 }
 
 
 
 bool MapSalesPanel::KeyDown(SDL_Keycode key, Uint16 mod, const Command &command, bool isNewPress)
 {
+	if(Layer::Get().OnMap(key, mod, *this))
+		return true;
 	UI::UISound sound = UI::UISound::NONE;
 	if(command.Has(Command::HELP))
 		DoHelp("map advanced shops", true);
@@ -140,12 +172,20 @@ bool MapSalesPanel::KeyDown(SDL_Keycode key, Uint16 mod, const Command &command,
 		else if(selected > static_cast<int>(zones.size() - 1))
 			selected = 0;
 
-		Compare(compare = -1);
-		Select(selected);
-		ScrollTo(selected);
+		Choose(selected);
+	}
+	else if(key == 'v')
+		Layer::Get().Do(Market::Use::FILTER);
+	else if(key == 'c' && (isListed || compare >= 0))
+	{
+		Compare(compare = compare < 0 ? selected : -1);
+		Layer::Get().Do(Market::Use::COMPARE);
 	}
 	else if(key == 'f')
+	{
+		Layer::Get().Do(Market::Use::FIND);
 		GetUI().Push(DialogPanel::RequestString(this, &MapSalesPanel::DoFind, "Search for:"));
+	}
 	else
 		return MapPanel::KeyDown(key, mod, command, isNewPress);
 
@@ -165,8 +205,7 @@ bool MapSalesPanel::Click(int x, int y, MouseButton button, int clicks)
 	if(x < Screen::Left() + WIDTH)
 	{
 		const Point point(x, y);
-		const auto zone = find_if(zones.begin(), zones.end(),
-			[&](const ClickZone<int> zone){ return zone.Contains(point); });
+		const auto zone = ranges::find_if(zones, [&](const ClickZone<int> &z){ return z.Contains(point); });
 
 		if(zone == zones.end())
 		{
@@ -191,24 +230,8 @@ bool MapSalesPanel::Click(int x, int y, MouseButton button, int clicks)
 		int clickRow = (y - keyContentBox.Top()) / 20;
 
 		// This click was in the map key.
-		if(clickRow == 2)
-		{
-			onlyShowSoldHere = !onlyShowSoldHere;
-			onlyShowStorageHere = false;
-			UI::PlaySound(UI::UISound::NORMAL);
-		}
-		else if(clickRow == 3)
-		{
-			onlyShowSoldHere = false;
-			onlyShowStorageHere = !onlyShowStorageHere;
-			UI::PlaySound(UI::UISound::NORMAL);
-		}
-		else
-		{
-			onlyShowSoldHere = false;
-			onlyShowStorageHere = false;
-			UI::PlaySound(UI::UISound::NORMAL);
-		}
+		Show(clickRow == 2 && !onlyShowSoldHere, clickRow == 3 && !onlyShowStorageHere);
+		UI::PlaySound(UI::UISound::NORMAL);
 	}
 	else
 		return MapPanel::Click(x, y, button, clicks);
@@ -221,9 +244,34 @@ bool MapSalesPanel::Click(int x, int y, MouseButton button, int clicks)
 // Check to see if the mouse is over the scrolling pane.
 bool MapSalesPanel::Hover(int x, int y)
 {
+	hoverKey = -1;
+	Hovering(-1);
 	isDragging = (x < Screen::Left() + WIDTH);
+	const Rectangle keyContentBox = GameData::Interfaces().Get("map: sales key")->GetBox("content");
+	bool hoveringKey = keyContentBox.Contains(hoverPoint);
+	if(selected >= 0 && infoBox.Contains(hoverPoint))
+	{
+		// The systems that lie behind the attributes explain nothing there.
+		hoverSystem = nullptr;
+		tooltip.Clear();
+		return true;
+	}
+	if(!isDragging && !hoveringKey)
+		return MapPanel::Hover(x, y);
 
-	return isDragging || MapPanel::Hover(x, y);
+	if(hoveringKey)
+	{
+		hoverKey = (y - keyContentBox.Top()) / 20;
+		// Keys 0 and 1 do the same thing when clicked.
+		if(hoverKey == 1)
+			hoverKey = 0;
+	}
+	else
+	{
+		auto zoneIt = ranges::find_if(zones, [&](const ClickZone<int> &zone){ return zone.Contains(hoverPoint); });
+		Hovering(zoneIt == zones.end() ? -1 : zoneIt->Value());
+	}
+	return true;
 }
 
 
@@ -274,7 +322,33 @@ void MapSalesPanel::DrawSalesKey(Information &info) const
 	else if(onlyShowStorageHere)
 		info.SetCondition("only stored here");
 
-	GameData::Interfaces().Get("map: sales key")->Draw(info);
+	const Interface *keyInterface = GameData::Interfaces().Get("map: sales key");
+	keyInterface->Draw(info);
+	if(hoverKey != -1)
+	{
+		int height = 20;
+		// Keys 0 and 1 both do the same thing when clicked,
+		// so give them a shared highlight.
+		if(hoverKey == 0)
+			height = 40;
+		const Rectangle keyContentBox = keyInterface->GetBox("content");
+		FillShader::Fill(Rectangle::FromCorner(
+			Point(keyContentBox.Left(), keyContentBox.Top() + hoverKey * 20.),
+			Point(keyContentBox.Width() - 7., height)), *GameData::Colors().Get("faint"));
+	}
+}
+
+
+
+void MapSalesPanel::DrawCounts() const
+{
+	int end = zones.size();
+	for(const Header &header : headers | views::reverse)
+	{
+		if(end > header.first)
+			FontSet::Get(18).Draw(to_string(end - header.first), header.end, *GameData::Colors().Get("dim"));
+		end = header.first;
+	}
 }
 
 
@@ -292,7 +366,7 @@ void MapSalesPanel::DrawPanel() const
 
 
 
-void MapSalesPanel::DrawInfo() const
+void MapSalesPanel::DrawInfo()
 {
 	if(selected >= 0)
 	{
@@ -303,17 +377,18 @@ void MapSalesPanel::DrawInfo() const
 		const ItemInfoDisplay &selectedInfo = SelectedInfo();
 		const ItemInfoDisplay &compareInfo = CompareInfo();
 		int height = max<int>(selectedInfo.AttributesHeight(), box->Height());
-		int width = selectedInfo.PanelWidth();
+		int width = ItemInfoDisplay::PanelWidth();
 		if(compare >= 0)
 		{
 			height = max(height, compareInfo.AttributesHeight());
-			width += box->Width() + compareInfo.PanelWidth();
+			width += box->Width() + ItemInfoDisplay::PanelWidth();
 		}
 
 		const Color &back = *GameData::Colors().Get("map side panel background");
 		Point size(width, height);
 		Point topLeft(Screen::Right() - size.X(), Screen::Top());
-		FillShader::Fill(Rectangle::FromCorner(topLeft, size), back);
+		infoBox = Rectangle::FromCorner(topLeft, size);
+		FillShader::Fill(infoBox, back);
 
 		Point leftPos = topLeft + Point(
 			-.5 * left->Width(),
@@ -328,8 +403,10 @@ void MapSalesPanel::DrawInfo() const
 
 		if(compare >= 0)
 		{
+			Layer::Get().capture.About("compared");
 			compareInfo.DrawAttributes(topLeft);
-			topLeft.X() += compareInfo.PanelWidth() + box->Width();
+			Layer::Get().capture.About("articles");
+			topLeft.X() += ItemInfoDisplay::PanelWidth() + box->Width();
 
 			SpriteShader::Draw(box, topLeft + Point(-50., 100.));
 			DrawSprite(topLeft + Point(-95., 5.), SelectedSprite(), true, SelectedSpriteSwizzle());
@@ -359,6 +436,7 @@ bool MapSalesPanel::DrawHeader(Point &corner, const string &category)
 	const Color &textColor = *GameData::Colors().Get(hide ? "medium" : "bright");
 	const Font &bigFont = FontSet::Get(18);
 	bigFont.Draw(category, corner + Point(30., 15.), textColor);
+	headers.push_back({static_cast<int>(zones.size()), corner + Point(40. + bigFont.Width(category), 15.)});
 	AddZone(Rectangle::FromCorner(corner, Point(WIDTH, 40.)), [this, category](){ ClickCategory(category); });
 	corner.Y() += 40.;
 
@@ -394,11 +472,12 @@ void MapSalesPanel::DrawSprite(const Point &corner, const Drawable &drawable, bo
 
 
 void MapSalesPanel::Draw(Point &corner, const Drawable &drawable, const Swizzle *swizzle, bool isForSale,
-		bool isSelected, const string &name, const string &variantName,
+		bool isSelected, bool isHovering, const string &name, const string &variantName,
 		const string &price, const string &info, const string &storage)
 {
 	const Font &font = FontSet::Get(14);
 	const Color &selectionColor = *GameData::Colors().Get("item selected");
+	const Color &highlightColor = *GameData::Colors().Get("faint");
 
 	// Set the padding so the text takes the same height overall,
 	// regardless of whether it's three lines of text or four.
@@ -415,11 +494,20 @@ void MapSalesPanel::Draw(Point &corner, const Drawable &drawable, const Swizzle 
 		infoOffset = storageOffset;
 	}
 	Point blockSize(WIDTH, ICON_HEIGHT);
-
-	if(corner.Y() < Screen::Bottom() && corner.Y() + ICON_HEIGHT >= Screen::Top())
+	if(isSelected)
 	{
-		if(isSelected)
-			FillShader::Fill(Rectangle::FromCorner(corner, blockSize), selectionColor);
+		selected = zones.size();
+		isListed = true;
+	}
+	Capture &capture = Layer::Get().capture;
+	capture.About(isSelected ? "articles" : "other articles");
+	capture.Row(isSelected);
+
+	// The selected one is always drawn, for the layer reads it also when it is scrolled out of view.
+	if(isSelected || (corner.Y() < Screen::Bottom() && corner.Y() + ICON_HEIGHT >= Screen::Top()))
+	{
+		if(isSelected || isHovering)
+			FillShader::Fill(Rectangle::FromCorner(corner, blockSize), isSelected ? selectionColor : highlightColor);
 
 		DrawSprite(corner, drawable, isSelected, swizzle);
 
@@ -436,8 +524,19 @@ void MapSalesPanel::Draw(Point &corner, const Drawable &drawable, const Swizzle 
 		if(!storage.empty())
 			font.Draw({storage, layout}, corner + storageOffset, textColor);
 	}
+	capture.About("articles");
+	capture.Row(false);
 	zones.emplace_back(corner + .5 * blockSize, blockSize, zones.size());
 	corner.Y() += ICON_HEIGHT;
+}
+
+
+
+void MapSalesPanel::Show(bool onlySold, bool onlyStored)
+{
+	onlyShowSoldHere = onlySold;
+	onlyShowStorageHere = onlyStored;
+	isNewList = true;
 }
 
 
@@ -446,11 +545,17 @@ void MapSalesPanel::DoFind(const string &text)
 {
 	int index = FindItem(text);
 	if(index >= 0 && index < static_cast<int>(zones.size()))
-	{
-		Compare(compare = -1);
-		Select(selected = index);
-		ScrollTo(index);
-	}
+		Choose(index);
+	else
+		Layer::Get().Say(Layer::Words("layer: not in list", {}));
+}
+
+
+
+void MapSalesPanel::Choose(int index)
+{
+	Select(selected = index);
+	ScrollTo(index);
 }
 
 

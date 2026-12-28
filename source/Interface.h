@@ -17,6 +17,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 
 #include "text/Alignment.h"
 #include "Color.h"
+#include "Command.h"
 #include "Point.h"
 #include "Rectangle.h"
 #include "text/Truncate.h"
@@ -73,9 +74,9 @@ private:
 	class Element {
 	public:
 		// State enumeration:
-		static const int INACTIVE = 0;
-		static const int ACTIVE = 1;
-		static const int HOVER = 2;
+		static constexpr int INACTIVE = 0;
+		static constexpr int ACTIVE = 1;
+		static constexpr int HOVER = 2;
 
 	public:
 		// Make sure the destructor is virtual, because classes derived from
@@ -111,8 +112,6 @@ private:
 		// Add any click handlers needed for this element. This will only be
 		// called if the element is visible and active.
 		virtual void Place(const Rectangle &bounds, Panel *panel) const;
-		// Accessibility: report buttons to the accessibility layer.
-		virtual void CaptureForAccessibility(const Rectangle &bounds, const Information &info, int state) const {}
 
 	protected:
 		AnchoredPoint from;
@@ -164,8 +163,6 @@ private:
 		// Add any click handlers needed for this element. This will only be
 		// called if the element is visible and active.
 		virtual void Place(const Rectangle &bounds, Panel *panel) const override;
-		virtual void CaptureForAccessibility(const Rectangle &bounds, const Information &info,
-			int state) const override;
 
 		// Fill in any undefined state colors.
 		void FinishLoadingColors();
@@ -179,6 +176,7 @@ private:
 		const Color *color[3] = {nullptr, nullptr, nullptr};
 		int fontSize = 14;
 		char buttonKey = '\0';
+		Command buttonCommand;
 		bool isDynamic = false;
 		Truncate truncate = Truncate::NONE;
 	};

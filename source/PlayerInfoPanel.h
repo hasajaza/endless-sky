@@ -15,7 +15,6 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 
 #pragma once
 
-#include "accessibility/AccessPanelId.h"
 #include "Panel.h"
 
 #include "ClickZone.h"
@@ -24,6 +23,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "Point.h"
 #include "Tooltip.h"
 
+#include <cstdint>
 #include <vector>
 
 class PlayerInfo;
@@ -38,7 +38,7 @@ class TableArea;
 class PlayerInfoPanel : public Panel {
 public:
 	explicit PlayerInfoPanel(PlayerInfo &player);
-	explicit PlayerInfoPanel(PlayerInfo &player, InfoPanelState panelState);
+	explicit PlayerInfoPanel(PlayerInfo &player, const InfoPanelState &panelState);
 	virtual ~PlayerInfoPanel() override;
 
 	virtual void Step() override;
@@ -67,7 +67,7 @@ private:
 		Point &topLeft, int width, const std::string &title, int64_t titleValue, int height, bool drawValues = true);
 
 	// Handle mouse hover (also including hover during drag actions):
-	bool Hover(const Point &point);
+	bool Hover();
 	void CheckHover(const Rectangle &zone, const std::string &label);
 	// Adjust the scroll by the given amount. Return true if it changed.
 	bool Scroll(int distance);
@@ -75,10 +75,12 @@ private:
 	bool ScrollAbsolute(int scroll);
 
 	void SortShips(InfoPanelState::ShipComparator *shipComparator);
+	void SortByLast();
 
 	class SortableColumn {
 	public:
-		SortableColumn(std::string name, double offset, double endX, Layout layout, InfoPanelState::ShipComparator *shipSort);
+		SortableColumn(const std::string &name, double offset, double endX, Layout layout,
+			InfoPanelState::ShipComparator *shipSort);
 
 		std::string name;
 		double offset = 0.;
@@ -101,10 +103,6 @@ private:
 	// Keep track of which ship the mouse is hovering over.
 	int hoverIndex = -1;
 
-	// Initialize mouse point to something off-screen to not
-	// make the game think the player is hovering on something.
-	Point hoverPoint = Point(-10000, -10000);
-
 	Tooltip tooltip;
 
 	// When reordering ships, the names of ships being moved are displayed alongside the cursor.
@@ -115,6 +113,4 @@ private:
 	std::shared_ptr<TableArea> licenseArea;
 
 	bool checkedHelp = false;
-
-	ES_ACCESSIBLE_PANEL(PlayerInfoPanel)
 };

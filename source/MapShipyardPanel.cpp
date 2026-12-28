@@ -22,12 +22,12 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "GameData.h"
 #include "Gamerules.h"
 #include "Information.h"
+#include "layer/Layer.h"
 #include "Planet.h"
 #include "PlayerInfo.h"
 #include "Point.h"
 #include "Screen.h"
 #include "Ship.h"
-#include "image/Sprite.h"
 #include "image/SpriteLoadManager.h"
 #include "StellarObject.h"
 #include "System.h"
@@ -35,6 +35,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 
 #include <algorithm>
 #include <limits>
+#include <ranges>
 #include <set>
 
 using namespace std;
@@ -63,8 +64,8 @@ MapShipyardPanel::MapShipyardPanel(const MapPanel &panel, bool onlyHere)
 
 void MapShipyardPanel::LoadCatalogThumbnails() const
 {
-	for(const auto &category : catalog)
-		for(const string &entry : category.second)
+	for(const auto &names : catalog | views::values)
+		for(const string &entry : names)
 			SpriteLoadManager::LoadDeferred(GetUI().AsyncQueue(), GameData::Ships().Get(entry)->Thumbnail());
 }
 
@@ -112,6 +113,16 @@ const ItemInfoDisplay &MapShipyardPanel::CompareInfo() const
 
 
 
+void MapShipyardPanel::Hovering(int index)
+{
+	if(index < 0 || index >= static_cast<int>(list.size()))
+		hovering = nullptr;
+	else
+		hovering = list[index];
+}
+
+
+
 void MapShipyardPanel::Select(int index)
 {
 	if(index < 0 || index >= static_cast<int>(list.size()))
@@ -148,19 +159,18 @@ double MapShipyardPanel::SystemValue(const System *system) const
 	// a selected parked ship, the shipyard, parked ships.
 
 	const auto &systemShips = parkedShips.find(system);
-	if(systemShips != parkedShips.end() && systemShips->second.find(selected) != systemShips->second.end())
+	if(systemShips != parkedShips.end() && systemShips->second.contains(selected))
 		return .5;
-	else if(system->IsInhabited(player.Flagship()))
+	if(system->IsInhabited(player.Flagship()))
 	{
 		// Visiting a system is sufficient to know what ports are available on its planets.
 		double value = -1.;
 		for(const StellarObject &object : system->Objects())
 			if(object.HasSprite() && object.HasValidPlanet())
 			{
-				const auto &shipyard = object.GetPlanet()->ShipyardStock();
-				if(shipyard.Has(selected))
+				if(object.GetPlanet()->Sells(selected))
 					return 1.;
-				if(!shipyard.empty())
+				if(object.GetPlanet()->HasShipyard())
 					value = 0.;
 			}
 		return value;
@@ -234,7 +244,7 @@ void MapShipyardPanel::DrawItems()
 				isForSale = false;
 				for(const StellarObject &object : selectedSystem->Objects())
 					if(object.HasSprite() && object.HasValidPlanet()
-							&& object.GetPlanet()->ShipyardStock().Has(ship))
+							&& object.GetPlanet()->Sells(ship))
 					{
 						isForSale = true;
 						break;
@@ -259,7 +269,7 @@ void MapShipyardPanel::DrawItems()
 				: parkedInSystem == 1
 				? "1 ship parked"
 				: Format::Number(parkedInSystem) + " ships parked";
-			Draw(corner, ship->Thumbnail(), ship->CustomSwizzle(), isForSale, ship == selected,
+			Draw(corner, ship->Thumbnail(), ship->CustomSwizzle(), isForSale, ship == selected, ship == hovering,
 					ship->DisplayModelName(), ship->VariantMapShopName(), price, info, parking_details);
 			list.push_back(ship);
 		}
@@ -271,11 +281,15 @@ void MapShipyardPanel::DrawItems()
 
 void MapShipyardPanel::Init()
 {
+	selectedInfo.Hover();
+	compareInfo.Hover();
+	Layer::Get().market.Open(*this, nullptr, this, Layer::Words);
+
 	catalog.clear();
 	set<const Ship *> seen;
-	for(const auto &it : GameData::Planets())
-		if(it.second.IsValid() && player.CanView(*it.second.GetSystem()))
-			for(const Ship *ship : it.second.ShipyardStock())
+	for(const auto &planet : GameData::Planets() | views::values)
+		if(planet.IsValid() && player.CanView(*planet.GetSystem()))
+			for(const Ship *ship : planet.ShipyardStock())
 				if(!seen.contains(ship))
 				{
 					catalog[ship->Attributes().Category()].push_back(ship->VariantName());
@@ -295,6 +309,6 @@ void MapShipyardPanel::Init()
 			}
 		}
 
-	for(auto &it : catalog)
-		sort(it.second.begin(), it.second.end(), BySeriesAndIndex<Ship>());
+	for(auto &names : catalog | views::values)
+		ranges::sort(names, BySeriesAndIndex<Ship>());
 }

@@ -31,12 +31,10 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "Politics.h"
 #include "Preferences.h"
 #include "Ship.h"
-#include "image/Sprite.h"
 #include "StellarObject.h"
 #include "System.h"
 #include "TextArea.h"
 #include "UI.h"
-#include "Weapon.h"
 
 #include <algorithm>
 #include <cmath>
@@ -61,7 +59,7 @@ HailPanel::HailPanel(PlayerInfo &player, const shared_ptr<Ship> &ship, function<
 	// Drones are always unpiloted, so they never respond to hails.
 	bool isMute = ship->GetPersonality().IsMute() || (ship->Attributes().Category() == "Drone");
 	hasLanguage = !isMute && (gov->Language().empty() || player.Conditions().Get("language: " + gov->Language()));
-	canAssistPlayer = !ship->CanBeCarried();
+	canAssistPlayer = !ship->CanBeCarried() && !ship->IsLocked();
 
 	if(isMute)
 		SetMessage("(There is no response to your hail.)");
@@ -132,7 +130,12 @@ HailPanel::HailPanel(PlayerInfo &player, const shared_ptr<Ship> &ship, function<
 			SetMessage(helpOffer);
 		}
 		else if(playerNeedsHelp && !canAssistPlayer)
-			SetMessage("Sorry, my ship is too small to have the right equipment to assist you.");
+		{
+			if(ship->CanBeCarried())
+				SetMessage("Sorry, my ship is too small to have the right equipment to assist you.");
+			else if(ship->IsLocked())
+				SetMessage("Sorry, my ship cannot access its equipment to assist you.");
+		}
 	}
 
 	if(!message)
@@ -153,17 +156,19 @@ HailPanel::HailPanel(PlayerInfo &player, const StellarObject *object)
 		header = gov->DisplayName() + " " + planet->Noun() + " \"" + planet->DisplayName() + "\":";
 	hasLanguage = (gov->Language().empty() || player.Conditions().Get("language: " + gov->Language()));
 
-	// If the player is hailing a planet, determine if a mission grants them clearance before checking
+	// If the player is hailing a planet, determine if they have clearance to land before checking
 	// if they have a language that matches the planet's government. This allows mission clearance
 	// to bypass language barriers.
 	if(planet && player.Flagship())
-		for(const Mission &mission : player.Missions())
-			if(mission.HasClearance(planet) && mission.ClearanceMessage() != "auto")
-			{
-				planet->Bribe(mission.HasFullClearance());
-				SetMessage(mission.ClearanceMessage());
-				return;
-			}
+	{
+		optional<pair<bool, string>> clearance = player.HasClearance(planet);
+		if(clearance.has_value() && clearance->second != "auto")
+		{
+			planet->Bribe(clearance->first);
+			SetMessage(clearance->second);
+			return;
+		}
+	}
 
 	if(!hasLanguage)
 		SetMessage("(An alien voice says something in a language you do not recognize.)");
@@ -206,21 +211,18 @@ void HailPanel::Draw()
 		info.SetCondition("show assist");
 		if(hasLanguage && !ship->IsDisabled())
 		{
-			if(requestedToBribeShip)
-				info.SetCondition("show pay bribe");
+			info.SetString("payment", requestedToBribeShip ? "_Pay _Bribe" : "_Offer _Bribe");
 			if(ship->GetGovernment()->IsEnemy())
-			{
-				if(requestedToBribeShip)
-					info.SetCondition("can pay bribe");
-				else
-					info.SetCondition("can bribe");
-			}
+				info.SetCondition("can bribe");
 			else if(!ship->CanBeCarried() && ship->GetShipToAssist() != player.FlagshipPtr())
 				info.SetCondition("can assist");
 		}
 	}
 	else
 	{
+		const Government *gov = planet->GetGovernment();
+		info.SetString("payment", ((gov && gov->IsEnemy()) || planet->GetPort().LandingPaymentIsBribe()) ? "_Pay _Bribe"
+			: "_Pay Landing Fee");
 		if(!GameData::GetPolitics().HasDominated(planet))
 			info.SetCondition("show dominate");
 		else
@@ -297,7 +299,7 @@ bool HailPanel::KeyDown(SDL_Keycode key, Uint16 mod, const Command &command, boo
 				message += "This act may hurt your reputation severely with the " + gov->DisplayName() + " government. ";
 			message += "Do you want to proceed?";
 			GetUI().Push(DialogPanel::CallFunctionIfOk([this]() { SetMessage(planet->DemandTribute(player)); },
-				message, false));
+				message, 2));
 		}
 		else
 			SetMessage(planet->DemandTribute(player));
@@ -342,7 +344,7 @@ bool HailPanel::KeyDown(SDL_Keycode key, Uint16 mod, const Command &command, boo
 				SetMessage("You don't seem to be in need of repairs or fuel assistance.");
 		}
 	}
-	else if((key == 'b' || key == 'o') && hasLanguage)
+	else if((key == 'p' || key == 'b' || key == 'o') && hasLanguage)
 	{
 		if(!gov)
 			return true;
@@ -383,7 +385,9 @@ bool HailPanel::KeyDown(SDL_Keycode key, Uint16 mod, const Command &command, boo
 			else
 			{
 				planet->Bribe();
-				Messages::Add({"You bribed the authorities on " + planet->DisplayName() + " "
+				bool isBribe = (gov && gov->IsEnemy()) || planet->GetPort().LandingPaymentIsBribe();
+				string message = isBribe ? "You bribed the authorities on " : "You paid a landing fee to ";
+				Messages::Add({message + planet->DisplayName() + " "
 					+ Format::CreditString(bribe) + " to permit you to land.",
 					GameData::MessageCategories().Get("normal")});
 			}

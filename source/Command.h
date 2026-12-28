@@ -29,6 +29,11 @@ class DataNode;
 // everything the AI wants a ship to do, or all keys the player is holding down.
 class Command {
 public:
+	enum class ProfileType : int_fast8_t {
+		ACTIVE = 0,
+		WORKING,
+	};
+
 	// Empty command:
 	static const Command NONE;
 	// Main menu:
@@ -74,6 +79,18 @@ public:
 	static const Command AMMO;
 	static const Command HARVEST;
 	static const Command SCAN_ORDER;
+	// Accessibility: what the layer for a screen reader does.
+	static const Command READ_BACK;
+	static const Command READ_FORWARD;
+	static const Command WHERE;
+	static const Command PREVIOUS_VALUE;
+	static const Command NEXT_VALUE;
+	static const Command EXPLAIN;
+	static const Command NEXT_THING;
+	static const Command PREVIOUS_THING;
+	static const Command NEXT_KIND;
+	static const Command PREVIOUS_KIND;
+	static const Command GO_THERE;
 	// This command is given in combination with JUMP or LAND and tells a ship
 	// not to jump or land yet even if it is in position to do so. It can be
 	// given from the AI when a ship is waiting for its parent. It can also be
@@ -90,9 +107,30 @@ public:
 
 
 public:
+	static void Init();
+
+	// Load or save the keyboard preferences.
+	static void LoadSettings(const std::filesystem::path &path, const std::string &name, bool useScancodes = true);
+	// Give what the current profile leaves out the first key that this one has for it and that nothing else has.
+	static void FillGaps(const std::filesystem::path &path);
+	static void SaveSettings(const std::filesystem::path &path);
+	static void SetKey(Command command, int keycode);
+	static void MakeWorkingCopy();
+	static void ActivateWorkingCopy();
+	static void DiscardWorkingCopy();
+	static void DiscardActiveCopy();
+	static bool HasActiveCopy();
+	static void CopyProfile(ProfileType from, ProfileType to);
+
+	// Get/set information about the current inUse profile.
+	static std::string Name();
+	static void RenameProfile(const std::string &name);
+	static bool HasUnsavedChanges();
+
 	// In the given text, replace any instances of command names (in angle
 	// brackets) with key names (in quotes).
 	static std::string ReplaceNamesWithKeys(const std::string &text);
+
 
 public:
 	Command() = default;
@@ -103,14 +141,11 @@ public:
 #else
 	explicit Command(int keycode);
 #endif
+	// Create a command given the command's description.
+	explicit Command(const std::string &name);
 
 	// Read the current keyboard state and set this object to reflect it.
 	void ReadKeyboard();
-
-	// Load or save the keyboard preferences.
-	static void LoadSettings(const std::filesystem::path &path);
-	static void SaveSettings(const std::filesystem::path &path);
-	static void SetKey(Command command, int keycode);
 
 	// Get the description or keycode name for this command. If this command is
 	// a combination of more than one command, an empty string is returned.

@@ -1,0 +1,216 @@
+opened
+	panel PreferencesPanel
+		text _Controls -329 -238 0.5 1 medium 0
+		text _Settings -328 -198 0.75 1 bright 0
+		text _Plugins -324 -158 0.5 1 medium 0
+		text _Audio -320 -118 0.5 1 medium 0
+		text "Additional info" -370 34 0.75 1 bright 0
+		text "Press '_x' over a setting to reset it to its default value." -420 59 0.5 1 medium 0
+		text _Next -131 202 0.75 1 active 0
+		text P_revious -238 202 0.25 1 inactive 0
+		text "_Back to Menu..." 147 202 0.75 1 active 0
+		text Display -245 -236 0.75 1 bright 0
+		text "Main zoom factor" -245 -211 0.5 1 medium 0
+		text 100 -38 -211 0.75 1 bright 0
+		text "View zoom factor" -245 -191 0.5 1 medium 0
+		text 100 -38 -191 0.75 1 bright 0
+		text "UI font size" -245 -171 0.5 1 medium 0
+		text 14 -31 -171 0.75 1 bright 0
+		text "Text alignment" -245 -151 0.5 1 medium 0
+		text justified -71 -151 0.75 1 bright 0
+		text "Screen mode" -245 -131 0.5 1 medium 0
+		text windowed -82 -131 0.75 1 bright 0
+		text "Block screen saver" -245 -111 0.25 1 dim 0
+		text off -37 -111 0.5 1 medium 0
+		text VSync -245 -91 0.5 1 medium 0
+		text on -33 -91 0.75 1 bright 0
+		text Graphics -245 -61 0.75 1 bright 0
+		text "Camera acceleration" -245 -36 0.25 1 dim 0
+		text off -37 -36 0.5 1 medium 0
+		text "Render motion blur" -245 -16 0.5 1 medium 0
+		text on -33 -16 0.75 1 bright 0
+		text "Draw background haze" -245 4 0.5 1 medium 0
+		text on -33 4 0.75 1 bright 0
+		text "Draw starfield" -245 24 0.5 1 medium 0
+		text on -33 24 0.75 1 bright 0
+		text "Fixed starfield zoom" -245 44 0.25 1 dim 0
+		text off -37 44 0.5 1 medium 0
+		text "Parallax background" -245 64 0.5 1 medium 0
+		text fast -43 64 0.75 1 bright 0
+		text "Animate main menu background" -245 84 0.5 1 medium 0
+		text on -33 84 0.75 1 bright 0
+		text "Show hyperspace flash" -245 104 0.25 1 dim 0
+		text off -37 104 0.5 1 medium 0
+		text "Extended jump effects" -245 124 0.25 1 dim 0
+		text off -37 124 0.5 1 medium 0
+		text "Cloaked ship outlines" -245 144 0.5 1 medium 0
+		text fancy -52 144 0.75 1 bright 0
+		text "Texture filtering" -245 164 0.5 1 medium 0
+		text linear -52 164 0.75 1 bright 0
+		text Performance 15 -236 0.75 1 bright 0
+		text "Show CPU / GPU load" 15 -211 0.25 1 dim 0
+		text off 223 -211 0.5 1 medium 0
+		text "Reduce large graphics" 15 -191 0.25 1 dim 0
+		text off 223 -191 0.5 1 medium 0
+		text "Ship outlines in shops" 15 -171 0.5 1 medium 0
+		text fancy 208 -171 0.75 1 bright 0
+		text "Ship outlines in HUD" 15 -151 0.5 1 medium 0
+		text fancy 208 -151 0.75 1 bright 0
+		text Map 15 -121 0.75 1 bright 0
+		text "Deadline blink by distance" 15 -96 0.5 1 medium 0
+		text on 227 -96 0.75 1 bright 0
+		text "Hide unexplored map regions" 15 -76 0.5 1 medium 0
+		text on 227 -76 0.75 1 bright 0
+		text "Show escort systems on map" 15 -56 0.5 1 medium 0
+		text on 227 -56 0.75 1 bright 0
+		text "Show stored outfits on map" 15 -36 0.5 1 medium 0
+		text on 227 -36 0.75 1 bright 0
+		text "Parenthesize trade profits" 15 -16 0.25 1 dim 0
+		text off 223 -16 0.5 1 medium 0
+		text Trading 15 14 0.75 1 bright 0
+		text "Sell outfits without outfitter" 15 39 0.5 1 medium 0
+		text on 227 39 0.75 1 bright 0
+		text "Confirm selling outfits" 15 59 0.5 1 medium 0
+		text on 227 59 0.75 1 bright 0
+		text "Confirm selling minables" 15 79 0.5 1 medium 0
+		text on 227 79 0.75 1 bright 0
+		text Gameplay 15 109 0.75 1 bright 0
+		text "Tribute confirmation" 15 134 0.5 1 medium 0
+		text "friendly only" 164 134 0.75 1 bright 0
+		area -400 48 130 1 medium
+		area 275.25 -214.5 10.5 235 "volume bar background"
+		area -250 -221.5 240 1 medium
+		area -250 -213 122 20 faint
+		area -250 -46.5 240 1 medium
+		area 10 -221.5 240 1 medium
+		area 10 -106.5 240 1 medium
+		area 10 28.5 240 1 medium
+		area 10 123.5 240 1 medium
+		button _Controls c 1 -328.5 -238 57 16 0
+		button _Settings s 1 -328 -198 56 16 1
+		button _Plugins p 1 -324 -158 48 16 0
+		button _Audio a 1 -319.5 -118 39 16 0
+		button _Next n 1 -131 202 32 16 0
+		button P_revious r 0 -238 202 56 16 0
+		button "_Back to Menu..." b 1 146.5 202 97 16 0
+		sprite _menu/g5 -44 -324 88 88 0
+		sprite _menu/forest2 -95 185 190 190 0
+		sprite _menu/oberon 110 150 60 60 0
+		sprite _menu/compass -160 -160 320 320 0
+		sprite _menu/title -150 -220 300 40 0
+		sprite "ui/settings four buttons" -445 -275 216 190 0
+		sprite "ui/settings audio bar" 255 -275 60 386 0
+		sprite "ui/settings keys box" -445 14 190 176 0
+		sprite "ui/settings base panel" -274 -275 546 510 0
+		sprite "ui/dialog cancel" -160 185 90 50 0
+		sprite "ui/wide button" -265 185 110 50 0
+		sprite "ui/audio none" 271 25 20 20 0
+		bar volume 0.125 280.5 -207 0 220
+down
+	panel PreferencesPanel
+		text _Controls -329 -238 0.5 1 medium 0
+		text _Settings -328 -198 0.75 1 bright 0
+		text _Plugins -324 -158 0.5 1 medium 0
+		text _Audio -320 -118 0.5 1 medium 0
+		text "Additional info" -370 34 0.75 1 bright 0
+		text "Press '_x' over a setting to reset it to its default value." -420 59 0.5 1 medium 0
+		text _Next -131 202 0.75 1 active 0
+		text P_revious -238 202 0.25 1 inactive 0
+		text "_Back to Menu..." 147 202 0.75 1 active 0
+		text Display -245 -236 0.75 1 bright 0
+		text "Main zoom factor" -245 -211 0.5 1 medium 0
+		text 100 -38 -211 0.75 1 bright 0
+		text "View zoom factor" -245 -191 0.5 1 medium 0
+		text 100 -38 -191 0.75 1 bright 0
+		text "UI font size" -245 -171 0.5 1 medium 0
+		text 14 -31 -171 0.75 1 bright 0
+		text "Text alignment" -245 -151 0.5 1 medium 0
+		text justified -71 -151 0.75 1 bright 0
+		text "Screen mode" -245 -131 0.5 1 medium 0
+		text windowed -82 -131 0.75 1 bright 0
+		text "Block screen saver" -245 -111 0.25 1 dim 0
+		text off -37 -111 0.5 1 medium 0
+		text VSync -245 -91 0.5 1 medium 0
+		text on -33 -91 0.75 1 bright 0
+		text Graphics -245 -61 0.75 1 bright 0
+		text "Camera acceleration" -245 -36 0.25 1 dim 0
+		text off -37 -36 0.5 1 medium 0
+		text "Render motion blur" -245 -16 0.5 1 medium 0
+		text on -33 -16 0.75 1 bright 0
+		text "Draw background haze" -245 4 0.5 1 medium 0
+		text on -33 4 0.75 1 bright 0
+		text "Draw starfield" -245 24 0.5 1 medium 0
+		text on -33 24 0.75 1 bright 0
+		text "Fixed starfield zoom" -245 44 0.25 1 dim 0
+		text off -37 44 0.5 1 medium 0
+		text "Parallax background" -245 64 0.5 1 medium 0
+		text fast -43 64 0.75 1 bright 0
+		text "Animate main menu background" -245 84 0.5 1 medium 0
+		text on -33 84 0.75 1 bright 0
+		text "Show hyperspace flash" -245 104 0.25 1 dim 0
+		text off -37 104 0.5 1 medium 0
+		text "Extended jump effects" -245 124 0.25 1 dim 0
+		text off -37 124 0.5 1 medium 0
+		text "Cloaked ship outlines" -245 144 0.5 1 medium 0
+		text fancy -52 144 0.75 1 bright 0
+		text "Texture filtering" -245 164 0.5 1 medium 0
+		text linear -52 164 0.75 1 bright 0
+		text Performance 15 -236 0.75 1 bright 0
+		text "Show CPU / GPU load" 15 -211 0.25 1 dim 0
+		text off 223 -211 0.5 1 medium 0
+		text "Reduce large graphics" 15 -191 0.25 1 dim 0
+		text off 223 -191 0.5 1 medium 0
+		text "Ship outlines in shops" 15 -171 0.5 1 medium 0
+		text fancy 208 -171 0.75 1 bright 0
+		text "Ship outlines in HUD" 15 -151 0.5 1 medium 0
+		text fancy 208 -151 0.75 1 bright 0
+		text Map 15 -121 0.75 1 bright 0
+		text "Deadline blink by distance" 15 -96 0.5 1 medium 0
+		text on 227 -96 0.75 1 bright 0
+		text "Hide unexplored map regions" 15 -76 0.5 1 medium 0
+		text on 227 -76 0.75 1 bright 0
+		text "Show escort systems on map" 15 -56 0.5 1 medium 0
+		text on 227 -56 0.75 1 bright 0
+		text "Show stored outfits on map" 15 -36 0.5 1 medium 0
+		text on 227 -36 0.75 1 bright 0
+		text "Parenthesize trade profits" 15 -16 0.25 1 dim 0
+		text off 223 -16 0.5 1 medium 0
+		text Trading 15 14 0.75 1 bright 0
+		text "Sell outfits without outfitter" 15 39 0.5 1 medium 0
+		text on 227 39 0.75 1 bright 0
+		text "Confirm selling outfits" 15 59 0.5 1 medium 0
+		text on 227 59 0.75 1 bright 0
+		text "Confirm selling minables" 15 79 0.5 1 medium 0
+		text on 227 79 0.75 1 bright 0
+		text Gameplay 15 109 0.75 1 bright 0
+		text "Tribute confirmation" 15 134 0.5 1 medium 0
+		text "friendly only" 164 134 0.75 1 bright 0
+		area -400 48 130 1 medium
+		area 275.25 -214.5 10.5 235 "volume bar background"
+		area -250 -221.5 240 1 medium
+		area -250 -193 124 20 faint
+		area -250 -46.5 240 1 medium
+		area 10 -221.5 240 1 medium
+		area 10 -106.5 240 1 medium
+		area 10 28.5 240 1 medium
+		area 10 123.5 240 1 medium
+		button _Controls c 1 -328.5 -238 57 16 0
+		button _Settings s 1 -328 -198 56 16 1
+		button _Plugins p 1 -324 -158 48 16 0
+		button _Audio a 1 -319.5 -118 39 16 0
+		button _Next n 1 -131 202 32 16 0
+		button P_revious r 0 -238 202 56 16 0
+		button "_Back to Menu..." b 1 146.5 202 97 16 0
+		sprite _menu/g5 -44 -324 88 88 0
+		sprite _menu/forest2 -95 185 190 190 0
+		sprite _menu/oberon 110 150 60 60 0
+		sprite _menu/compass -160 -160 320 320 0
+		sprite _menu/title -150 -220 300 40 0
+		sprite "ui/settings four buttons" -445 -275 216 190 0
+		sprite "ui/settings audio bar" 255 -275 60 386 0
+		sprite "ui/settings keys box" -445 14 190 176 0
+		sprite "ui/settings base panel" -274 -275 546 510 0
+		sprite "ui/dialog cancel" -160 185 90 50 0
+		sprite "ui/wide button" -265 185 110 50 0
+		sprite "ui/audio none" 271 25 20 20 0
+		bar volume 0.125 280.5 -207 0 220

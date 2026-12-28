@@ -1,0 +1,214 @@
+opened
+	panel ShipInfoPanel
+		text "" -375 -278 0.75 1 active 0
+		text "Ship Info" -329 -313 0.75 1 bright 0
+		text "Player _Info" -455 -313 0.5 1 medium 0
+		text _Done 437 297 0.75 1 active 0
+		text _Missions... 322 297 0.75 1 active 0
+		text _Logbook... 223 297 0.75 1 active 0
+		text _Next 129 297 0.75 1 active 0
+		text _Previous 17 297 0.75 1 active 0
+		text _Rename -271 297 0.75 1 active 0
+		text ship: -490 -280 0.5 1 medium 1 ship chosen
+		text "Calico Doubt" -343 -280 0.75 1 bright 1 ship chosen
+		text model: -490 -260 0.5 1 medium 1 ship
+		text "Star Barge" -328 -260 0.75 1 bright 1 ship
+		text "cost (99%):" -490 -240 0.5 1 medium 1 ship
+		text 333,732 -308 -240 0.75 1 bright 1 ship
+		text "shields (charge):" -490 -210 0.5 1 medium 1 ship
+		text "600 (12/s)" -326 -210 0.75 1 bright 1 ship
+		text hull: -490 -190 0.5 1 medium 1 ship
+		text 1,000 -294 -190 0.75 1 bright 1 ship
+		text "mass with no cargo:" -490 -170 0.5 1 medium 1 ship
+		text "183 tons" -314 -170 0.75 1 bright 1 ship
+		text "cargo space:" -490 -150 0.5 1 medium 1 ship
+		text "50 tons" -309 -150 0.75 1 bright 1 ship
+		text "required crew / bunks:" -490 -130 0.5 1 medium 1 ship
+		text "1 / 3" -287 -130 0.75 1 bright 1 ship
+		text "fuel capacity:" -490 -110 0.5 1 medium 1 ship
+		text 300 -285 -110 0.75 1 bright 1 ship
+		text "movement (full - no cargo):" -490 -80 0.75 1 bright 1 ship
+		text "max speed:" -490 -60 0.5 1 medium 1 ship
+		text 369.4 -296 -60 0.75 1 bright 1 ship
+		text acceleration: -490 -40 0.5 1 medium 1 ship
+		text "209.27 - 266.45" -356 -40 0.75 1 bright 1 ship
+		text turning: -490 -20 0.5 1 medium 1 ship
+		text "74.16 - 94.42" -339 -20 0.75 1 bright 1 ship
+		text "outfit space free:" -490 10 0.5 1 medium 1 ship
+		text "27 / 130" -310 10 0.75 1 bright 1 ship
+		text "    weapon capacity:" -490 30 0.5 1 medium 1 ship
+		text "20 / 20" -307 30 0.75 1 bright 1 ship
+		text "    engine capacity:" -490 50 0.5 1 medium 1 ship
+		text "12 / 40" -304 50 0.75 1 bright 1 ship
+		text "gun ports free:" -490 70 0.5 1 medium 1 ship
+		text "0 / 0" -291 70 0.75 1 bright 1 ship
+		text "turret mounts free:" -490 90 0.5 1 medium 1 ship
+		text "1 / 1" -285 90 0.75 1 bright 1 ship
+		text energy -386 120 0.5 1 medium 1 ship
+		text heat -291 120 0.5 1 medium 1 ship
+		text idle: -490 140 0.5 1 medium 1 ship
+		text 114 -361 140 0.75 1 bright 1 ship
+		text 174 -283 140 0.75 1 bright 1 ship
+		text moving: -490 160 0.5 1 medium 1 ship
+		text -54 -362 160 0.75 1 bright 1 ship
+		text 90 -278 160 0.75 1 bright 1 ship
+		text firing: -490 180 0.5 1 medium 1 ship
+		text 0 -350 180 0.75 1 bright 1 ship
+		text 0 -270 180 0.75 1 bright 1 ship
+		text "charging shields:" -490 200 0.5 1 medium 1 ship
+		text -12 -359 200 0.75 1 bright 1 ship
+		text 0 -270 200 0.75 1 bright 1 ship
+		text capacity: -490 220 0.5 1 medium 1 ship
+		text 4,000 -377 220 0.75 1 bright 1 ship
+		text 845.46 -305 220 0.75 1 bright 1 ship
+		text Systems -240 -280 0.75 1 bright 2 ship
+		text Hyperdrive -240 -260 0.5 1 medium 3 ship
+		text 1 -17 -260 0.75 1 bright 3 ship
+		text "D14-RN Shield Generator" -240 -240 0.5 1 medium 4 ship
+		text 1 -17 -240 0.75 1 bright 4 ship
+		text Power -240 -210 0.75 1 bright 5 ship
+		text "nGVF-BB Fuel Cell" -240 -190 0.5 1 medium 6 ship
+		text 1 -17 -190 0.75 1 bright 6 ship
+		text "LP036a Battery Pack" -240 -170 0.5 1 medium 7 ship
+		text 1 -17 -170 0.75 1 bright 7 ship
+		text Engines -240 -140 0.75 1 bright 8 ship
+		text "X1700 Ion Thruster" -240 -120 0.5 1 medium 9 ship
+		text 1 -17 -120 0.75 1 bright 9 ship
+		text "X1200 Ion Steering" -240 -100 0.5 1 medium 10 ship
+		text 1 -17 -100 0.75 1 bright 10 ship
+		text [empty] 95 147 0.5 1 medium 11 ship
+		text Cargo 260 -280 0.75 1 bright 12 ship
+		text tons 459 -280 0.5 1 medium 12 ship
+		text Clothing 260 -260 0.5 1 medium 13 ship
+		text 1 483 -260 0.75 1 bright 13 ship
+		text Metal 260 -240 0.5 1 medium 14 ship
+		text 1 483 -240 0.75 1 bright 14 ship
+		text "Eye Charts" 260 -210 0.5 1 medium 16 ship
+		text 38 473 -210 0.75 1 bright 16 ship
+		text passengers: 260 260 0.5 1 medium 17 ship
+		text 3 481 260 0.75 1 bright 17 ship
+		area -490 -282 230 20 faint
+		button "" r 1 -375 -278 0 16 0
+		button "Ship Info" s 1 -328.5 -313 57 16 1
+		button "Player _Info" i 1 -454.5 -313 69 16 0
+		button _Done d 1 437 297 36 16 0
+		button _Missions... m 1 322 297 66 16 0
+		button _Logbook... l 1 222.5 297 65 16 0
+		button _Next n 1 129 297 32 16 0
+		button _Previous p 1 17 297 56 16 0
+		button _Rename r 1 -271 297 52 16 0
+		list ship -490 -282 230 20 1 1 4 0
+		sprite "ui/info panel" -510 -290 1020 570 0
+		sprite "ui/five info buttons" -510 280 1020 50 0
+		sprite "ui/ship tab" -510 -330 1020 40 0
+		sprite "ui/dialog cancel" -290 280 90 50 0
+		sprite "ship/star barge" -35 115 70 80 0 ship
+		sprite turret 95 145 150 20 1 ship
+		sprite front 95 145 150 20 0 ship
+down
+	panel ShipInfoPanel
+		text "" -375 -278 0.75 1 active 0
+		text "Ship Info" -329 -313 0.75 1 bright 0
+		text "Player _Info" -455 -313 0.5 1 medium 0
+		text _Done 437 297 0.75 1 active 0
+		text _Missions... 322 297 0.75 1 active 0
+		text _Logbook... 223 297 0.75 1 active 0
+		text _Next 129 297 0.75 1 active 0
+		text _Previous 17 297 0.75 1 active 0
+		text _Rename -271 297 0.75 1 active 0
+		text ship: -490 -280 0.5 1 medium 1
+		text "Calico Doubt" -343 -280 0.75 1 bright 1
+		text model: -490 -260 0.5 1 medium 1
+		text "Star Barge" -328 -260 0.75 1 bright 1
+		text "cost (99%):" -490 -240 0.5 1 medium 1
+		text 333,732 -308 -240 0.75 1 bright 1
+		text "shields (charge):" -490 -210 0.5 1 medium 1
+		text "600 (12/s)" -326 -210 0.75 1 bright 1
+		text hull: -490 -190 0.5 1 medium 1
+		text 1,000 -294 -190 0.75 1 bright 1
+		text "mass with no cargo:" -490 -170 0.5 1 medium 1
+		text "183 tons" -314 -170 0.75 1 bright 1
+		text "cargo space:" -490 -150 0.5 1 medium 1
+		text "50 tons" -309 -150 0.75 1 bright 1
+		text "required crew / bunks:" -490 -130 0.5 1 medium 1
+		text "1 / 3" -287 -130 0.75 1 bright 1
+		text "fuel capacity:" -490 -110 0.5 1 medium 1
+		text 300 -285 -110 0.75 1 bright 1
+		text "movement (full - no cargo):" -490 -80 0.75 1 bright 1
+		text "max speed:" -490 -60 0.5 1 medium 1
+		text 369.4 -296 -60 0.75 1 bright 1
+		text acceleration: -490 -40 0.5 1 medium 1
+		text "209.27 - 266.45" -356 -40 0.75 1 bright 1
+		text turning: -490 -20 0.5 1 medium 1
+		text "74.16 - 94.42" -339 -20 0.75 1 bright 1
+		text "outfit space free:" -490 10 0.5 1 medium 1
+		text "27 / 130" -310 10 0.75 1 bright 1
+		text "    weapon capacity:" -490 30 0.5 1 medium 1
+		text "20 / 20" -307 30 0.75 1 bright 1
+		text "    engine capacity:" -490 50 0.5 1 medium 1
+		text "12 / 40" -304 50 0.75 1 bright 1
+		text "gun ports free:" -490 70 0.5 1 medium 1
+		text "0 / 0" -291 70 0.75 1 bright 1
+		text "turret mounts free:" -490 90 0.5 1 medium 1
+		text "1 / 1" -285 90 0.75 1 bright 1
+		text energy -386 120 0.5 1 medium 1
+		text heat -291 120 0.5 1 medium 1
+		text idle: -490 140 0.5 1 medium 1
+		text 114 -361 140 0.75 1 bright 1
+		text 174 -283 140 0.75 1 bright 1
+		text moving: -490 160 0.5 1 medium 1
+		text -54 -362 160 0.75 1 bright 1
+		text 90 -278 160 0.75 1 bright 1
+		text firing: -490 180 0.5 1 medium 1
+		text 0 -350 180 0.75 1 bright 1
+		text 0 -270 180 0.75 1 bright 1
+		text "charging shields:" -490 200 0.5 1 medium 1
+		text -12 -359 200 0.75 1 bright 1
+		text 0 -270 200 0.75 1 bright 1
+		text capacity: -490 220 0.5 1 medium 1
+		text 4,000 -377 220 0.75 1 bright 1
+		text 845.46 -305 220 0.75 1 bright 1
+		text Systems -240 -280 0.75 1 bright 2 aboard
+		text Hyperdrive -240 -260 0.5 1 medium 3 aboard chosen
+		text 1 -17 -260 0.75 1 bright 3 aboard chosen
+		text "D14-RN Shield Generator" -240 -240 0.5 1 medium 4
+		text 1 -17 -240 0.75 1 bright 4
+		text Power -240 -210 0.75 1 bright 5
+		text "nGVF-BB Fuel Cell" -240 -190 0.5 1 medium 6
+		text 1 -17 -190 0.75 1 bright 6
+		text "LP036a Battery Pack" -240 -170 0.5 1 medium 7
+		text 1 -17 -170 0.75 1 bright 7
+		text Engines -240 -140 0.75 1 bright 8
+		text "X1700 Ion Thruster" -240 -120 0.5 1 medium 9
+		text 1 -17 -120 0.75 1 bright 9
+		text "X1200 Ion Steering" -240 -100 0.5 1 medium 10
+		text 1 -17 -100 0.75 1 bright 10
+		text [empty] 95 147 0.5 1 medium 11
+		text Cargo 260 -280 0.75 1 bright 12
+		text tons 459 -280 0.5 1 medium 12
+		text Clothing 260 -260 0.5 1 medium 13
+		text 1 483 -260 0.75 1 bright 13
+		text Metal 260 -240 0.5 1 medium 14
+		text 1 483 -240 0.75 1 bright 14
+		text "Eye Charts" 260 -210 0.5 1 medium 16
+		text 38 473 -210 0.75 1 bright 16
+		text passengers: 260 260 0.5 1 medium 17
+		text 3 481 260 0.75 1 bright 17
+		area -240 -262 230 20 faint
+		button "" r 1 -375 -278 0 16 0
+		button "Ship Info" s 1 -328.5 -313 57 16 1
+		button "Player _Info" i 1 -454.5 -313 69 16 0
+		button _Done d 1 437 297 36 16 0
+		button _Missions... m 1 322 297 66 16 0
+		button _Logbook... l 1 222.5 297 65 16 0
+		button _Next n 1 129 297 32 16 0
+		button _Previous p 1 17 297 56 16 0
+		button _Rename r 1 -271 297 52 16 0
+		list aboard -910 -550 1820 1100 1 1 11 0
+		sprite "ui/info panel" -510 -290 1020 570 0
+		sprite "ui/five info buttons" -510 280 1020 50 0
+		sprite "ui/ship tab" -510 -330 1020 40 0
+		sprite "ui/dialog cancel" -290 280 90 50 0
+		sprite "ship/star barge" -35 115 70 80 0
+		sprite turret 95 145 150 20 1
+		sprite front 95 145 150 20 0

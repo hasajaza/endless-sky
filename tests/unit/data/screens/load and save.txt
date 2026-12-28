@@ -1,0 +1,98 @@
+opened
+	panel LoadPanel
+		text "_New Pilot" -451 147 0.75 1 active 0
+		text _Delete -308 147 0.75 1 active 0
+		text "_Open Saves" -474 187 0.75 1 active 0
+		text "_Add Snapshot" -106 147 0.75 1 active 0
+		text __Remove 49 147 0.25 1 inactive 0
+		text "_Back to Menu" 256 147 0.75 1 active 0
+		text "_Load Game" 400 147 0.75 1 active 0
+		text pilot: 250 -43 0.5 1 medium 0
+		text "Rich Test" 315 -43 0.75 1 bright 0
+		text ship: 250 -23 0.5 1 medium 0
+		text "Calico Doubt" 315 -23 0.75 1 bright 0
+		text planet: 250 7 0.5 1 medium 0
+		text "New Boston" 315 7 0.75 1 bright 0
+		text system: 250 27 0.5 1 medium 0
+		text Rutilicus 315 27 0.75 1 bright 0
+		text credits: 250 57 0.5 1 medium 0
+		text 4.880M 315 57 0.75 1 bright 0
+		text date: 250 77 0.5 1 medium 0
+		text "Thu, 25 Nov 3013" 315 77 0.75 1 bright 0
+		text playtime: 250 97 0.5 1 medium 0
+		text 0s 315 97 0.75 1 bright 0
+		text "Other Test" -470 -157 0.5 1 "" 0
+		text "Rich Test" -470 -137 0.69999999 1 "" 0
+		text "Late Test" -470 -117 0.2 1 "" 0
+		text "Rich Test" -110 -157 0.69999999 1 "" 0
+		text "before the loan" -110 -137 0.5 1 "" 0
+		area -475 -139 230 20 ""
+		area -115 -158.95 230 19.9 ""
+		button "_New Pilot" n 1 -451 147 62 16 0
+		button _Delete d 1 -308 147 46 16 0
+		button "_Open Saves" o 1 -473.5 187 77 16 0
+		button "_Add Snapshot" a 1 -105.5 147 91 16 0
+		button __Remove R 0 49 147 52 16 0
+		button "_Back to Menu" b 1 256 147 88 16 0
+		button "_Load Game" l 1 400 147 70 16 0
+		list pilots -475 -159 230 280 0 0 0 0
+		list snapshots -115 -159 230 280 1 0 0 0
+		sprite _menu/g5 -44 -324 88 88 0
+		sprite _menu/forest2 -95 185 190 190 0
+		sprite _menu/oberon 110 150 60 60 0
+		sprite _menu/compass -160 -160 320 320 0
+		sprite _menu/title -150 -220 300 40 0
+		sprite "_menu/side panel" -490 -200 260 400 0
+		sprite "_menu/side panel" -130 -200 260 400 0
+		sprite "_menu/side panel" 230 -200 260 400 0
+		sprite "ui/wide button" -490 170 110 50 0
+		outline "ship/star barge" 316.25 -155 87.5 100
+down
+	panel LoadPanel
+		text "_New Pilot" -451 147 0.75 1 active 0
+		text _Delete -308 147 0.75 1 active 0
+		text "_Open Saves" -474 187 0.75 1 active 0
+		text "_Add Snapshot" -106 147 0.75 1 active 0
+		text __Remove 49 147 0.75 1 active 0
+		text "_Back to Menu" 256 147 0.75 1 active 0
+		text "_Load Game" 400 147 0.75 1 active 0
+		text pilot: 250 -43 0.5 1 medium 0
+		text "Rich Test" 315 -43 0.75 1 bright 0
+		text ship: 250 -23 0.5 1 medium 0
+		text "Calico Doubt" 315 -23 0.75 1 bright 0
+		text planet: 250 7 0.5 1 medium 0
+		text "New Boston" 315 7 0.75 1 bright 0
+		text system: 250 27 0.5 1 medium 0
+		text Rutilicus 315 27 0.75 1 bright 0
+		text credits: 250 57 0.5 1 medium 0
+		text 4.880M 315 57 0.75 1 bright 0
+		text date: 250 77 0.5 1 medium 0
+		text "Thu, 25 Nov 3013" 315 77 0.75 1 bright 0
+		text playtime: 250 97 0.5 1 medium 0
+		text 0s 315 97 0.75 1 bright 0
+		text "Other Test" -470 -157 0.5 1 "" 0
+		text "Rich Test" -470 -137 0.69999999 1 "" 0
+		text "Late Test" -470 -117 0.2 1 "" 0
+		text "Rich Test" -110 -157 0.5 1 "" 0
+		text "before the loan" -110 -137 0.69999999 1 "" 0
+		area -475 -139 230 20 ""
+		area -115 -138.95 230 19.9 ""
+		button "_New Pilot" n 1 -451 147 62 16 0
+		button _Delete d 1 -308 147 46 16 0
+		button "_Open Saves" o 1 -473.5 187 77 16 0
+		button "_Add Snapshot" a 1 -105.5 147 91 16 0
+		button __Remove R 1 49 147 52 16 0
+		button "_Back to Menu" b 1 256 147 88 16 0
+		button "_Load Game" l 1 400 147 70 16 0
+		list pilots -475 -159 230 280 0 0 0 0
+		list snapshots -115 -159 230 280 1 0 0 0
+		sprite _menu/g5 -44 -324 88 88 0
+		sprite _menu/forest2 -95 185 190 190 0
+		sprite _menu/oberon 110 150 60 60 0
+		sprite _menu/compass -160 -160 320 320 0
+		sprite _menu/title -150 -220 300 40 0
+		sprite "_menu/side panel" -490 -200 260 400 0
+		sprite "_menu/side panel" -130 -200 260 400 0
+		sprite "_menu/side panel" 230 -200 260 400 0
+		sprite "ui/wide button" -490 170 110 50 0
+		outline "ship/star barge" 316.25 -155 87.5 100

@@ -15,8 +15,6 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 
 #include "Interface.h"
 
-#include "accessibility/AccessCapture.h"
-
 #include "Angle.h"
 #include "DataNode.h"
 #include "text/DisplayText.h"
@@ -25,6 +23,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "text/FontSet.h"
 #include "GameData.h"
 #include "Information.h"
+#include "layer/Layer.h"
 #include "text/Layout.h"
 #include "shader/LineShader.h"
 #include "shader/OutlineShader.h"
@@ -125,7 +124,7 @@ void Interface::Load(const DataNode &node)
 			else if(key == "fill" || key == "line")
 			{
 				if(key == "line")
-					child.PrintTrace("\"line\" is deprecated, use \"fill\" instead:");
+					child.PrintTrace(R"("line" is deprecated, use "fill" instead:)");
 				elements.push_back(make_unique<FillElement>(child, anchor));
 			}
 			else
@@ -343,7 +342,6 @@ void Interface::Element::Draw(const Information &info, Panel *panel) const
 	// message explaining why the button is inactive.
 	if(panel)
 		Place(box, panel);
-	CaptureForAccessibility(box, info, state);
 
 	// Figure out how the element should be aligned within its bounding box.
 	Point nativeDimensions = NativeDimensions(info, state);
@@ -500,6 +498,7 @@ void Interface::ImageElement::Draw(const Rectangle &rect, const Information &inf
 	if(isOutline)
 	{
 		Color color = (isColored ? info.GetOutlineColor() : Color(1.f, 1.f));
+		Layer::Get().capture.Outline(sprite->Name(), rect);
 		OutlineShader::Draw(sprite, rect.Center(), rect.Dimensions(), color, unit, frame);
 	}
 	else
@@ -530,7 +529,16 @@ Interface::TextElement::TextElement(const DataNode &node, const Point &globalAnc
 	isDynamic = (key.ends_with("string") || key.ends_with("dynamic button"));
 	if(key.ends_with("button") || key.ends_with("dynamic button"))
 	{
-		buttonKey = node.Token(1).front();
+		const string &value = node.Token(1);
+		if(value.size() == 1)
+			buttonKey = value.front();
+		else
+		{
+			buttonCommand = Command(value);
+			if(!buttonCommand)
+				node.PrintTrace("\"" + value + "\" is not a recognized command. Button values should either be a "
+					"single character or the name of a valid command:");
+		}
 		if(node.Size() >= 3)
 			str = node.Token(2);
 	}
@@ -579,18 +587,12 @@ bool Interface::TextElement::ParseLine(const DataNode &node)
 // called if the element is visible and active.
 void Interface::TextElement::Place(const Rectangle &bounds, Panel *panel) const
 {
-	if(buttonKey && panel)
-		panel->AddZone(bounds, buttonKey);
-}
-
-
-
-void Interface::TextElement::CaptureForAccessibility(const Rectangle &bounds, const Information &info,
-	int state) const
-{
+	if(!panel)
+		return;
 	if(buttonKey)
-		AccessCapture::Button(GetString(info), buttonKey, state != Element::INACTIVE,
-			bounds.Left(), bounds.Top(), bounds.Width(), bounds.Height());
+		panel->AddZone(bounds, buttonKey);
+	else if(buttonCommand)
+		panel->AddZone(bounds, buttonCommand);
 }
 
 
@@ -663,6 +665,11 @@ void Interface::BasicTextElement::Draw(const Rectangle &rect, const Information 
 	if(!color[state])
 		return;
 
+	// Under the mouse a button lights up, but not that of the page that is open.
+	if(buttonKey)
+		Layer::Get().capture.Button(GetString(info), buttonKey, state != Element::INACTIVE, rect,
+			color[Element::HOVER] == color[Element::ACTIVE]);
+	const auto whole = Layer::Get().capture.Text(GetString(info), rect.TopLeft(), *color[state], true);
 	const auto layout = Layout(static_cast<int>(rect.Width()), truncate);
 	FontSet::Get(fontSize).Draw({GetString(info), layout}, rect.TopLeft(), *color[state]);
 }
@@ -729,6 +736,8 @@ Point Interface::WrappedTextElement::NativeDimensions(const Information &info, i
 // Draw this element in the given rectangle.
 void Interface::WrappedTextElement::Draw(const Rectangle &rect, const Information &info, int state) const
 {
+	if(buttonKey)
+		Layer::Get().capture.Button(GetString(info), buttonKey, state != Element::INACTIVE, rect);
 	// The text has already been wrapped in NativeDimensions called by Element::Draw.
 	text.Draw(rect.TopLeft(), *color[state]);
 }
@@ -789,6 +798,7 @@ void Interface::BarElement::Draw(const Rectangle &rect, const Information &info,
 {
 	// Get the current settings for this bar or ring.
 	double value = info.BarValue(name);
+	Layer::Get().capture.Bar(name, value, rect);
 	double segments = info.BarSegments(name);
 	if(segments <= 1.)
 		segments = 0.;
@@ -835,11 +845,11 @@ void Interface::BarElement::Draw(const Rectangle &rect, const Information &info,
 
 			// Rounded lines have a bit of padding, so account for that here.
 			float d = (to - from).Length() / 2.;
-			float twidth = d < width ? width * d / 2. : width;
-			from += unit * twidth;
-			to -= unit * twidth;
+			float tWidth = d < width ? width * d / 2. : width;
+			from += unit * tWidth;
+			to -= unit * tWidth;
 
-			LineShader::DrawGradient(from, to, twidth, nFromColor, nToColor);
+			LineShader::DrawGradient(from, to, tWidth, nFromColor, nToColor);
 		}
 	}
 }

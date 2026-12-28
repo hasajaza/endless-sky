@@ -1,0 +1,134 @@
+opened
+	panel PreferencesPanel
+		text _Controls -329 -238 0.5 1 medium 0
+		text _Settings -328 -198 0.5 1 medium 0
+		text _Plugins -324 -158 0.5 1 medium 0
+		text _Audio -320 -118 0.75 1 bright 0
+		text Music -149 -236 0.75 1 bright 0
+		text UI -137 -176 0.75 1 bright 0
+		text Anti-Missiles -172 -116 0.75 1 bright 0
+		text Weapons -160 -56 0.75 1 bright 0
+		text Engines -156 4 0.75 1 bright 0
+		text Afterburners -173 64 0.75 1 bright 0
+		text Hyperdrives -168 124 0.75 1 bright 0
+		text Explosions 95 -236 0.75 1 bright 0
+		text Scans 110 -176 0.75 1 bright 0
+		text Environment 89 -116 0.75 1 bright 0
+		text Alerts 109 -56 0.75 1 bright 0
+		text "_Back to Menu..." 147 202 0.75 1 active 0
+		area -222.5 -213.75 210 10.5 "volume bar background"
+		area -222.5 -153.75 210 10.5 "volume bar background"
+		area -222.5 -93.75 210 10.5 "volume bar background"
+		area -222.5 -33.75 210 10.5 "volume bar background"
+		area -222.5 27.25 210 10.5 "volume bar background"
+		area -222.5 87.25 210 10.5 "volume bar background"
+		area -222.5 147.25 210 10.5 "volume bar background"
+		area 12.5 -213.75 210 10.5 "volume bar background"
+		area 12.5 -153.75 210 10.5 "volume bar background"
+		area 12.5 -93.75 210 10.5 "volume bar background"
+		area 12.5 -33.75 210 10.5 "volume bar background"
+		area 275.25 -214.5 10.5 235 "volume bar background"
+		button _Controls c 1 -328.5 -238 57 16 0
+		button _Settings s 1 -328 -198 56 16 0
+		button _Plugins p 1 -324 -158 48 16 0
+		button _Audio a 1 -319.5 -118 39 16 1
+		button "_Back to Menu..." b 1 146.5 202 97 16 0
+		sprite _menu/g5 -44 -324 88 88 0
+		sprite _menu/forest2 -95 185 190 190 0
+		sprite _menu/oberon 110 150 60 60 0
+		sprite _menu/compass -160 -160 320 320 0
+		sprite _menu/title -150 -220 300 40 0
+		sprite "ui/settings four buttons" -445 -275 216 190 0
+		sprite "ui/settings audio bar" 255 -275 60 386 0
+		sprite "ui/settings base panel" -274 -275 546 510 0
+		sprite "ui/audio max" -248 -218 20 20 0
+		sprite "ui/audio max" -248 -158 20 20 0
+		sprite "ui/audio max" -248 -98 20 20 0
+		sprite "ui/audio max" -248 -38 20 20 0
+		sprite "ui/audio max" -248 22 20 20 0
+		sprite "ui/audio max" -248 82 20 20 0
+		sprite "ui/audio max" -248 142 20 20 0
+		sprite "ui/audio max" 228 -218 20 20 0
+		sprite "ui/audio max" 228 -158 20 20 0
+		sprite "ui/audio max" 228 -98 20 20 0
+		sprite "ui/audio max" 228 -38 20 20 0
+		sprite "ui/audio none" 271 25 20 20 0
+		bar "music volume" 1 -215 -208.5 195 0
+		bar "ui volume" 1 -215 -148.5 195 0
+		bar "anti-missile volume" 1 -215 -88.5 195 0
+		bar "weapon volume" 1 -215 -28.5 195 0
+		bar "engine volume" 1 -215 32.5 195 0
+		bar "afterburner volume" 1 -215 92.5 195 0
+		bar "jump volume" 1 -215 152.5 195 0
+		bar "explosion volume" 1 20 -208.5 195 0
+		bar "scan volume" 1 20 -148.5 195 0
+		bar "environment volume" 1 20 -88.5 195 0
+		bar "alert volume" 1 20 -28.5 195 0
+		bar volume 0.125 280.5 -207 0 220
+down
+	panel PreferencesPanel
+		text _Controls -329 -238 0.5 1 medium 0
+		text _Settings -328 -198 0.5 1 medium 0
+		text _Plugins -324 -158 0.5 1 medium 0
+		text _Audio -320 -118 0.75 1 bright 0
+		text Music -149 -236 0.75 1 bright 0
+		text UI -137 -176 0.75 1 bright 0
+		text Anti-Missiles -172 -116 0.75 1 bright 0
+		text Weapons -160 -56 0.75 1 bright 0
+		text Engines -156 4 0.75 1 bright 0
+		text Afterburners -173 64 0.75 1 bright 0
+		text Hyperdrives -168 124 0.75 1 bright 0
+		text Explosions 95 -236 0.75 1 bright 0
+		text Scans 110 -176 0.75 1 bright 0
+		text Environment 89 -116 0.75 1 bright 0
+		text Alerts 109 -56 0.75 1 bright 0
+		text "_Back to Menu..." 147 202 0.75 1 active 0
+		area -222.5 -213.75 210 10.5 "volume bar background"
+		area -222.5 -153.75 210 10.5 "volume bar background"
+		area -222.5 -93.75 210 10.5 "volume bar background"
+		area -222.5 -33.75 210 10.5 "volume bar background"
+		area -222.5 27.25 210 10.5 "volume bar background"
+		area -222.5 87.25 210 10.5 "volume bar background"
+		area -222.5 147.25 210 10.5 "volume bar background"
+		area 12.5 -213.75 210 10.5 "volume bar background"
+		area 12.5 -153.75 210 10.5 "volume bar background"
+		area 12.5 -93.75 210 10.5 "volume bar background"
+		area 12.5 -33.75 210 10.5 "volume bar background"
+		area 275.25 -214.5 10.5 235 "volume bar background"
+		button _Controls c 1 -328.5 -238 57 16 0
+		button _Settings s 1 -328 -198 56 16 0
+		button _Plugins p 1 -324 -158 48 16 0
+		button _Audio a 1 -319.5 -118 39 16 1
+		button "_Back to Menu..." b 1 146.5 202 97 16 0
+		sprite _menu/g5 -44 -324 88 88 0
+		sprite _menu/forest2 -95 185 190 190 0
+		sprite _menu/oberon 110 150 60 60 0
+		sprite _menu/compass -160 -160 320 320 0
+		sprite _menu/title -150 -220 300 40 0
+		sprite "ui/settings four buttons" -445 -275 216 190 0
+		sprite "ui/settings audio bar" 255 -275 60 386 0
+		sprite "ui/settings base panel" -274 -275 546 510 0
+		sprite "ui/audio max" -248 -218 20 20 0
+		sprite "ui/audio max" -248 -158 20 20 0
+		sprite "ui/audio max" -248 -98 20 20 0
+		sprite "ui/audio max" -248 -38 20 20 0
+		sprite "ui/audio max" -248 22 20 20 0
+		sprite "ui/audio max" -248 82 20 20 0
+		sprite "ui/audio max" -248 142 20 20 0
+		sprite "ui/audio max" 228 -218 20 20 0
+		sprite "ui/audio max" 228 -158 20 20 0
+		sprite "ui/audio max" 228 -98 20 20 0
+		sprite "ui/audio max" 228 -38 20 20 0
+		sprite "ui/audio none" 271 25 20 20 0
+		bar "music volume" 1 -215 -208.5 195 0
+		bar "ui volume" 1 -215 -148.5 195 0
+		bar "anti-missile volume" 1 -215 -88.5 195 0
+		bar "weapon volume" 1 -215 -28.5 195 0
+		bar "engine volume" 1 -215 32.5 195 0
+		bar "afterburner volume" 1 -215 92.5 195 0
+		bar "jump volume" 1 -215 152.5 195 0
+		bar "explosion volume" 1 20 -208.5 195 0
+		bar "scan volume" 1 20 -148.5 195 0
+		bar "environment volume" 1 20 -88.5 195 0
+		bar "alert volume" 1 20 -28.5 195 0
+		bar volume 0.125 280.5 -207 0 220

@@ -17,6 +17,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 
 #include "../Color.h"
 #include "../GameData.h"
+#include "../layer/Layer.h"
 #include "../Rectangle.h"
 #include "../Screen.h"
 #include "Shader.h"
@@ -98,6 +99,7 @@ void FillShader::Fill(const Point &center, const Point &size, const Color &color
 	if(!shader || !shader->Object())
 		throw runtime_error("FillShader: Draw() called before Init().");
 
+	Layer::Get().capture.Area(Rectangle(center, size), color);
 	glUseProgram(shader->Object());
 	if(OpenGL::HasVaoSupport())
 		glBindVertexArray(vao);

@@ -31,6 +31,9 @@ public:
 
 	void Draw() const;
 
+	// Whether one hit takes much of what this ship can stand.
+	static bool IsDangerous(const Projectile &projectile, const Ship &ship);
+
 
 private:
 	double rotation = 0.;

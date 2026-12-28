@@ -1,0 +1,1548 @@
+# Copyright (c) 2026 by aradix85
+#
+# Endless Sky is free software: you can redistribute it and/or modify it under the
+# terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# Endless Sky is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE. See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with
+# this program. If not, see <https://www.gnu.org/licenses/>.
+
+# Everything that the layer for the screen reader says in words of its own, but for the list of the keys, which stands in
+# keys.txt. A plugin can translate it: it gives the message with the same name another text, and an empty one is not said.
+#
+# What stands between < and > is filled in. The name of a command, as the screen for the controls has it, becomes its key.
+#
+# "screen: ", "list: ", "tile: ", "picture: ", "color: ", "bar: ", "button: ", "use: " and "formation: " stand before a name of the game: the class
+# of a screen, a list that it gives no title, a picture, a colour, a bar or a button in an interface, what a click does, how a fleet flies; "sign"
+# stands before the signs themselves. What has no name here is no screen, and only lies over one for the looks.
+
+
+
+interface "layer"
+	# How much one press of an arrow changes a bar; 1 is all of it.
+	value "bar step" .1
+	# After how many frames, 60 a second, something is news again; and how long attackers wait for each other.
+	value "news again" 300
+	value "next attack" 120
+	# Below which percentages the shields and the hull of the ship are said. Below 1 there is nothing left.
+	list "low gauges"
+		50
+		25
+		10
+		1
+	# The reputations that the legend of the map draws, of who is friendly and of who is hostile.
+	list "shades of reputation"
+		.1
+		100
+		10000
+	# From how much on an effect on a ship is told. With 1 of it ions take one unit of energy a frame.
+	value "least effect" 1
+
+
+
+# Behind the chosen pilot or start with which nobody can play: as every chosen row looks, but with a name of its own.
+color "locked" .1 .1 .1 0.
+
+# The same behind a chosen answer in a conversation that cannot be given.
+color "unavailable" .1 .1 .1 0.
+
+# Behind the ships of the player that are chosen as well, beside the one where the arrows are.
+color "also chosen" .1 .1 .1 0.
+
+# A ship of the player that is not where the player is, and a fighter or drone.
+color "elsewhere" .25 .25 .25 0.
+color "fighter" .5 .5 .5 0.
+color "fighter elsewhere" .25 .25 .25 0.
+
+# Behind a weapon that is being moved to another place on the ship.
+color "picked up" .25 .25 .25 0.
+
+# What the player boards for and has no room for.
+color "no room" .25 .25 .25 0.
+
+# In the corner of a chosen ship of the player that is parked.
+color "parked" .75 .75 .75 0.
+
+
+
+tip "Say where you are"
+	`Say the name of the screen and what is chosen on it.`
+	`In flight: say the system, what asks for you there, your route with the jumps that your fuel is enough for, and which ships get your orders if not all of them do.`
+
+tip "Say the previous value"
+	`Go back through the values, until the whole of what is chosen is said again. In flight that is your target, with where it is now, and there you can also ask for it at once.`
+
+tip "Say the next value"
+	`Go through the values of what is chosen, one by one, and then through what else the screen shows. When you choose something else, the same value of that is said.`
+	`In flight: go through the state of your target and of your ship: first the shields and the hull of both, and last where you are. After anything else you do it begins with the first again.`
+
+tip "Explain what was said"
+	`Say what the game explains of the thing or the value that was said last. It is silent where the game has no explanation.`
+
+tip "Repeat what was said"
+	`Say the last text again, and each further time the one before it. Whatever else you do ends this.`
+
+tip "Repeat what came after"
+	`Go forward again, after going back through what was said.`
+
+tip "Next thing around you"
+	`In flight: say the next thing of the same kind, the nearest first, with how far it is and in which direction. What comes meanwhile is added at the end.`
+
+tip "Previous thing around you"
+	`In flight: go back through the things of the same kind, to the nearest one.`
+
+tip "Next kind of things"
+	`In flight: go on to another kind of things around you: planets, exits, enemies, other ships, wrecks, asteroids, boxes, your own ships, and stars and worlds where nobody can land. A kind of which there is nothing is passed over.`
+
+tip "Previous kind of things"
+	`In flight: go back to the kind of things before this one.`
+
+tip "Go there"
+	`In flight: your ship goes to the thing that you went to last and does what fits there: it lands, jumps, attacks, boards, mines or picks up. A friend is hailed.`
+	`Of your own ships the one that you went to gets your orders from then on, alone; do it again, and the whole fleet does. With Shift, it comes to those that get them, or no longer belongs to them. One that lies there disabled is boarded instead, to get it going again.`
+	`With Shift on anything else, the ships that get your orders go there: they attack, mine, pick up, follow a friend or fly to a planet. Without a choice that is the whole fleet, your own ship as well.`
+
+tip "Chatter of other ships"
+	`Show what other ships say to nobody in particular. Without this it only goes to the message log. Whoever asks for your help, answers you or is attacked by you is always shown.`
+
+# Of the button "View" in the shops.
+tip "outfitter: v"
+	`Choose what the outfitter shows: what is for sale, in your cargo, in storage here or installed on the selected ships, and what costs more than you have.`
+
+tip "shipyard: v"
+	`Choose whether the shipyard shows ships that cost more than you have.`
+
+message "layer: paused"
+	text "Paused."
+
+message "layer: resumed"
+	text "Resumed."
+
+message "layer: fast forward on"
+	text "Fast forward on."
+
+message "layer: fast forward off"
+	text "Fast forward off."
+
+# What is around the ship. Each kind is said with how many there are.
+message "layer: planets"
+	text "Planets"
+
+message "layer: exits"
+	text "Exits"
+
+message "layer: enemies"
+	text "Enemies"
+
+message "layer: other ships"
+	text "Other ships"
+
+message "layer: wrecks"
+	text "Wrecks"
+
+message "layer: asteroids"
+	text "Asteroids"
+
+message "layer: boxes"
+	text "Boxes"
+
+message "layer: own ships"
+	text "Your ships"
+
+message "layer: bodies"
+	text "Stars and bare worlds"
+
+message "layer: star"
+	text "star"
+
+message "layer: planet"
+	text "planet"
+
+message "layer: moon"
+	text "moon"
+
+message "layer: station"
+	text "station"
+
+message "layer: asteroid"
+	text "asteroid"
+
+message "layer: box"
+	text "box"
+
+# They do not let the player land there.
+message "layer: refused"
+	text "landing refused"
+
+message "layer: leads to"
+	text "to <system>"
+
+message "layer: unknown system"
+	text "unexplored system"
+
+message "layer: next jump"
+	text "next jump"
+
+# A ship that a mission is about.
+message "layer: wanted"
+	text "mission target"
+
+message "layer: attacks"
+	text "attacks you"
+
+message "layer: enemy"
+	text "enemy"
+
+message "layer: disabled"
+	text "disabled"
+
+message "layer: yours"
+	text "yours"
+
+message "layer: target"
+	text "target"
+
+# How a ship of the player flies along: in the bay of another one, in another system, or in a formation.
+message "layer: aboard"
+	text "aboard <name>"
+
+message "layer: in system"
+	text "in <system>"
+
+message "layer: formation"
+	text "<name> formation"
+
+# What it does on orders of the player.
+message "order: hold position"
+	text "holding position"
+
+message "order: move"
+	text "flying where you sent it"
+
+message "order: follow"
+	text "following another ship"
+
+message "order: gather"
+	text "gathering around you"
+
+message "order: attack"
+	text "attacking"
+
+message "order: hold fire"
+	text "holding fire"
+
+message "order: mine"
+	text "mining"
+
+message "order: pick up"
+	text "picking up"
+
+message "order: scan"
+	text "scanning"
+
+message "layer: out of sight"
+	text "out of sight"
+
+message "layer: no target"
+	text "No target."
+
+# What is only seen in flight, and is said when it begins.
+message "layer: dead"
+	text "You have died. Main menu: <Show main menu>."
+
+message "layer: hit"
+	text "Hit, <gauge>."
+
+message "layer: stopped"
+	text "Stopped."
+
+message "layer: breaks"
+	text "The asteroid breaks."
+
+message "layer: is"
+	text "Your ship is <state>."
+
+message "layer: is no longer"
+	text "Your ship is no longer <state>."
+
+message "layer: attacker"
+	text "Attacked by <ship>."
+
+message "layer: attackers"
+	text "Attacked by <number> ships, the nearest <ship>."
+
+message "layer: missiles"
+	text "Missiles at you"
+
+message "layer: dangerous missiles"
+	text "Dangerous missiles at you"
+
+message "layer: nuclear missiles"
+	text "Nuclear missiles"
+
+message "layer: own disabled"
+	text "Your ship <name> is disabled."
+
+message "layer: ship disabled"
+	text "<name> is disabled."
+
+message "layer: ship destroyed"
+	text "<name> is destroyed."
+
+message "layer: hyperspace"
+	text "Entering hyperspace."
+
+message "layer: no fuel"
+	text "Not enough fuel for a hyperspace jump."
+
+# Ships of the fleet that keep it from jumping, and why.
+message "layer: kept"
+	text "<why>: <names>"
+
+message "layer: cannot jump"
+	text "cannot jump"
+
+message "layer: not ready"
+	text "not ready to jump"
+
+# What the sparks on a ship tell: what works on it, for a while.
+message "layer: burning"
+	text "burning"
+
+message "layer: corroding"
+	text "corroding"
+
+message "layer: discharging"
+	text "losing its shields"
+
+message "layer: disrupted"
+	text "disrupted"
+
+message "layer: ionized"
+	text "ionized"
+
+message "layer: leaking"
+	text "leaking fuel"
+
+message "layer: scrambled"
+	text "scrambled"
+
+message "layer: slowed"
+	text "slowed"
+
+message "layer: powerless"
+	text "out of energy"
+
+message "layer: cloaked"
+	text "cloaked"
+
+# What her ship does with a thing, where the game does not say it, and why it cannot be.
+message "layer: boards"
+	text "Boarding <name>."
+
+message "layer: lands"
+	text "Landing on <name>."
+
+message "layer: zoom"
+	text "Zoom <percent> percent."
+
+message "layer: orders to"
+	text "Orders to <names>."
+
+message "layer: orders to all"
+	text "Orders to the whole fleet."
+
+message "layer: needs setting"
+	text `For this "<setting>" has to be on, in the preferences under settings.`
+
+message "layer: no jump"
+	text "Your ship has not the fuel or the drive for that jump."
+
+message "layer: no weapon"
+	text "Your ship has no weapon for that."
+
+message "layer: no ammunition"
+	text "Your ship has no ammunition for that."
+
+message "layer: no energy"
+	text "Your ship has too little energy for that."
+
+message "layer: loading"
+	text "Your weapon is still loading."
+
+message "layer: no scanner"
+	text "You have no working asteroid scanner."
+
+message "layer: no ship scanner"
+	text "Your ship has no scanner for ships."
+
+message "layer: too far"
+	text "Your target is out of range."
+
+message "layer: no room"
+	text "There is no room for it in the hold."
+
+message "layer: not that one"
+	text "Your ship does not pick up what it threw out itself."
+
+# Where the ship is, what asks for the player there, and which way it goes. After these come the keys that are of use.
+message "layer: in space"
+	text "<system>, <government>"
+
+message "layer: mission"
+	text "Mission on <planets>"
+
+# Ships that a mission is about.
+message "layer: mission ships"
+	text "Mission target: <names>"
+
+message "layer: route"
+	text "Route to <end>, jumps: <number>, fuel for <reach>"
+
+# The places on the map: each kind with how many there are, and inside which system.
+message "layer: missions"
+	text "Missions"
+
+message "layer: route group"
+	text "Route"
+
+message "layer: systems"
+	text "Systems"
+
+message "layer: governments"
+	text "Governments"
+
+message "layer: jobs"
+	text "Where jobs lead"
+
+message "layer: inside"
+	text "<group> in <system>"
+
+# On the maps of the shops: where an article is, or where any shop is.
+message "layer: for sale"
+	text "For sale"
+
+message "layer: shipyards"
+	text "Shipyards"
+
+message "layer: outfitters"
+	text "Outfitters"
+
+message "layer: mined"
+	text "Where you mined it"
+
+message "layer: in storage"
+	text "In storage"
+
+message "layer: parked ships"
+	text "Parked"
+
+# On the job board: what is on offer, what the player has taken, first what comes only once in the game and then what comes
+# again and again, and where such a one has to stop on the way.
+message "layer: jobs on offer"
+	text "Jobs"
+
+message "layer: stories"
+	text "Stories"
+
+message "layer: your jobs"
+	text "Your jobs"
+
+message "layer: stops"
+	text "Stops"
+
+# In which order the jobs stand; that by their names is not worth a word.
+message "layer: by name"
+	text ""
+
+message "layer: from the end"
+	text "by name from the end"
+
+message "layer: best paid"
+	text "highest payment first"
+
+message "layer: worst paid"
+	text "lowest payment first"
+
+message "layer: nearest first"
+	text "nearest first"
+
+message "layer: farthest first"
+	text "farthest first"
+
+message "layer: along first"
+	text "those along with your missions or on your route first"
+
+message "layer: along last"
+	text "those along with your missions or on your route last"
+
+# Of a job: whether it lies along the route of the player, which missions of the player lead to the same system, and to
+# which it lies on the way; and what it takes along.
+message "layer: on your route"
+	text "on your route"
+
+message "layer: same system"
+	text "same system as <missions>"
+
+message "layer: on the way"
+	text "on the way to <missions>"
+
+message "layer: takes passengers"
+	text "passengers: <number>"
+
+message "layer: failed"
+	text "failed"
+
+message "layer: accepted"
+	text "Accepted: <name>."
+
+message "layer: several places"
+	text "<number> places, the nearest <place>"
+
+message "layer: nowhere"
+	text "nowhere you know"
+
+message "layer: refuses"
+	text "<planet> refuses landing"
+
+message "layer: sold in"
+	text "for sale in <system>"
+
+message "layer: plan nearest"
+	text "plan the route to the nearest place"
+
+message "layer: into"
+	text "its places, Right"
+
+message "layer: out"
+	text "back out, Left"
+
+# Which articles these maps list.
+message "layer: map of outfits"
+	text "Map of outfits"
+
+message "layer: outfits sold"
+	text "Outfits for sale in <system>"
+
+message "layer: outfits stored"
+	text "Outfits stored in <system>"
+
+message "layer: map of ships"
+	text "Map of ships"
+
+message "layer: ships sold"
+	text "Ships for sale in <system>"
+
+message "layer: ships parked"
+	text "Ships parked in <system>"
+
+message "layer: nothing there"
+	text "Nothing for sale and nothing of yours in <system>."
+
+message "layer: not in list"
+	text "Nothing found in this list."
+
+# Two articles beside each other: each value of the chosen one, and then that of the other.
+message "layer: compared"
+	text "Comparing with <name>."
+
+message "layer: not compared"
+	text "No longer comparing."
+
+message "layer: beside"
+	text "<value>. <name>: <other>"
+
+# The systems in another order.
+message "layer: highest first"
+	text "<group>, highest <value> first"
+
+message "layer: lowest first"
+	text "<group>, lowest <value> first"
+
+# The fleet in another order.
+message "layer: sorted"
+	text "Sorted by <value>, ascending."
+
+message "layer: sorted back"
+	text "Sorted by <value>, descending."
+
+# What is said of a place there.
+message "layer: you are here"
+	text "you are here"
+
+message "layer: one jump"
+	text "1 jump"
+
+message "layer: many jumps"
+	text "<number> jumps"
+
+message "layer: no route"
+	text "no known route"
+
+message "layer: no plan"
+	text "No route."
+
+message "layer: plan"
+	text "plan the route there"
+
+message "layer: nearest"
+	text "This is the nearest to it that you can reach and have not been to."
+
+message "layer: you are in"
+	text "You are in <system>"
+
+message "layer: fuel there"
+	text "fuel"
+
+message "layer: on route"
+	text "jump <number>"
+
+message "layer: unexplored"
+	text "unexplored"
+
+message "layer: fleet sent"
+	text "your ships are to fly here"
+
+# Of the fleet, that the player sends to a place on the map.
+message "layer: flies to"
+	text "Flying to <place>."
+
+message "layer: called back"
+	text "Your ships no longer fly there."
+
+message "layer: not sent"
+	text "Your ships were not sent anywhere from this map."
+
+# After looking for a name on the map, and after asking for one route past all missions.
+message "layer: not found"
+	text "Nothing found where you have been."
+
+message "layer: no way to"
+	text "No known route to: <names>."
+
+message "layer: no time for"
+	text "No time on this route for: <missions>."
+
+message "layer: offered"
+	text "a mission on offer"
+
+message "layer: jump drive"
+	text "jump drive"
+
+message "layer: missions there"
+	text "missions: <number>"
+
+message "layer: jobs there"
+	text "jobs: <number>"
+
+# What the map can be coloured by, and what it shows of the player. The legend of the game has these words, but for how
+# friendly and how hostile: that it only draws.
+message "layer: value"
+	text "<name>: <value>"
+
+message "layer: government"
+	text "government"
+
+message "layer: danger"
+	text "danger"
+
+message "layer: reputation"
+	text "reputation"
+
+message "layer: visited"
+	text "visited"
+
+message "layer: ships for sale"
+	text "ships for sale"
+
+message "layer: outfits for sale"
+	text "outfits for sale"
+
+message "layer: stars"
+	text "stars"
+
+message "layer: region"
+	text "region"
+
+message "layer: jobs here"
+	text "jobs"
+
+message "layer: ships there"
+	text "your ships"
+
+message "layer: parked there"
+	text "parked"
+
+message "layer: stored there"
+	text "stored outfits"
+
+message "layer: uninhabited"
+	text "uninhabited"
+
+message "layer: no danger"
+	text "none"
+
+message "layer: minimal danger"
+	text "minimal"
+
+message "layer: low danger"
+	text "low"
+
+message "layer: moderate danger"
+	text "moderate"
+
+message "layer: high danger"
+	text "high"
+
+message "layer: very hostile"
+	text "very hostile"
+
+message "layer: hostile"
+	text "hostile"
+
+message "layer: slightly hostile"
+	text "slightly hostile"
+
+message "layer: restricted"
+	text "restricted"
+
+message "layer: slightly friendly"
+	text "slightly friendly"
+
+message "layer: friendly"
+	text "friendly"
+
+message "layer: very friendly"
+	text "very friendly"
+
+message "layer: dominated"
+	text "dominated"
+
+# What the card of a planet draws.
+message "layer: no port"
+	text "no spaceport"
+
+message "layer: shipyard"
+	text "shipyard"
+
+message "layer: outfitter"
+	text "outfitter"
+
+message "layer: not visited"
+	text "not yet visited"
+
+message "layer: none visited"
+	text "none"
+
+message "layer: some visited"
+	text "some"
+
+message "layer: all visited"
+	text "all planets"
+
+message "layer: price"
+	text "<name> <value>"
+
+# How much more than where the player is.
+message "layer: more"
+	text "+<number>"
+
+message "layer: not for sale"
+	text "not for sale"
+
+message "layer: very low"
+	text "very low"
+
+message "layer: low"
+	text "low"
+
+message "layer: medium"
+	text "medium"
+
+message "layer: high"
+	text "high"
+
+message "layer: very high"
+	text "very high"
+
+# The words that stand over the stars.
+message "picture: label/arachi"
+	text "Arachi"
+
+message "picture: label/core"
+	text "The Core"
+
+message "picture: label/deep"
+	text "The Deep"
+
+message "picture: label/dirt belt"
+	text "The Dirt Belt"
+
+message "picture: label/earth"
+	text "Earth"
+
+message "picture: label/gegno"
+	text "Gegno Space"
+
+message "picture: label/graveyard"
+	text "The Graveyard"
+
+message "picture: label/hai"
+	text "Hai Space"
+
+message "picture: label/incipias"
+	text "Incipias Space"
+
+message "picture: label/kimek"
+	text "Kimek"
+
+message "picture: label/korath"
+	text "Korath Space"
+
+message "picture: label/north"
+	text "Far North"
+
+message "picture: label/outer limits"
+	text "Outer Limits"
+
+message "picture: label/paradise"
+	text "Paradise Planets"
+
+message "picture: label/rim"
+	text "The Rim"
+
+message "picture: label/saryds"
+	text "Saryds"
+
+message "picture: label/south"
+	text "The South"
+
+message "picture: label/successors"
+	text "Successors"
+
+message "picture: label/tangled shroud"
+	text "Tangled Shroud"
+
+message "picture: label/twilight"
+	text "The Twilight"
+
+message "picture: label/umbral"
+	text "Umbral Reach"
+
+message "picture: label/wanderers"
+	text "Wanderer Space"
+
+message "picture: label/waste"
+	text "Ember Waste"
+
+# Which attribute the systems there have, if it is another word than the name of the picture; not to be translated.
+message "region: earth"
+	text "near earth"
+
+message "region: saryds"
+	text "saryd"
+
+message "region: successors"
+	text "successor"
+
+message "region: umbral"
+	text "umbral reach"
+
+message "region: waste"
+	text "ember waste"
+
+# What a mission asks of the player there, if that is not its end, and how much time there is.
+message "layer: stop"
+	text "stop on <planet>"
+
+message "layer: fly through"
+	text "fly through"
+
+message "layer: marked"
+	text "marked"
+
+message "layer: days left"
+	text "days left: <number>"
+
+message "layer: to spare"
+	text "to spare: <number>"
+
+message "layer: too late"
+	text "too late"
+
+# What the colour of a pointer tells of a mission and of a job.
+message "layer: unfinished"
+	text "unfinished requirements"
+
+message "layer: no space"
+	text "too little space"
+
+# What the colour of the route tells of a jump.
+message "layer: beyond reach"
+	text "out of reach of your fuel"
+
+message "layer: own reach"
+	text "within reach of your own ship only"
+
+message "layer: next"
+	text "next: <system>"
+
+message "layer: mission on the way"
+	text "Mission on the way: <system>, jumps: <number>"
+
+message "layer: fuel here"
+	text "Fuel on <planets>"
+
+message "layer: land"
+	text "Land on <name>, <Land on planet / station>"
+
+message "layer: jumps to"
+	text "Jumping to <system>"
+
+message "layer: place"
+	text "<distance> <direction>"
+
+message "layer: here"
+	text "here"
+
+message "layer: north"
+	text "north"
+
+message "layer: north-east"
+	text "north-east"
+
+message "layer: east"
+	text "east"
+
+message "layer: south-east"
+	text "south-east"
+
+message "layer: south"
+	text "south"
+
+message "layer: south-west"
+	text "south-west"
+
+message "layer: west"
+	text "west"
+
+message "layer: north-west"
+	text "north-west"
+
+# What the display tells, by the name that its interface has for it: of the target, as far as the scanners of the player
+# reach, of the ship of the player, and of where they are.
+message "display: target name"
+	text "<value>"
+
+message "display: target type"
+	text "<value>"
+
+message "display: target government"
+	text "<value>"
+
+message "display: mission target"
+	text "<value>"
+
+message "display: target shields"
+	text "target shields <value>%"
+
+message "display: target hull"
+	text "target hull <value>%"
+
+message "display: target disabled hull"
+	text "target disabled at <value>%"
+
+message "display: target range"
+	text "target range <value>"
+
+message "display: target crew"
+	text "target crew <value>"
+
+message "display: target fuel"
+	text "target fuel <value>"
+
+message "display: target energy"
+	text "target energy <value>"
+
+message "display: target heat"
+	text "target heat <value>"
+
+message "display: target gun"
+	text "target gun range <value>"
+
+message "display: target turret"
+	text "target turret range <value>"
+
+message "display: target velocity"
+	text "target speed <value>"
+
+message "display: target acceleration"
+	text "target acceleration <value>"
+
+message "display: target turnrate"
+	text "target turning <value>"
+
+message "display: shields"
+	text "shields <value>%"
+
+message "display: hull"
+	text "hull <value>%"
+
+message "display: disabled hull"
+	text "disabled at <value>%"
+
+message "display: energy"
+	text "energy <value>%"
+
+message "display: heat"
+	text "heat <value>%"
+
+message "display: fuel"
+	text "fuel <value>%"
+
+message "display: navigation mode"
+	text "<value>"
+
+message "display: destination"
+	text "<value>"
+
+message "display: location"
+	text "<value>"
+
+message "display: date"
+	text "<value>"
+
+message "display: credits"
+	text "<value>"
+
+# Of a ship of the fleet that is the target the same is told as of the ship of the player.
+message "layer: of target"
+	text "target <gauge>"
+
+# What else there is to say of these.
+message "layer: overheated"
+	text "overheated"
+
+message "layer: jumps"
+	text "jumps left: <number>"
+
+# What is seen or known in flight and has no number on the display.
+message "layer: speed"
+	text "speed <value> of <most>"
+
+message "layer: facing"
+	text "facing <direction>"
+
+message "layer: cargo"
+	text "cargo <value> of <most> tons"
+
+message "layer: passengers"
+	text "passengers <value> of <most>"
+
+# How far the scan of the target has come, and that it is too far away to go on.
+message "layer: cargo scan"
+	text "cargo scan <value>%"
+
+message "layer: outfit scan"
+	text "outfit scan <value>%"
+
+message "layer: out of range"
+	text "out of range"
+
+message "layer: blind turrets"
+	text "turrets that cannot fire that way: <value> of <most>"
+
+message "layer: no weapon chosen"
+	text "No secondary weapon chosen."
+
+# Under which name the game explains each of these values; not to be translated.
+message "tip: display: target shields"
+	text "ship: shields:"
+
+message "tip: display: target hull"
+	text "ship: hull:"
+
+message "tip: display: target disabled hull"
+	text "ship: disabled at:"
+
+message "tip: display: target range"
+	text "range finder power:"
+
+message "tip: display: target fuel"
+	text "ship: fuel:"
+
+message "tip: display: target energy"
+	text "ship: table: capacity:"
+
+message "tip: display: target heat"
+	text "ship: table: capacity:"
+
+message "tip: display: target acceleration"
+	text "ship: acceleration:"
+
+message "tip: display: target turnrate"
+	text "ship: turning:"
+
+message "tip: layer: cargo scan"
+	text "cargo scan power:"
+
+message "tip: layer: outfit scan"
+	text "outfit scan power:"
+
+message "tip: display: shields"
+	text "ship: shields:"
+
+message "tip: display: hull"
+	text "ship: hull:"
+
+message "tip: display: disabled hull"
+	text "ship: disabled at:"
+
+message "tip: display: energy"
+	text "ship: table: capacity:"
+
+message "tip: display: heat"
+	text "ship: table: capacity:"
+
+message "tip: display: fuel"
+	text "ship: fuel:"
+
+message "tip: layer: speed"
+	text "ship: max speed:"
+
+message "tip: layer: cargo"
+	text "cargo:"
+
+message "tip: layer: passengers"
+	text "bunks:"
+
+# What each formation of a fleet looks like.
+message "formation: Atomic"
+	text "Groups in front of you and on both sides."
+
+message "formation: Circle"
+	text "A circle around you."
+
+message "formation: Delta (tailing)"
+	text "A triangle behind you."
+
+message "formation: Diamond"
+	text "A diamond around you."
+
+message "formation: Echelon (left)"
+	text "A diagonal line behind you to the left."
+
+message "formation: Echelon (right)"
+	text "A diagonal line behind you to the right."
+
+message "formation: Hexagon"
+	text "A six-sided ring around you."
+
+message "formation: Line (sides)"
+	text "A line to your left and right."
+
+message "formation: Line (trailing)"
+	text "A line behind you."
+
+message "formation: Nabla (trailing)"
+	text "A triangle with you at the front and its point behind."
+
+message "formation: Square"
+	text "A square around you."
+
+message "formation: Vic"
+	text "A V, two legs angled back behind you."
+
+message "formation: X"
+	text "An X that turns with you."
+
+message "formation: X stable"
+	text "An X or a plus that does not turn with you."
+
+message "layer: controls"
+	text `The controls profile "<controls>" leaves out part of what reads the game to you: in the preferences, under controls, set it yourself or select "Default: Screen reader (WASD)".`
+
+# What is there in flight is said in another way than what stands on a screen.
+message "screen: MainPanel"
+	text ""
+
+message "screen: MenuPanel"
+	text "Main menu"
+
+message "screen: LoadPanel"
+	text "Manage pilots"
+
+message "screen: StartConditionsPanel"
+	text "New pilot"
+
+message "screen: PreferencesPanel"
+	text "Preferences"
+
+message "screen: GamerulesPanel"
+	text "Game rules"
+
+# Where the player landed; the game knows more of these, <system> and <date> among them.
+message "screen: PlanetPanel"
+	text "<current planet>"
+
+message "screen: TradingPanel"
+	text "Trading"
+
+message "screen: BankPanel"
+	text "Bank"
+
+message "screen: HiringPanel"
+	text "Hire crew"
+
+message "screen: SpaceportPanel"
+	text "Spaceport"
+
+message "screen: ShipyardPanel"
+	text "Shipyard"
+
+message "screen: OutfitterPanel"
+	text "Outfitter"
+
+# The page that is open says its name.
+message "screen: PlayerInfoPanel"
+	text ""
+
+message "screen: ShipInfoPanel"
+	text ""
+
+message "screen: LogbookPanel"
+	text "Logbook"
+
+message "screen: MessageLogPanel"
+	text "Message log"
+
+message "screen: BoardingPanel"
+	text "Boarding"
+
+message "screen: ConversationPanel"
+	text "Conversation"
+
+message "screen: HailPanel"
+	text "Hail"
+
+message "screen: MissionPanel"
+	text "Missions"
+
+message "screen: MapDetailPanel"
+	text "Star map"
+
+# What these list is said as their name.
+message "screen: MapShipyardPanel"
+	text ""
+
+message "screen: MapOutfitterPanel"
+	text ""
+
+# What stands over the list is its name; and that of the others is what they say or ask.
+message "screen: ListDialogPanel"
+	text ""
+
+message "screen: DialogPanel"
+	text ""
+
+message "screen: ShipNameDialogPanel"
+	text ""
+
+message "screen: OptionalInputDialogPanel"
+	text ""
+
+# After a key that changes nothing on the screen.
+message "layer: nothing"
+	text "Nothing changes here."
+
+# In a list, in place of the chosen row.
+message "layer: none"
+	text "nothing chosen"
+
+message "list: pilots"
+	text "Pilots"
+
+message "list: snapshots"
+	text "Saved games"
+
+message "list: fleet"
+	text "Your ships"
+
+message "list: articles"
+	text "Articles"
+
+message "list: ships"
+	text "Your ships"
+
+# Behind the chosen one of a list whose rows are tiles.
+message "tile: ui/shipyard selected"
+	text "chosen"
+
+message "tile: ui/outfitter selected"
+	text "chosen"
+
+message "tile: ui/icon selected"
+	text "chosen"
+
+# Of the own ships more than one can be chosen, and only the last has its name there: "3 chosen", "2 parked".
+message "layer: several"
+	text "<number> <state>"
+
+# Of a button in a shop: which of the chosen ships light up for it.
+message "layer: works on"
+	text "For <names>."
+
+# At a ship of the player in a shop. The game explains why.
+message "picture: ui/error"
+	text "cannot fly"
+
+message "picture: ui/warning"
+	text "warning"
+
+message "picture: ui/lock"
+	text "locked"
+
+message "color: parked"
+	text "parked"
+
+message "color: picked up"
+	text "picked up"
+
+# Of a weapon a line shows what it is and where it stands on the ship.
+message "picture: gun"
+	text "gun <number>"
+
+message "picture: turret"
+	text "turret <number>"
+
+message "picture: front"
+	text "front"
+
+message "picture: rear"
+	text "rear"
+
+message "picture: left"
+	text "left"
+
+message "picture: right"
+	text "right"
+
+# Of what can be taken from a ship that was boarded.
+message "picture: ui/installed"
+	text "installed"
+
+message "picture: ui/in cargo"
+	text "in cargo"
+
+message "color: no room"
+	text "no room"
+
+message "color: flagship"
+	text "flagship"
+
+message "color: disabled"
+	text "disabled"
+
+message "color: dead"
+	text "destroyed"
+
+message "color: elsewhere"
+	text "not here"
+
+message "color: fighter"
+	text "fighter"
+
+message "color: fighter elsewhere"
+	text "fighter"
+
+# Which row it is, where the game tells: "2 of 4".
+message "layer: position"
+	text "<number> of <count>"
+
+# The one beside the list that the player is in.
+message "layer: other list"
+	text "another list: <list>"
+
+# Where something is typed, if the game has no name for it; and what stands there as long as that is nothing.
+message "layer: field"
+	text "Field:"
+
+message "layer: empty"
+	text "empty"
+
+# A sign that was typed or taken away, where a screen reader does not say what it is.
+message "layer: capital"
+	text "capital <letter>"
+
+message "layer: space"
+	text "space"
+
+# What Enter does with the chosen row, or on a screen without a list.
+message "layer: enter"
+	text "<use>, Enter"
+
+# What a click does there, as the game draws it. Everything else between such brackets is a text as any other, such as
+# the name of a ship.
+message "use: [buy]"
+	text "buy"
+
+message "use: [sell]"
+	text "sell"
+
+message "use: [pay extra]"
+	text "pay extra"
+
+message "use: [apply]"
+	text "apply"
+
+message "use: [done]"
+	text "done"
+
+message "use: [ok]"
+	text "ok"
+
+# A button that has only a sign.
+message "button: Order"
+	text "order the systems by this value"
+
+message "button: Order Jobs"
+	text "order the jobs by this value"
+
+message "button: Last (V)"
+	text "choose which jobs come last"
+
+message "button: All Missions (W)"
+	text "route past all missions"
+
+message "button: Send Fleet"
+	text "send your ships there"
+
+message "button: Only Here (V)"
+	text "show only what the chosen system has"
+
+message "button: +"
+	text "zoom in"
+
+message "button: -"
+	text "zoom out"
+
+# The button that leads from trading or the bank to the planet, where the game has a picture to click on.
+message "layer: back"
+	text "Back"
+
+message "layer: unavailable"
+	text "unavailable"
+
+message "layer: chosen"
+	text "chosen"
+
+# A button that wants a capital.
+message "layer: shift"
+	text "Shift <key>"
+
+message "layer: bar"
+	text "<name>, <percent> percent"
+
+# Behind a command that gets another key.
+message "layer: waiting"
+	text "waiting for the new one"
+
+message "bar: volume"
+	text "Master volume"
+
+# A ship of which only the outline is drawn.
+message "layer: picture"
+	text "picture: <shown>"
+
+message "picture: ui/checked"
+	text "on"
+
+message "picture: ui/unchecked"
+	text "off"
+
+message "picture: ui/radio selected"
+	text "in use"
+
+# Of a job: the game only draws it in red.
+message "color: illegal job: unselected"
+	text "illegal"
+
+message "color: warning conflict"
+	text "used more than once"
+
+message "color: locked"
+	text "locked"
+
+message "color: unavailable"
+	text "unavailable"
+
+# These a screen reader leaves out when they stand alone. The game writes the first for what the player does not know yet.
+message "sign???"
+	text "unknown"
+
+message "sign["
+	text "left bracket"
+
+message "sign]"
+	text "right bracket"
+
+message "sign;"
+	text "semicolon"
+
+message "sign,"
+	text "comma"
+
+message "sign."
+	text "period"
+
+message "sign'"
+	text "apostrophe"
+
+message "sign-"
+	text "dash"
+
+message "sign+"
+	text "plus"
+
+message "sign`"
+	text "backquote"
+
+message "sign\"
+	text "backslash"
+
+message "sign!"
+	text "exclamation mark"
+
+message "sign?"
+	text "question mark"
+
+message `sign"`
+	text "quote"
+
+message "sign:"
+	text "colon"
+
+message "sign_"
+	text "underscore"
+
+message "sign("
+	text "left parenthesis"
+
+message "sign)"
+	text "right parenthesis"
+
+message "sign{"
+	text "left brace"
+
+message "sign}"
+	text "right brace"
+
+message "sign|"
+	text "bar"
+
+message "sign~"
+	text "tilde"

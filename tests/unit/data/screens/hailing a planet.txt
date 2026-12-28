@@ -1,0 +1,22 @@
+opened
+	panel HailPanel
+		text `Republic planet "New Boston":` -50 -73 0.75 1 bright 0
+		text _Done 232 107 0.75 1 active 0
+		text "_Pay Landing Fee" 79 107 0.25 1 inactive 0
+		text "Demand _Tribute" -72 107 0.75 1 active 0
+		text "You are cleared to land, Calico Doubt." -50 -50 0.5 1 medium 0
+		button _Done d 1 232 107 36 16 0
+		button "_Pay Landing Fee" p 0 79 107 102 16 0
+		button "Demand _Tribute" t 1 -72 107 104 16 0
+		sprite "ui/hail panel" -300 -140 600 280 0
+down
+	panel HailPanel
+		text `Republic planet "New Boston":` -50 -73 0.75 1 bright 0
+		text _Done 232 107 0.75 1 active 0
+		text "_Pay Landing Fee" 79 107 0.25 1 inactive 0
+		text "Demand _Tribute" -72 107 0.75 1 active 0
+		text "You are cleared to land, Calico Doubt." -50 -50 0.5 1 medium 0
+		button _Done d 1 232 107 36 16 0
+		button "_Pay Landing Fee" p 0 79 107 102 16 0
+		button "Demand _Tribute" t 1 -72 107 104 16 0
+		sprite "ui/hail panel" -300 -140 600 280 0

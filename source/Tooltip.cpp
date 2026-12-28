@@ -17,6 +17,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 
 #include "shader/FillShader.h"
 #include "text/FontSet.h"
+#include "layer/Layer.h"
 #include "Point.h"
 #include "Preferences.h"
 #include "Screen.h"
@@ -196,7 +197,8 @@ void Tooltip::ResetCount()
 
 bool Tooltip::ShouldDraw() const
 {
-	return hoverCount >= activationHover;
+	// Who asks for it with a key does not wait.
+	return Layer::Get().pointer.At() || hoverCount >= activationHover;
 }
 
 
@@ -264,6 +266,7 @@ void Tooltip::Draw(bool forceDraw) const
 	Point boxSize = textSize + Point(20., 20.);
 	Rectangle box = PositionBox(zone, boxSize, direction, corner);
 
+	const auto whole = Layer::Get().capture.Explanation(text.OriginalText());
 	FillShader::Fill(box, *backColor);
 	text.Draw(box.TopLeft() + Point(10., 10.), *fontColor);
 }

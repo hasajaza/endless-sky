@@ -1582,6 +1582,7 @@ Files:
  images/ship/builder?satellite*
  images/ship/ember?waste?node/*
  images/ship/void?sprite/*
+ images/ship/void?sprite?colorful/*
  images/ship/ararebo*
  images/ship/chigiriki*
  images/ship/kaiken*
@@ -2045,6 +2046,18 @@ Files:
  images/effect/uv?excimer?laser?glare*
  images/effect/flotsam?integral?wood*
  images/effect/flotsam?voidfish*
+ images/effect/lights/amber*
+ images/effect/lights/blue*
+ images/effect/lights/cyan*
+ images/effect/lights/green*
+ images/effect/lights/indigo*
+ images/effect/lights/magenta*
+ images/effect/lights/orange*
+ images/effect/lights/pink*
+ images/effect/lights/purple*
+ images/effect/lights/red*
+ images/effect/lights/white*
+ images/effect/lights/yellow*
  images/hardpoint/ureb?turret*
  images/icon/nettle*
  images/icon/orchid*
@@ -2215,6 +2228,8 @@ Comment: Derived from works by NASA and Michael Zahniser.
 
 Files:
  images/star/smoke?ring*
+ images/map/small-neutron-star*
+ images/map/magnetar-star*
 Copyright: Azure
 License: CC-BY-SA-4.0
 Comment: Derived from works by RisingLeaf.
@@ -2232,13 +2247,6 @@ Files:
 Copyright: Azure
 License: CC-BY-SA-4.0
 Comment: Derived from works by the National Nuclear Security Administration.
-
-Files:
- images/map/small-neutron-star*
- images/map/magnetar-star*
-Copyright: Azure
-License: CC-BY-SA-4.0
-Comment: Derived from works by RisingLeaf.
 
 Files:
  images/map/coal-black-hole-star*
@@ -3510,6 +3518,7 @@ Files:
  images/outfit/collar*
  images/outfit/mug*
  images/outfit/skadetear*
+ images/ui/lock*
 Copyright: Anarchist2
 License: CC-BY-SA-4.0
 
@@ -4103,6 +4112,16 @@ Files:
 Copyright: Martin Cigler
 License: CC-BY-SA-3.0
 Comment: Taken from https://commons.wikimedia.org/wiki/File:Mug_close_to_the_Kulusuk_airport_-_panoramio.jpg
+
+Files:
+ nvda/*
+Copyright: 2006-2023 NV Access Limited, Leonard de Ruijter
+License: LGPL-2.1
+ The text of this license is in nvda/license.txt.
+Comment:
+ The controller client of the screen reader NVDA, unchanged: the one for x64 out of
+ https://download.nvaccess.org/releases/2026.3.3/nvda_2026.3.3_controllerClient.zip
+ Its source is at https://github.com/nvaccess/nvda, tag release-2026.3.3.
 
 License: GPL-3+
  This program is free software: you can redistribute it and/or modify

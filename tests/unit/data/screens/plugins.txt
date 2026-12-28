@@ -1,0 +1,182 @@
+opened
+	panel PreferencesPanel
+		text _Controls -329 -238 0.5 1 medium 0
+		text _Settings -328 -198 0.5 1 medium 0
+		text _Plugins -324 -158 0.75 1 bright 0
+		text _Audio -320 -118 0.5 1 medium 0
+		text "_Open Plugins" -238 202 0.75 1 active 0
+		text "Installed Plugins:" -225 -236 0.75 1 bright 0
+		text "_Back to Menu..." 147 202 0.75 1 active 0
+		text "Trial plugin 01" -230 -214 0.75 1 bright 0
+		text "Trial plugin 02" -230 -194 0.5 1 medium 0
+		text "Trial plugin 03" -230 -174 0.5 1 medium 0
+		text "Trial plugin 04" -230 -154 0.5 1 medium 0
+		text "Trial plugin 05" -230 -134 0.5 1 medium 0
+		text "Trial plugin 06" -230 -114 0.5 1 medium 0
+		text "Trial plugin 07" -230 -94 0.5 1 medium 0
+		text "Trial plugin 08" -230 -74 0.5 1 medium 0
+		text "Trial plugin 09" -230 -54 0.5 1 medium 0
+		text "Trial plugin 10" -230 -34 0.5 1 medium 0
+		text "Trial plugin 11" -230 -14 0.5 1 medium 0
+		text "Trial plugin 12" -230 6 0.5 1 medium 0
+		text "Trial plugin 13" -230 26 0.5 1 medium 0
+		text "Trial plugin 14" -230 46 0.5 1 medium 0
+		text "Trial plugin 15" -230 66 0.5 1 medium 0
+		text "Trial plugin 16" -230 86 0.5 1 medium 0
+		text "Trial plugin 17" -230 106 0.5 1 medium 0
+		text "Trial plugin 18" -230 126 0.5 1 medium 0
+		text "Trial plugin 19" -230 146 0.5 1 medium 0
+		text "Trial plugin 20" -230 166 0.5 1 medium 0
+		text "Trial plugin 21" -230 186 0.5 0 medium 0
+		text "Trial plugin 22" -230 206 0.5 0 medium 0
+		text "Trial plugin 23" -230 226 0.5 0 medium 0
+		text "Trial plugin 24" -230 246 0.5 0 medium 0
+		text "Trial plugin 25" -230 266 0.5 0 medium 0
+		text "Trial plugin 26" -230 286 0.5 0 medium 0
+		text "Trial plugin 27" -230 306 0.5 0 medium 0
+		text "Trial plugin 28" -230 326 0.5 0 medium 0
+		text "Trial plugin 29" -230 346 0.5 0 medium 0
+		text "Trial plugin 30" -230 366 0.5 0 medium 0
+		text "Version: 1.2 A plugin that does nothing, to have one on the screen. " 10 -234 0.5 1 medium 0
+		area -230 -222 220 1 medium
+		area 275.25 -214.5 10.5 235 "volume bar background"
+		area -230 -216 220 20 faint
+		button _Controls c 1 -328.5 -238 57 16 0
+		button _Settings s 1 -328 -198 56 16 0
+		button _Plugins p 1 -324 -158 48 16 1
+		button _Audio a 1 -319.5 -118 39 16 0
+		button "_Open Plugins" o 1 -238 202 86 16 0
+		button "_Back to Menu..." b 1 146.5 202 97 16 0
+		sprite _menu/g5 -44 -324 88 88 0
+		sprite _menu/forest2 -95 185 190 190 0
+		sprite _menu/oberon 110 150 60 60 0
+		sprite _menu/compass -160 -160 320 320 0
+		sprite _menu/title -150 -220 300 40 0
+		sprite "ui/settings four buttons" -445 -275 216 190 0
+		sprite "ui/settings audio bar" 255 -275 60 386 0
+		sprite "ui/settings base panel" -274 -275 546 510 0
+		sprite "ui/very wide button" -274 185 160 50 0
+		sprite "ui/audio none" 271 25 20 20 0
+		sprite ui/checked -250 -216 20 20 0
+		sprite ui/checked -250 -196 20 20 0
+		sprite ui/checked -250 -176 20 20 0
+		sprite ui/checked -250 -156 20 20 0
+		sprite ui/checked -250 -136 20 20 0
+		sprite ui/checked -250 -116 20 20 0
+		sprite ui/checked -250 -96 20 20 0
+		sprite ui/checked -250 -76 20 20 0
+		sprite ui/checked -250 -56 20 20 0
+		sprite ui/checked -250 -36 20 20 0
+		sprite ui/checked -250 -16 20 20 0
+		sprite ui/checked -250 4 20 20 0
+		sprite ui/checked -250 24 20 20 0
+		sprite ui/checked -250 44 20 20 0
+		sprite ui/checked -250 64 20 20 0
+		sprite ui/checked -250 84 20 20 0
+		sprite ui/checked -250 104 20 20 0
+		sprite ui/checked -250 124 20 20 0
+		sprite ui/checked -250 144 20 20 0
+		sprite ui/checked -250 164 20 20 0
+		sprite ui/checked -250 184 20 20 0
+		sprite ui/checked -250 204 20 20 0
+		sprite ui/checked -250 224 20 20 0
+		sprite ui/checked -250 244 20 20 0
+		sprite ui/checked -250 264 20 20 0
+		sprite ui/checked -250 284 20 20 0
+		sprite ui/checked -250 304 20 20 0
+		sprite ui/checked -250 324 20 20 0
+		sprite ui/checked -250 344 20 20 0
+		sprite ui/checked -250 364 20 20 0
+		sprite "Trial plugin 01" 130 -244 0 0 0
+		bar volume 0.125 280.5 -207 0 220
+down
+	panel PreferencesPanel
+		text _Controls -329 -238 0.5 1 medium 0
+		text _Settings -328 -198 0.5 1 medium 0
+		text _Plugins -324 -158 0.75 1 bright 0
+		text _Audio -320 -118 0.5 1 medium 0
+		text "_Open Plugins" -238 202 0.75 1 active 0
+		text "Installed Plugins:" -225 -236 0.75 1 bright 0
+		text "_Back to Menu..." 147 202 0.75 1 active 0
+		text "Trial plugin 01" -230 -214 0.5 1 medium 0
+		text "Trial plugin 02" -230 -194 0.75 1 bright 0
+		text "Trial plugin 03" -230 -174 0.5 1 medium 0
+		text "Trial plugin 04" -230 -154 0.5 1 medium 0
+		text "Trial plugin 05" -230 -134 0.5 1 medium 0
+		text "Trial plugin 06" -230 -114 0.5 1 medium 0
+		text "Trial plugin 07" -230 -94 0.5 1 medium 0
+		text "Trial plugin 08" -230 -74 0.5 1 medium 0
+		text "Trial plugin 09" -230 -54 0.5 1 medium 0
+		text "Trial plugin 10" -230 -34 0.5 1 medium 0
+		text "Trial plugin 11" -230 -14 0.5 1 medium 0
+		text "Trial plugin 12" -230 6 0.5 1 medium 0
+		text "Trial plugin 13" -230 26 0.5 1 medium 0
+		text "Trial plugin 14" -230 46 0.5 1 medium 0
+		text "Trial plugin 15" -230 66 0.5 1 medium 0
+		text "Trial plugin 16" -230 86 0.5 1 medium 0
+		text "Trial plugin 17" -230 106 0.5 1 medium 0
+		text "Trial plugin 18" -230 126 0.5 1 medium 0
+		text "Trial plugin 19" -230 146 0.5 1 medium 0
+		text "Trial plugin 20" -230 166 0.5 1 medium 0
+		text "Trial plugin 21" -230 186 0.5 0 medium 0
+		text "Trial plugin 22" -230 206 0.5 0 medium 0
+		text "Trial plugin 23" -230 226 0.5 0 medium 0
+		text "Trial plugin 24" -230 246 0.5 0 medium 0
+		text "Trial plugin 25" -230 266 0.5 0 medium 0
+		text "Trial plugin 26" -230 286 0.5 0 medium 0
+		text "Trial plugin 27" -230 306 0.5 0 medium 0
+		text "Trial plugin 28" -230 326 0.5 0 medium 0
+		text "Trial plugin 29" -230 346 0.5 0 medium 0
+		text "Trial plugin 30" -230 366 0.5 0 medium 0
+		text "Version: 1.2 A plugin that does nothing, to have one on the screen. " 10 -234 0.5 1 medium 0
+		area -230 -222 220 1 medium
+		area 275.25 -214.5 10.5 235 "volume bar background"
+		area -230 -196 220 20 faint
+		button _Controls c 1 -328.5 -238 57 16 0
+		button _Settings s 1 -328 -198 56 16 0
+		button _Plugins p 1 -324 -158 48 16 1
+		button _Audio a 1 -319.5 -118 39 16 0
+		button "_Open Plugins" o 1 -238 202 86 16 0
+		button "_Back to Menu..." b 1 146.5 202 97 16 0
+		sprite _menu/g5 -44 -324 88 88 0
+		sprite _menu/forest2 -95 185 190 190 0
+		sprite _menu/oberon 110 150 60 60 0
+		sprite _menu/compass -160 -160 320 320 0
+		sprite _menu/title -150 -220 300 40 0
+		sprite "ui/settings four buttons" -445 -275 216 190 0
+		sprite "ui/settings audio bar" 255 -275 60 386 0
+		sprite "ui/settings base panel" -274 -275 546 510 0
+		sprite "ui/very wide button" -274 185 160 50 0
+		sprite "ui/audio none" 271 25 20 20 0
+		sprite ui/checked -250 -216 20 20 0
+		sprite ui/checked -250 -196 20 20 0
+		sprite ui/checked -250 -176 20 20 0
+		sprite ui/checked -250 -156 20 20 0
+		sprite ui/checked -250 -136 20 20 0
+		sprite ui/checked -250 -116 20 20 0
+		sprite ui/checked -250 -96 20 20 0
+		sprite ui/checked -250 -76 20 20 0
+		sprite ui/checked -250 -56 20 20 0
+		sprite ui/checked -250 -36 20 20 0
+		sprite ui/checked -250 -16 20 20 0
+		sprite ui/checked -250 4 20 20 0
+		sprite ui/checked -250 24 20 20 0
+		sprite ui/checked -250 44 20 20 0
+		sprite ui/checked -250 64 20 20 0
+		sprite ui/checked -250 84 20 20 0
+		sprite ui/checked -250 104 20 20 0
+		sprite ui/checked -250 124 20 20 0
+		sprite ui/checked -250 144 20 20 0
+		sprite ui/checked -250 164 20 20 0
+		sprite ui/checked -250 184 20 20 0
+		sprite ui/checked -250 204 20 20 0
+		sprite ui/checked -250 224 20 20 0
+		sprite ui/checked -250 244 20 20 0
+		sprite ui/checked -250 264 20 20 0
+		sprite ui/checked -250 284 20 20 0
+		sprite ui/checked -250 304 20 20 0
+		sprite ui/checked -250 324 20 20 0
+		sprite ui/checked -250 344 20 20 0
+		sprite ui/checked -250 364 20 20 0
+		sprite "Trial plugin 02" 130 -244 0 0 0
+		bar volume 0.125 280.5 -207 0 220

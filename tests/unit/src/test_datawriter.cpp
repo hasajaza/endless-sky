@@ -19,7 +19,10 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "../../../source/DataWriter.h"
 
 // ... and any system includes needed for the test file.
+#include "../../../source/DataFile.h"
 #include "../../../source/DataNode.h"
+
+#include <sstream>
 
 namespace { // test namespace
 
@@ -38,6 +41,18 @@ TEST_CASE( "DataWriter::Quote", "[datawriter][quote]" ) {
 	CHECK( DataWriter::Quote("quote and\" space ") == "`quote and\" space `" );
 	CHECK( DataWriter::Quote("`") == "\"`\"" );
 	CHECK( DataWriter::Quote("long ` text") == "\"long ` text\"" );
+	CHECK( DataWriter::Quote("#1") == "\"#1\"" );
+	CHECK( DataWriter::Quote("No.#1") == "No.#1" );
+}
+
+TEST_CASE( "A name that begins as a comment is read back", "[datawriter][quote]" ) {
+	DataWriter writer;
+	writer.Write("name", "#1");
+	std::istringstream stream(writer.SaveToString());
+	const DataFile file(stream);
+	REQUIRE( file.begin() != file.end() );
+	REQUIRE( file.begin()->Size() == 2 );
+	CHECK( file.begin()->Token(1) == "#1" );
 }
 
 TEST_CASE( "DataWriter::WriteComment", "[datawriter][writecomment]" ) {

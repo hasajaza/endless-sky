@@ -15,7 +15,6 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 
 #pragma once
 
-#include "accessibility/AccessPanelId.h"
 #include "Panel.h"
 
 #include "Command.h"
@@ -35,6 +34,8 @@ class ShipEvent;
 class MainPanel : public Panel {
 public:
 	explicit MainPanel(PlayerInfo &player);
+
+	virtual void SetUI(UI *ui) override;
 
 	virtual void Step() override;
 	virtual void Draw() override;
@@ -61,20 +62,24 @@ protected:
 
 
 private:
-	void ShowScanDialog(const ShipEvent &event);
+	void ShowScanDialog(const ShipEvent &event) const;
 	bool ShowHailPanel();
 	bool ShowHelp(bool force);
-	void StepEvents(bool &isActive);
+	void StepEvents();
 
 
 private:
 	PlayerInfo &player;
 
 	Engine engine;
+	bool isActive;
 
 	// These are the pending ShipEvents that have yet to be processed.
 	std::list<ShipEvent> eventQueue;
 	bool handledFront = false;
+	// If a ShipEvent::JUMP was sent by the player's flagship,
+	// check if new mission NPCs should spawn.
+	bool checkSpawns = false;
 
 	Command show;
 
@@ -89,6 +94,4 @@ private:
 	bool hasControl = false;
 	bool canClick = false;
 	bool canDrag = false;
-
-	ES_ACCESSIBLE_PANEL(MainPanel)
 };

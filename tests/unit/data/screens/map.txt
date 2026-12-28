@@ -1,0 +1,220 @@
+opened
+	panel MapDetailPanel
+		text Achernar 448 -127 0.30000001 1 "" 0
+		text Adhara -128 -481 0.30000001 1 "" 0
+		text "Al Dhanab" 364 -74 0.30000001 1 "" 0
+		text Albireo 271 222 0.30000001 1 "" 0
+		text Algorel -90 -136 0.30000001 1 "" 0
+		text Alioth -79 34 0.30000001 1 "" 0
+		text Alniyat -150 220 0.30000001 1 "" 0
+		text Alphecca -5 27 0.30000001 1 "" 0
+		text Ankaa 311 -181 0.30000001 1 "" 0
+		text Arcturus -48 -55 0.30000001 1 "" 0
+		text Cebalrai 80 1 0.30000001 1 "" 0
+		text "Delta Capricorni" 256 -79 0.30000001 1 "" 0
+		text "Delta Velorum" -199 -191 0.30000001 1 "" 0
+		text Diphda 279 -220 0.30000001 1 "" 0
+		text Dschubba -57 220 0.30000001 1 "" 0
+		text Holeb -49 6 0.30000001 1 "" 0
+		text Izar -243 -50 0.30000001 1 "" 0
+		text Merak -12 -221 0.30000001 1 "" 0
+		text Mirach 375 -31 0.30000001 1 "" 0
+		text Pollux 76 -277 0.30000001 1 "" 0
+		text Rutilicus 6 -8 0.60000002 1 "" 0
+		text Sarin -129 12 0.30000001 1 "" 0
+		text Schedar 448 -52 0.30000001 1 "" 0
+		text Talita 22 -307 0.30000001 1 "" 0
+		text Zosma -99 -404 0.30000001 1 "" 0
+		text Alioth -895 263 0.5 1 medium 0
+		text "Unknown Government" -895 283 0.25 1 dim 0
+		text Food -895 330 0.25 1 dim 0
+		text ? -773 330 0.25 1 dim 0
+		text Clothing -895 350 0.5 1 medium 0
+		text ? -773 350 0.5 1 medium 0
+		text Metal -895 370 0.25 1 dim 0
+		text ? -773 370 0.25 1 dim 0
+		text Plastic -895 390 0.25 1 dim 0
+		text ? -773 390 0.25 1 dim 0
+		text Equipment -895 410 0.25 1 dim 0
+		text ? -773 410 0.25 1 dim 0
+		text Medical -895 430 0.25 1 dim 0
+		text ? -773 430 0.25 1 dim 0
+		text Industrial -895 450 0.25 1 dim 0
+		text ? -773 450 0.25 1 dim 0
+		text Electronics -895 470 0.25 1 dim 0
+		text ? -773 470 0.25 1 dim 0
+		text "Heavy Metals" -895 490 0.25 1 dim 0
+		text ? -773 490 0.25 1 dim 0
+		text "Luxury Goods" -895 510 0.25 1 dim 0
+		text ? -773 510 0.25 1 dim 0
+		text "S_end Fleet" 276 517 0.75 1 active 0
+		text "All Missions (_W)" 149 517 0.75 1 active 0
+		text Orde_r 72 517 0.75 1 active 0
+		text "Trade prices:" 775 -248 0.5 1 medium 1 legend
+		text 440 790 -228 0.25 1 dim 1 legend
+		text 340 790 -208 0.25 1 dim 1 legend
+		text 240 790 -188 0.25 1 dim 1 legend
+		text 140 790 -168 0.25 1 dim 1 legend
+		text Uninhabited 790 -148 0.25 1 dim 1 legend
+		text Unexplored 790 -128 0.25 1 dim 1 legend
+		text "Selected system: Alioth (2 jumps away)" -126 -543 0.75 1 bright 2
+		text _Shipyards 390 517 0.75 1 active 2
+		text _Outfitters 487 517 0.75 1 active 2
+		text M_issions 583 517 0.75 1 active 2
+		text _Ports 673 517 0.25 1 inactive 2
+		text S_tars 754 517 0.75 1 active 2
+		text _Done 847 517 0.75 1 active 2
+		text _Find 851 477 0.75 1 active 2
+		text _+ 880 436 0.75 1 active 2
+		text _- 842 436 0.75 1 active 2
+		text "" 0 -501 1 1 "map route error text" 2
+		area -910 -550 235 0 "map side panel background"
+		button "S_end Fleet" e 1 276 517 70 16 0
+		button "All Missions (_W)" w 1 149 517 104 16 0
+		button Orde_r r 1 71.5 517 39 16 0
+		button _Shipyards s 1 389.5 517 63 16 0
+		button _Outfitters o 1 487 517 68 16 0
+		button M_issions i 1 582.5 517 57 16 0
+		button _Ports p 0 673 517 36 16 0
+		button S_tars t 1 753.5 517 35 16 0
+		button _Done d 1 847 517 36 16 0
+		button _Find f 1 851 477 28 16 0
+		button _+ + 1 879.5 436 11 18 0
+		button _- - 1 841.5 436 7 18 0
+		sprite "ui/milky way" -1401 -2299 4096 4096 0
+		sprite "ui/patir cluster" 10190 -899 780 780 0
+		sprite label/core 223 -229 352 172 0
+		sprite label/deep -164 -756 82 366 0
+		sprite "label/dirt belt" -198 -226 436 426 0
+		sprite label/earth 7 -204 216 50 0
+		sprite label/north 16 -705 390 200 0
+		sprite label/paradise 24 -541 332 264 0
+		sprite label/rim -354 -151 222 286 0
+		sprite label/south -252 194 442 68 0
+		sprite ui/pleiades 10310 6527 450 400 0
+		sprite "ui/orbits and key" 660 -550 250 490 0
+		sprite "ui/map system" -910 225 200 90 0
+		sprite "ui/red alert grayed" -910 263.5 15 15 0
+		sprite "ui/map trade" -910 315 200 230 0
+		sprite "ui/wide button" 256 500 110 50 0
+		sprite "ui/wide button" 146 500 110 50 0
+		sprite "ui/wide button" 36 500 110 50 0
+		sprite "ui/selected system" -210 -550 420 40 0
+		sprite "ui/wide button" 366 500 110 50 0
+		sprite "ui/wide button" 466 500 110 50 0
+		sprite "ui/dialog cancel" 566 500 90 50 0
+		sprite "ui/dialog cancel" 646 500 90 50 0
+		sprite "ui/dialog cancel" 726 500 90 50 0
+		sprite "ui/dialog cancel" 820 500 90 50 0
+		sprite "ui/dialog cancel" 820 460 90 50 0
+		sprite ui/zoom 820 420 90 50 0
+down
+	panel MapDetailPanel
+		text Achernar 538 -258 0.30000001 1 "" 0
+		text Adhara -38 -612 0.30000001 1 "" 0
+		text "Al Dhanab" 454 -205 0.30000001 1 "" 0
+		text Albireo 361 91 0.30000001 1 "" 0
+		text Algorel -0 -267 0.30000001 1 "" 0
+		text Alioth 11 -97 0.30000001 1 "" 0
+		text Alniyat -60 89 0.60000002 1 "" 0
+		text Alphecca 85 -104 0.30000001 1 "" 0
+		text Ankaa 401 -312 0.30000001 1 "" 0
+		text Arcturus 42 -186 0.30000001 1 "" 0
+		text Cebalrai 170 -130 0.30000001 1 "" 0
+		text "Delta Capricorni" 346 -210 0.30000001 1 "" 0
+		text "Delta Velorum" -109 -322 0.30000001 1 "" 0
+		text Diphda 369 -351 0.30000001 1 "" 0
+		text Dschubba 33 89 0.30000001 1 "" 0
+		text Holeb 41 -125 0.30000001 1 "" 0
+		text Izar -153 -181 0.30000001 1 "" 0
+		text Merak 78 -352 0.30000001 1 "" 0
+		text Mirach 465 -162 0.30000001 1 "" 0
+		text Pollux 166 -408 0.30000001 1 "" 0
+		text Rutilicus 96 -139 0.60000002 1 "" 0
+		text Sarin -39 -119 0.30000001 1 "" 0
+		text Schedar 538 -183 0.30000001 1 "" 0
+		text Talita 112 -438 0.30000001 1 "" 0
+		text Zosma -9 -535 0.30000001 1 "" 0
+		text Alniyat -895 263 0.5 1 medium 0
+		text "Unknown Government" -895 283 0.25 1 dim 0
+		text Food -895 330 0.25 1 dim 0
+		text ? -773 330 0.25 1 dim 0
+		text Clothing -895 350 0.5 1 medium 0
+		text ? -773 350 0.5 1 medium 0
+		text Metal -895 370 0.25 1 dim 0
+		text ? -773 370 0.25 1 dim 0
+		text Plastic -895 390 0.25 1 dim 0
+		text ? -773 390 0.25 1 dim 0
+		text Equipment -895 410 0.25 1 dim 0
+		text ? -773 410 0.25 1 dim 0
+		text Medical -895 430 0.25 1 dim 0
+		text ? -773 430 0.25 1 dim 0
+		text Industrial -895 450 0.25 1 dim 0
+		text ? -773 450 0.25 1 dim 0
+		text Electronics -895 470 0.25 1 dim 0
+		text ? -773 470 0.25 1 dim 0
+		text "Heavy Metals" -895 490 0.25 1 dim 0
+		text ? -773 490 0.25 1 dim 0
+		text "Luxury Goods" -895 510 0.25 1 dim 0
+		text ? -773 510 0.25 1 dim 0
+		text "S_end Fleet" 276 517 0.75 1 active 0
+		text "All Missions (_W)" 149 517 0.75 1 active 0
+		text Orde_r 72 517 0.75 1 active 0
+		text "Trade prices:" 775 -248 0.5 1 medium 1 legend
+		text 440 790 -228 0.25 1 dim 1 legend
+		text 340 790 -208 0.25 1 dim 1 legend
+		text 240 790 -188 0.25 1 dim 1 legend
+		text 140 790 -168 0.25 1 dim 1 legend
+		text Uninhabited 790 -148 0.25 1 dim 1 legend
+		text Unexplored 790 -128 0.25 1 dim 1 legend
+		text "Selected system: Alniyat" -80 -543 0.75 1 bright 2
+		text _Shipyards 390 517 0.75 1 active 2
+		text _Outfitters 487 517 0.75 1 active 2
+		text M_issions 583 517 0.75 1 active 2
+		text _Ports 673 517 0.25 1 inactive 2
+		text S_tars 754 517 0.75 1 active 2
+		text _Done 847 517 0.75 1 active 2
+		text _Find 851 477 0.75 1 active 2
+		text _+ 880 436 0.75 1 active 2
+		text _- 842 436 0.75 1 active 2
+		text "You have not yet mapped a route to this system." -185 -501 1 1 "map route error text" 2
+		area -910 -550 235 0 "map side panel background"
+		button "S_end Fleet" e 1 276 517 70 16 0
+		button "All Missions (_W)" w 1 149 517 104 16 0
+		button Orde_r r 1 71.5 517 39 16 0
+		button _Shipyards s 1 389.5 517 63 16 0
+		button _Outfitters o 1 487 517 68 16 0
+		button M_issions i 1 582.5 517 57 16 0
+		button _Ports p 0 673 517 36 16 0
+		button S_tars t 1 753.5 517 35 16 0
+		button _Done d 1 847 517 36 16 0
+		button _Find f 1 851 477 28 16 0
+		button _+ + 1 879.5 436 11 18 0
+		button _- - 1 841.5 436 7 18 0
+		sprite "ui/milky way" -1311.2317 -2430.1998 4096 4096 0
+		sprite "ui/patir cluster" 10279.768 -1030.1997 780 780 0
+		sprite label/core 312.76825 -360.19975 352 172 0
+		sprite label/deep -74.23175 -887.19975 82 366 0
+		sprite "label/dirt belt" -108.23175 -357.19975 436 426 0
+		sprite label/earth 96.76825 -335.19975 216 50 0
+		sprite label/north 105.76825 -836.19975 390 200 0
+		sprite label/paradise 113.76825 -672.19975 332 264 0
+		sprite label/rim -264.23175 -282.19975 222 286 0
+		sprite label/south -162.23175 62.80025 442 68 0
+		sprite ui/pleiades 10399.768 6395.8003 450 400 0
+		sprite "ui/orbits and key" 660 -550 250 490 0
+		sprite "ui/map system" -910 225 200 90 0
+		sprite "ui/red alert grayed" -910 263.5 15 15 0
+		sprite "ui/map trade" -910 315 200 230 0
+		sprite "ui/wide button" 256 500 110 50 0
+		sprite "ui/wide button" 146 500 110 50 0
+		sprite "ui/wide button" 36 500 110 50 0
+		sprite "ui/selected system" -210 -550 420 40 0
+		sprite "ui/wide button" 366 500 110 50 0
+		sprite "ui/wide button" 466 500 110 50 0
+		sprite "ui/dialog cancel" 566 500 90 50 0
+		sprite "ui/dialog cancel" 646 500 90 50 0
+		sprite "ui/dialog cancel" 726 500 90 50 0
+		sprite "ui/dialog cancel" 820 500 90 50 0
+		sprite "ui/dialog cancel" 820 460 90 50 0
+		sprite ui/zoom 820 420 90 50 0

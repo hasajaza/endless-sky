@@ -15,7 +15,6 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 
 #pragma once
 
-#include "accessibility/AccessPanelId.h"
 #include "Panel.h"
 
 #include "ClickZone.h"
@@ -69,15 +68,15 @@ private:
 
 	void DrawTooltips();
 
-	void HandleGamerulesString(const std::string &str);
+	void HandleGamerulesString(const std::string &str) const;
 	// Scroll the preset list until the selected preset is visible.
 	void ScrollSelectedPreset();
 
 	void HandleUp();
 	void HandleDown();
-	void HandleConfirm();
+	void HandleConfirm() const;
 
-	void SelectPreset(const std::string &name);
+	void SelectPreset(const std::string &name) const;
 
 
 private:
@@ -97,7 +96,6 @@ private:
 	// Which page we're on. g = gamerules, p = presets.
 	char page = 'g';
 
-	Point hoverPoint;
 	Tooltip tooltip;
 	std::string selectedItem;
 	std::string hoverItem;
@@ -113,8 +111,6 @@ private:
 	std::unique_ptr<RenderBuffer> presetDescriptionBuffer;
 	ScrollVar<double> presetListScroll;
 	ScrollVar<double> presetDescriptionScroll;
-
-	ES_ACCESSIBLE_PANEL(GamerulesPanel)
 };
 
 

@@ -15,7 +15,6 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 
 #pragma once
 
-#include "accessibility/AccessPanelId.h"
 #include "DialogPanel.h"
 
 #include "text/Format.h"
@@ -43,6 +42,11 @@ public:
 		std::optional<double> initialValue = std::nullopt,
 		Truncate truncate = Truncate::NONE,
 		bool allowsFastForward = false);
+	static OptionalInputDialogPanel *RequestDouble(std::function<void(std::optional<double>)> fun,
+		std::string message,
+		std::optional<double> initialValue = std::nullopt,
+		Truncate truncate = Truncate::NONE,
+		bool allowsFastForward = false);
 
 	template<class T>
 	static OptionalInputDialogPanel *RequestIntegerWithValidation(T *t, void (T::*fun)(std::optional<int>),
@@ -58,6 +62,12 @@ public:
 		std::optional<double> initialValue = std::nullopt,
 		Truncate truncate = Truncate::NONE,
 		bool allowsFastForward = false);
+	static OptionalInputDialogPanel *RequestDoubleWithValidation(std::function<void(std::optional<double>)> fun,
+		std::function<bool(double)> validate,
+		std::string message,
+		std::optional<double> initialValue = std::nullopt,
+		Truncate truncate = Truncate::NONE,
+		bool allowsFastForward = false);
 
 
 private:
@@ -67,8 +77,6 @@ private:
 
 	std::function<void(std::optional<int>)> optionalIntFun;
 	std::function<void(std::optional<double>)> optionalDoubleFun;
-
-	ES_ACCESSIBLE_PANEL(OptionalInputDialogPanel)
 };
 
 

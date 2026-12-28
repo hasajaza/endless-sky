@@ -1,0 +1,50 @@
+opened
+	panel GamerulesPanel
+		text "_Back to Menu..." 147 202 0.75 1 active 0
+		text _Gamerules -339 -238 0.5 1 medium 0
+		text _Presets -330 -198 0.75 1 bright 0
+		text "Gamerule Presets:" -225 -236 0.75 1 bright 0
+		text "Additional info" -370 34 0.75 1 bright 0
+		text "Press Enter on a preset to activate it." -400 54 0.5 1 medium 0
+		text Default -230 -214 0.75 1 bright 0
+		text "The default set of gamerules around which the game is developed." 10 -234 0.5 1 medium 0
+		area -230 -222 220 1 medium
+		area -400 48 130 1 medium
+		area -230 -216 220 20 faint
+		button "_Back to Menu..." b 1 146.5 202 97 16 0
+		button _Gamerules g 1 -338.5 -238 69 16 0
+		button _Presets p 1 -329.5 -198 51 16 1
+		sprite _menu/g5 -44 -324 88 88 0
+		sprite _menu/forest2 -95 185 190 190 0
+		sprite _menu/oberon 110 150 60 60 0
+		sprite _menu/compass -160 -160 320 320 0
+		sprite _menu/title -150 -220 300 40 0
+		sprite "ui/settings two buttons" -445 -275 216 190 0
+		sprite "ui/settings keys box" -445 14 190 176 0
+		sprite "ui/settings base panel" -274 -275 546 510 0
+		sprite "ui/radio selected" -250 -216 20 20 0
+down
+	panel GamerulesPanel
+		text "_Back to Menu..." 147 202 0.75 1 active 0
+		text _Gamerules -339 -238 0.5 1 medium 0
+		text _Presets -330 -198 0.75 1 bright 0
+		text "Gamerule Presets:" -225 -236 0.75 1 bright 0
+		text "Additional info" -370 34 0.75 1 bright 0
+		text "Press Enter on a preset to activate it." -400 54 0.5 1 medium 0
+		text Default -230 -214 0.75 1 bright 0
+		text "The default set of gamerules around which the game is developed." 10 -234 0.5 1 medium 0
+		area -230 -222 220 1 medium
+		area -400 48 130 1 medium
+		area -230 -216 220 20 faint
+		button "_Back to Menu..." b 1 146.5 202 97 16 0
+		button _Gamerules g 1 -338.5 -238 69 16 0
+		button _Presets p 1 -329.5 -198 51 16 1
+		sprite _menu/g5 -44 -324 88 88 0
+		sprite _menu/forest2 -95 185 190 190 0
+		sprite _menu/oberon 110 150 60 60 0
+		sprite _menu/compass -160 -160 320 320 0
+		sprite _menu/title -150 -220 300 40 0
+		sprite "ui/settings two buttons" -445 -275 216 190 0
+		sprite "ui/settings keys box" -445 14 190 176 0
+		sprite "ui/settings base panel" -274 -275 546 510 0
+		sprite "ui/radio selected" -250 -216 20 20 0

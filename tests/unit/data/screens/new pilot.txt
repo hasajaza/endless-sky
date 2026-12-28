@@ -1,0 +1,74 @@
+opened
+	panel StartConditionsPanel
+		text "_Back to Menu" -464 147 0.75 1 active 0
+		text "_Start Game" -321 147 0.75 1 active 0
+		text _Gamerules -470 187 0.75 1 active 0
+		text name: 250 -43 0.5 1 medium 0
+		text "Endless Sky" 310 -43 0.75 1 bright 0
+		text date: 250 -23 0.5 1 medium 0
+		text "Tue, 16 Nov 3013" 310 -23 0.75 1 bright 0
+		text planet: 250 7 0.5 1 medium 0
+		text "New Boston" 310 7 0.75 1 bright 0
+		text system: 250 27 0.5 1 medium 0
+		text Rutilicus 310 27 0.75 1 bright 0
+		text credits: 250 57 0.5 1 medium 0
+		text 480,000 310 57 0.75 1 bright 0
+		text debt: 250 77 0.5 1 medium 0
+		text 480,000 310 77 0.75 1 bright 0
+		text "Endless Sky" -470 -158 0.75 1 "" 0
+		text "Deep Desire" -470 -138 0.5 1 "" 0
+		text "Birthday Surprise" -470 -118 0.5 1 "" 0
+		text "Escaping Squalor" -470 -98 0.5 1 "" 0
+		text ??? -470 -78 0.5 1 "" 0
+		text "You grew up on New Boston, an uninteresting world in the Dirt Belt. You've dreamed of owning a starship ever since your first visit to the spaceport. After years of working at a textile mill, you've saved enough credits to apply for a pilot's license from the Republic. Now you must take out a loan on your first ship...  This is the classic Endless Sky experience. You will begin in debt, and must use your new starship to pay off your mortgage. " -105 -160 0.5 1 medium 0
+		area -475 -160 230 20 ""
+		button "_Back to Menu" b 1 -464 147 88 16 0
+		button "_Start Game" s 1 -321 147 72 16 0
+		button _Gamerules g 1 -469.5 187 69 16 0
+		sprite _menu/g5 -44 -324 88 88 0
+		sprite _menu/forest2 -95 185 190 190 0
+		sprite _menu/oberon 110 150 60 60 0
+		sprite _menu/compass -160 -160 320 320 0
+		sprite _menu/title -150 -220 300 40 0
+		sprite "_menu/side panel" -490 -200 260 400 0
+		sprite "_menu/buttonless side panel" -130 -200 260 400 0
+		sprite "_menu/buttonless side panel" 230 -200 260 400 0
+		sprite "ui/wide button" -490 170 110 50 0
+		sprite "scene/new boston" 250 -160 220 110 0
+down
+	panel StartConditionsPanel
+		text "_Back to Menu" -464 147 0.75 1 active 0
+		text "_Start Game" -321 147 0.75 1 active 0
+		text _Gamerules -470 187 0.75 1 active 0
+		text name: 250 -43 0.5 1 medium 0
+		text "Deep Desire" 310 -43 0.75 1 bright 0
+		text date: 250 -23 0.5 1 medium 0
+		text "Tue, 16 Nov 3013" 310 -23 0.75 1 bright 0
+		text planet: 250 7 0.5 1 medium 0
+		text Midgard 310 7 0.75 1 bright 0
+		text system: 250 27 0.5 1 medium 0
+		text Aludra 310 27 0.75 1 bright 0
+		text credits: 250 57 0.5 1 medium 0
+		text 680,000 310 57 0.75 1 bright 0
+		text debt: 250 77 0.5 1 medium 0
+		text 680,000 310 77 0.75 1 bright 0
+		text "Endless Sky" -470 -158 0.5 1 "" 0
+		text "Deep Desire" -470 -138 0.75 1 "" 0
+		text "Birthday Surprise" -470 -118 0.5 1 "" 0
+		text "Escaping Squalor" -470 -98 0.5 1 "" 0
+		text ??? -470 -78 0.5 1 "" 0
+		text "You grew up on Midgard, a world in the advanced Deep region. Most pursue higher education, but you've always wanted to be a starship captain. After finishing primary education, you learn that the Deep provides low-interest loans for prospecting captains with high enough grades, and you made the mark! You make your way to the capital city of New Reykjavik...  This start provides a lower interest rate and more credits to upgrade your ship. " -105 -160 0.5 1 medium 0
+		area -475 -140 230 20 ""
+		button "_Back to Menu" b 1 -464 147 88 16 0
+		button "_Start Game" s 1 -321 147 72 16 0
+		button _Gamerules g 1 -469.5 187 69 16 0
+		sprite _menu/g5 -44 -324 88 88 0
+		sprite _menu/forest2 -95 185 190 190 0
+		sprite _menu/oberon 110 150 60 60 0
+		sprite _menu/compass -160 -160 320 320 0
+		sprite _menu/title -150 -220 300 40 0
+		sprite "_menu/side panel" -490 -200 260 400 0
+		sprite "_menu/buttonless side panel" -130 -200 260 400 0
+		sprite "_menu/buttonless side panel" 230 -200 260 400 0
+		sprite "ui/wide button" -490 170 110 50 0
+		sprite scene/midgard 250 -160 220 110 0

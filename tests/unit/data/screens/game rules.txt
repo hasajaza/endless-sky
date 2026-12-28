@@ -1,0 +1,192 @@
+opened
+	panel GamerulesPanel
+		text "_Back to Menu..." 147 202 0.75 1 active 0
+		text _Gamerules -339 -238 0.75 1 bright 0
+		text _Presets -330 -198 0.5 1 medium 0
+		text "Additional info" -370 34 0.75 1 bright 0
+		text "Press '_x' over a rule to reset it to the value from the chosen preset." -400 54 0.5 1 medium 0
+		text _Next -131 202 0.75 1 active 0
+		text P_revious -238 202 0.25 1 inactive 0
+		text "Depreciation Settings" -245 -236 0.75 1 bright 0
+		text "Depreciative aging" -245 -211 0.5 1 medium 0
+		text true -44 -211 0.75 1 bright 0
+		text "Minimum value" -245 -191 0.5 1 medium 0
+		text 25% -44 -191 0.75 1 bright 0
+		text "Captured value" -245 -171 0.5 1 medium 0
+		text 25% -44 -171 0.75 1 bright 0
+		text "Plundered value" -245 -151 0.5 1 medium 0
+		text 25% -44 -151 0.75 1 bright 0
+		text "Jettisoned value" -245 -131 0.25 1 dim 0
+		text (unset) -64 -131 0.5 1 medium 0
+		text "Cargo is plunder" -245 -111 0.25 1 dim 0
+		text false -49 -111 0.5 1 medium 0
+		text "Grace period" -245 -91 0.5 1 medium 0
+		text 7 -24 -91 0.75 1 bright 0
+		text "Maximum age" -245 -71 0.5 1 medium 0
+		text 1,000 -49 -71 0.75 1 bright 0
+		text "Daily depreciation" -245 -51 0.5 1 medium 0
+		text 99.7% -55 -51 0.75 1 bright 0
+		text "Capture Settings" -245 -21 0.75 1 bright 0
+		text "Profit sharing" -245 4 0.25 1 dim 0
+		text off -37 4 0.5 1 medium 0
+		text "Captain shares" -245 24 0.25 1 dim 0
+		text 2 -25 24 0.5 1 medium 0
+		text "Dead crew shares" -245 44 0.25 1 dim 0
+		text 1 -22 44 0.5 1 medium 0
+		text "Surviving crew shares" -245 64 0.25 1 dim 0
+		text 1 -22 64 0.5 1 medium 0
+		text "Minimum per casualty" -245 84 0.25 1 dim 0
+		text 100,000 -65 84 0.5 1 medium 0
+		text "Capture value basis" -245 104 0.25 1 dim 0
+		text (unset) -64 104 0.5 1 medium 0
+		text "Ships lock when captured" -245 124 0.5 1 medium 0
+		text true -44 124 0.75 1 bright 0
+		text "Rewiring cost multiplier" -245 144 0.5 1 medium 0
+		text 100% -50 144 0.75 1 bright 0
+		text "Locked hull value multiplier" -245 164 0.5 1 medium 0
+		text 20% -45 164 0.75 1 bright 0
+		text "Player Fleet Size Limit" 15 -236 0.75 1 bright 0
+		text "Fleet size limitation" 15 -211 0.25 1 dim 0
+		text none 211 -211 0.5 1 medium 0
+		text "Default max escort count" 15 -191 0.25 1 dim 0
+		text 6 235 -191 0.5 1 medium 0
+		text "Default max escort crew" 15 -171 0.25 1 dim 0
+		text 1,000 211 -171 0.5 1 medium 0
+		text "Default admin cap" 15 -151 0.25 1 dim 0
+		text 25 228 -151 0.5 1 medium 0
+		text "Hardcore Settings" 15 -121 0.75 1 bright 0
+		text Permadeath 15 -96 0.25 1 dim 0
+		text off 223 -96 0.5 1 medium 0
+		text "Single save file" 15 -76 0.25 1 dim 0
+		text false 211 -76 0.5 1 medium 0
+		text "Restricted save loading" 15 -56 0.25 1 dim 0
+		text false 211 -56 0.5 1 medium 0
+		text "Friendly Fire Settings" 15 -26 0.75 1 bright 0
+		text "Same government probability" 15 -1 0.25 1 dim 0
+		text 0% 223 -1 0.5 1 medium 0
+		text "Allied government probability" 15 19 0.25 1 dim 0
+		text 0% 223 19 0.5 1 medium 0
+		text "Fighter probability multiplier" 15 39 0.25 1 dim 0
+		text 100% 210 39 0.5 1 medium 0
+		text "Carrier exception" 15 59 0.25 1 dim 0
+		text false 211 59 0.5 1 medium 0
+		text "Damage multiplier" 15 79 0.25 1 dim 0
+		text 100% 210 79 0.5 1 medium 0
+		area -400 48 130 1 medium
+		area -250 -221.5 240 1 medium
+		area -249.5 -213 129 20 faint
+		area -250 -6.5 240 1 medium
+		area 10 -221.5 240 1 medium
+		area 10 -106.5 240 1 medium
+		area 10 -11.5 240 1 medium
+		button "_Back to Menu..." b 1 146.5 202 97 16 0
+		button _Gamerules g 1 -338.5 -238 69 16 1
+		button _Presets p 1 -329.5 -198 51 16 0
+		button _Next n 1 -131 202 32 16 0
+		button P_revious r 0 -238 202 56 16 0
+		sprite _menu/g5 -44 -324 88 88 0
+		sprite _menu/forest2 -95 185 190 190 0
+		sprite _menu/oberon 110 150 60 60 0
+		sprite _menu/compass -160 -160 320 320 0
+		sprite _menu/title -150 -220 300 40 0
+		sprite "ui/settings two buttons" -445 -275 216 190 0
+		sprite "ui/settings keys box" -445 14 190 176 0
+		sprite "ui/settings base panel" -274 -275 546 510 0
+		sprite "ui/dialog cancel" -160 185 90 50 0
+		sprite "ui/wide button" -265 185 110 50 0
+down
+	panel GamerulesPanel
+		text "_Back to Menu..." 147 202 0.75 1 active 0
+		text _Gamerules -339 -238 0.75 1 bright 0
+		text _Presets -330 -198 0.5 1 medium 0
+		text "Additional info" -370 34 0.75 1 bright 0
+		text "Press '_x' over a rule to reset it to the value from the chosen preset." -400 54 0.5 1 medium 0
+		text _Next -131 202 0.75 1 active 0
+		text P_revious -238 202 0.25 1 inactive 0
+		text "Depreciation Settings" -245 -236 0.75 1 bright 0
+		text "Depreciative aging" -245 -211 0.5 1 medium 0
+		text true -44 -211 0.75 1 bright 0
+		text "Minimum value" -245 -191 0.5 1 medium 0
+		text 25% -44 -191 0.75 1 bright 0
+		text "Captured value" -245 -171 0.5 1 medium 0
+		text 25% -44 -171 0.75 1 bright 0
+		text "Plundered value" -245 -151 0.5 1 medium 0
+		text 25% -44 -151 0.75 1 bright 0
+		text "Jettisoned value" -245 -131 0.25 1 dim 0
+		text (unset) -64 -131 0.5 1 medium 0
+		text "Cargo is plunder" -245 -111 0.25 1 dim 0
+		text false -49 -111 0.5 1 medium 0
+		text "Grace period" -245 -91 0.5 1 medium 0
+		text 7 -24 -91 0.75 1 bright 0
+		text "Maximum age" -245 -71 0.5 1 medium 0
+		text 1,000 -49 -71 0.75 1 bright 0
+		text "Daily depreciation" -245 -51 0.5 1 medium 0
+		text 99.7% -55 -51 0.75 1 bright 0
+		text "Capture Settings" -245 -21 0.75 1 bright 0
+		text "Profit sharing" -245 4 0.25 1 dim 0
+		text off -37 4 0.5 1 medium 0
+		text "Captain shares" -245 24 0.25 1 dim 0
+		text 2 -25 24 0.5 1 medium 0
+		text "Dead crew shares" -245 44 0.25 1 dim 0
+		text 1 -22 44 0.5 1 medium 0
+		text "Surviving crew shares" -245 64 0.25 1 dim 0
+		text 1 -22 64 0.5 1 medium 0
+		text "Minimum per casualty" -245 84 0.25 1 dim 0
+		text 100,000 -65 84 0.5 1 medium 0
+		text "Capture value basis" -245 104 0.25 1 dim 0
+		text (unset) -64 104 0.5 1 medium 0
+		text "Ships lock when captured" -245 124 0.5 1 medium 0
+		text true -44 124 0.75 1 bright 0
+		text "Rewiring cost multiplier" -245 144 0.5 1 medium 0
+		text 100% -50 144 0.75 1 bright 0
+		text "Locked hull value multiplier" -245 164 0.5 1 medium 0
+		text 20% -45 164 0.75 1 bright 0
+		text "Player Fleet Size Limit" 15 -236 0.75 1 bright 0
+		text "Fleet size limitation" 15 -211 0.25 1 dim 0
+		text none 211 -211 0.5 1 medium 0
+		text "Default max escort count" 15 -191 0.25 1 dim 0
+		text 6 235 -191 0.5 1 medium 0
+		text "Default max escort crew" 15 -171 0.25 1 dim 0
+		text 1,000 211 -171 0.5 1 medium 0
+		text "Default admin cap" 15 -151 0.25 1 dim 0
+		text 25 228 -151 0.5 1 medium 0
+		text "Hardcore Settings" 15 -121 0.75 1 bright 0
+		text Permadeath 15 -96 0.25 1 dim 0
+		text off 223 -96 0.5 1 medium 0
+		text "Single save file" 15 -76 0.25 1 dim 0
+		text false 211 -76 0.5 1 medium 0
+		text "Restricted save loading" 15 -56 0.25 1 dim 0
+		text false 211 -56 0.5 1 medium 0
+		text "Friendly Fire Settings" 15 -26 0.75 1 bright 0
+		text "Same government probability" 15 -1 0.25 1 dim 0
+		text 0% 223 -1 0.5 1 medium 0
+		text "Allied government probability" 15 19 0.25 1 dim 0
+		text 0% 223 19 0.5 1 medium 0
+		text "Fighter probability multiplier" 15 39 0.25 1 dim 0
+		text 100% 210 39 0.5 1 medium 0
+		text "Carrier exception" 15 59 0.25 1 dim 0
+		text false 211 59 0.5 1 medium 0
+		text "Damage multiplier" 15 79 0.25 1 dim 0
+		text 100% 210 79 0.5 1 medium 0
+		area -400 48 130 1 medium
+		area -250 -221.5 240 1 medium
+		area -249.5 -193 105 20 faint
+		area -250 -6.5 240 1 medium
+		area 10 -221.5 240 1 medium
+		area 10 -106.5 240 1 medium
+		area 10 -11.5 240 1 medium
+		button "_Back to Menu..." b 1 146.5 202 97 16 0
+		button _Gamerules g 1 -338.5 -238 69 16 1
+		button _Presets p 1 -329.5 -198 51 16 0
+		button _Next n 1 -131 202 32 16 0
+		button P_revious r 0 -238 202 56 16 0
+		sprite _menu/g5 -44 -324 88 88 0
+		sprite _menu/forest2 -95 185 190 190 0
+		sprite _menu/oberon 110 150 60 60 0
+		sprite _menu/compass -160 -160 320 320 0
+		sprite _menu/title -150 -220 300 40 0
+		sprite "ui/settings two buttons" -445 -275 216 190 0
+		sprite "ui/settings keys box" -445 14 190 176 0
+		sprite "ui/settings base panel" -274 -275 546 510 0
+		sprite "ui/dialog cancel" -160 185 90 50 0
+		sprite "ui/wide button" -265 185 110 50 0

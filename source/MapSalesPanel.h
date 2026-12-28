@@ -15,11 +15,11 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 
 #pragma once
 
-#include "accessibility/AccessPanelId.h"
 #include "MapPanel.h"
 
 #include "ClickZone.h"
 #include "LoadingCircle.h"
+#include "Rectangle.h"
 
 #include <set>
 #include <string>
@@ -40,6 +40,7 @@ class MapSalesPanel : public MapPanel {
 public:
 	MapSalesPanel(PlayerInfo &player, bool isOutfitters);
 	MapSalesPanel(const MapPanel &panel, bool isOutfitters);
+	virtual ~MapSalesPanel() override;
 
 	virtual void Step() override;
 	virtual void Draw() override;
@@ -61,6 +62,7 @@ protected:
 	virtual const ItemInfoDisplay &SelectedInfo() const = 0;
 	virtual const ItemInfoDisplay &CompareInfo() const = 0;
 
+	virtual void Hovering(int index) = 0;
 	virtual void Select(int index) = 0;
 	virtual void Compare(int index) = 0;
 	virtual double SystemValue(const System *system) const override = 0;
@@ -69,16 +71,22 @@ protected:
 	virtual void DrawItems() = 0;
 
 	virtual void DrawSalesKey(Information &info) const;
+	// How many items each category has.
+	void DrawCounts() const;
 	void DrawPanel() const;
-	void DrawInfo() const;
+	void DrawInfo();
 
 	bool DrawHeader(Point &corner, const std::string &category);
 	void DrawSprite(const Point &corner, const Drawable &drawable, bool animate, const Swizzle *swizzle) const;
 	void Draw(Point &corner, const Drawable &drawable, const Swizzle *swizzle, bool isForSale, bool isSelected,
-		const std::string &name, const std::string &variantName, const std::string &price,
+		bool isHovering, const std::string &name, const std::string &variantName, const std::string &price,
 		const std::string &info, const std::string &storage);
 
+	// List everything, or only what the selected system sells, or only what the player has there.
+	void Show(bool onlySold, bool onlyStored);
 	void DoFind(const std::string &text);
+	// Select this item and scroll to it.
+	void Choose(int index);
 	void ScrollTo(int index);
 	void ClickCategory(const std::string &name);
 
@@ -99,8 +107,17 @@ protected:
 	const CategoryList &categories;
 	bool onlyShowSoldHere = false;
 	bool onlyShowStorageHere = false;
+	int hoverKey = -1;
 	// Whether this panel has preloaded the thumbnails from the catalog yet.
 	bool hasLoadedThumbnails = false;
+
+
+private:
+	// A category in the list: which of the items is its first, and where its name ends.
+	struct Header {
+		int first;
+		Point end;
+	};
 
 
 private:
@@ -111,10 +128,16 @@ private:
 	std::set<std::string> &collapsed;
 
 	std::vector<ClickZone<int>> zones;
+	std::vector<Header> headers;
 	int selected = -1;
 	int compare = -1;
+	// Whether the selected item is in the list, and whether the list is another one since the last frame.
+	bool isListed = false;
+	bool isNewList = false;
+	// Where the attributes of the selected item stand.
+	Rectangle infoBox;
 
 	LoadingCircle loadingCircle;
 
-	ES_ACCESSIBLE_PANEL(MapSalesPanel)
+	friend class Market;
 };

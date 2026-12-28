@@ -15,7 +15,6 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 
 #pragma once
 
-#include "accessibility/AccessPanelId.h"
 #include "Panel.h"
 
 #include "Animate.h"
@@ -120,7 +119,9 @@ protected:
 	virtual double SystemValue(const System *system) const;
 
 	const System *ClickedSystem(int x, int y) const;
-	void Select(const System *system);
+	// Where a route begins: where the player is, or during a jump where that goes.
+	const System *RouteStart() const;
+	void Select(const System *system, Uint16 mod = SDL_GetModState());
 	void Find(const std::string &name);
 
 	double Zoom() const;
@@ -201,6 +202,7 @@ private:
 		Color nameColor;
 		const Government *government;
 		std::vector<const Sprite *> mapIcons;
+		const System *system = nullptr;
 	};
 
 	class Link {
@@ -215,18 +217,19 @@ private:
 
 
 private:
-	void DrawTravelPlan();
+	void DrawTravelPlan() const;
 	// Display the name of and distance to the selected system.
-	void DrawSelectedSystem();
+	void DrawSelectedSystem() const;
 	// Indicate which other systems have player escorts.
-	void DrawEscorts();
-	void DrawWormholes();
-	void DrawLinks();
+	void DrawEscorts() const;
+	void DrawWormholes() const;
+	void DrawLinks() const;
 	// Draw systems in accordance to the set commodity color scheme.
 	void DrawSystems();
-	void DrawNames();
-	void DrawMissions();
-	void DrawPointer(const System *system, unsigned &systemCount, unsigned max, const Color &color, bool bigger = false);
+	void DrawNames() const;
+	void DrawMissions() const;
+	void DrawPointer(const System *system, unsigned &systemCount, unsigned max, const Color &color,
+		bool bigger = false) const;
 
 	void IncrementZoom();
 	void DecrementZoom();
@@ -239,5 +242,6 @@ private:
 	std::vector<Node> nodes;
 	std::vector<Link> links;
 
-	ES_ACCESSIBLE_PANEL(MapPanel)
+	friend class Coloring;
+	friend class Course;
 };

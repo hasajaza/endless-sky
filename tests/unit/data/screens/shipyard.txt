@@ -1,0 +1,370 @@
+opened
+	panel ShipyardPanel
+		text Shuttle -809 -502 0.75 1 bright 1 articles
+		text Transport -880 -540 0.75 1 bright 1 articles
+		text 1 -792 -540 0.5 1 medium 1 articles
+		text "Star Barge" -818 -174 0.75 1 bright 1 articles
+		text "Light Freighter" -880 -212 0.75 1 bright 1 articles
+		text 1 -755 -212 0.5 1 medium 1 articles
+		text Sparrow -811 154 0.75 1 bright 1 articles
+		text Interceptor -880 116 0.75 1 bright 1 articles
+		text 1 -784 116 0.5 1 medium 1 articles
+		text "Your Ships:" 746 -540 0.75 1 bright 2 ships
+		text "Calico Doubt" 738 -406 0.75 1 bright 2 ships chosen
+		text "The Syndicate CT-50 Star Barge is little more than a cluster of cargo containers with an engine at one end and a cockpit on the other. It is a slow and ugly ship, but it can carry enough cargo to earn its captain a steady income even in parts of the galaxy where it is hard to find passengers to carry or courier missions.  Because they often carry valuable cargo, and because they are too slow to evade any attackers, Star Barges are a common target of pirates. " 665 -154 0.5 1 medium 2 ships
+		text model: 665 163 0.5 1 medium 2 ships
+		text "Star Barge" 827 163 0.75 1 bright 2 ships
+		text category: 665 183 0.5 1 medium 2 ships
+		text "Light Freighter" 800 183 0.75 1 bright 2 ships
+		text "This ship will sell for:" 665 213 0.75 1 bright 2 ships
+		text "empty hull (99%):" 665 233 0.5 1 medium 2 ships
+		text 188,864 844 233 0.75 1 bright 2 ships
+		text "  + outfits:" 665 253 0.5 1 medium 2 ships
+		text 144,868 843 253 0.75 1 bright 2 ships
+		text "cost (99%):" 665 283 0.5 1 medium 2 ships
+		text 333,732 847 283 0.75 1 bright 2 ships
+		text "shields (charge):" 665 313 0.5 1 medium 2 ships
+		text "600 (12/s)" 829 313 0.75 1 bright 2 ships
+		text hull: 665 333 0.5 1 medium 2 ships
+		text 1,000 861 333 0.75 1 bright 2 ships
+		text "disabled at:" 665 353 0.5 1 medium 2 ships
+		text 366 870 353 0.75 1 bright 2 ships
+		text "mass with no cargo:" 665 373 0.5 1 medium 2 ships
+		text "183 tons" 841 373 0.75 1 bright 2 ships
+		text "cargo space:" 665 393 0.5 1 medium 2 ships
+		text "50 tons" 846 393 0.75 1 bright 2 ships
+		text "required crew / bunks:" 665 413 0.5 1 medium 2 ships
+		text "1 / 3" 868 413 0.75 1 bright 2 ships
+		text "fuel capacity:" 665 433 0.5 1 medium 2 ships
+		text 300 870 433 0.75 1 bright 2 ships
+		text "movement (full - no cargo):" 665 463 0.75 1 bright 2 ships
+		text "max speed:" 665 483 0.5 1 medium 2 ships
+		text 369.4 859 483 0.75 1 bright 2 ships
+		text acceleration: 665 503 0.5 1 medium 2 ships
+		text "209.27 - 266.45" 799 503 0.75 1 bright 2 ships
+		text turning: 665 523 0.5 1 medium 2 ships
+		text "74.16 - 94.42" 816 523 0.75 1 bright 2 ships
+		text "outfit space free:" 665 553 0.5 1 medium 2 ships
+		text "27 / 130" 845 553 0.75 1 bright 2 ships
+		text "    weapon capacity:" 665 573 0.5 1 medium 2 ships
+		text "20 / 20" 848 573 0.75 1 bright 2 ships
+		text "    engine capacity:" 665 593 0.5 1 medium 2 ships
+		text "12 / 40" 851 593 0.75 1 bright 2 ships
+		text "gun ports free:" 665 613 0.5 1 medium 2 ships
+		text "0 / 0" 864 613 0.75 1 bright 2 ships
+		text "turret mounts free:" 665 633 0.5 1 medium 2 ships
+		text "1 / 1" 870 633 0.75 1 bright 2 ships
+		text energy 769 663 0.5 1 medium 2 ships
+		text heat 864 663 0.5 1 medium 2 ships
+		text idle: 665 683 0.5 1 medium 2 ships
+		text 114 794 683 0.75 1 bright 2 ships
+		text 174 872 683 0.75 1 bright 2 ships
+		text thrusting: 665 703 0.5 1 medium 2 ships
+		text -36 794 703 0.75 1 bright 2 ships
+		text 54 877 703 0.75 1 bright 2 ships
+		text turning: 665 723 0.5 1 medium 2 ships
+		text -18 796 723 0.75 1 bright 2 ships
+		text 36 878 723 0.75 1 bright 2 ships
+		text firing: 665 743 0.5 1 medium 2 ships
+		text 0 805 743 0.75 1 bright 2 ships
+		text 0 885 743 0.75 1 bright 2 ships
+		text "charging shields:" 665 763 0.5 1 medium 2 ships
+		text -12 796 763 0.75 1 bright 2 ships
+		text 0 885 763 0.75 1 bright 2 ships
+		text "net change:" 665 783 0.5 1 medium 2 ships
+		text 48 797 783 0.75 1 bright 2 ships
+		text 264 868 783 0.75 1 bright 2 ships
+		text capacity: 665 803 0.5 1 medium 2 ships
+		text 4,000 778 803 0.75 1 bright 2 ships
+		text 845.46 850 803 0.75 1 bright 2 ships
+		text Systems: 665 853 0.75 1 bright 2 ships
+		text "D14-RN Shield Generator" 665 873 0.5 1 medium 2 ships
+		text 1 888 873 0.75 1 bright 2 ships
+		text Hyperdrive 665 893 0.5 1 medium 2 ships
+		text 1 888 893 0.75 1 bright 2 ships
+		text Power: 665 923 0.75 1 bright 2 ships
+		text "LP036a Battery Pack" 665 943 0.5 1 medium 2 ships
+		text 1 888 943 0.75 1 bright 2 ships
+		text "nGVF-BB Fuel Cell" 665 963 0.5 1 medium 2 ships
+		text 1 888 963 0.75 1 bright 2 ships
+		text Engines: 665 993 0.75 1 bright 2 ships
+		text "X1200 Ion Steering" 665 1013 0.5 1 medium 2 ships
+		text 1 888 1013 0.75 1 bright 2 ships
+		text "X1700 Ion Thruster" 665 1033 0.5 1 medium 2 ships
+		text 1 888 1033 0.75 1 bright 2 ships
+		text "No Ship Selected" 450 -540 0.75 1 bright 3 articles
+		text "You have:" 665 402 0.5 1 medium 4
+		text "4.880M credits" 804 402 0.75 1 bright 4
+		text _Buy 685 438 0.25 1 inactive 4
+		text __Par_k 765 438 0.25 1 inactive 4
+		text _Sell 685 477 0.75 1 active 4
+		text "Sell H_ull" 751 477 0.75 1 active 4
+		text _Rewire 837 477 0.25 1 inactive 4
+		text _Leave 841 516 0.75 1 active 4
+		text Quantity: 665 517 0.5 1 medium 4
+		text _View 259 521 0.75 1 active 4
+		text 1 732 517 0.75 1 active 4
+		area 829.7 -459.3 6 6 dark
+		area 830.7 -458.3 4 4 medium
+		area 665 275.5 230 1 medium
+		area 655 392 255 158 "shop side panel background"
+		area 655.5 391.5 255 1 "shop side panel footer"
+		area 663.5 432 73 30 "panel background"
+		area 745.5 432 73 30 "panel background"
+		area 663.5 471 73 30 "panel background"
+		area 745.5 471 73 30 "panel background"
+		area 827.5 471 73 30 "panel background"
+		area 827.5 510 73 30 "panel background"
+		area 249 515 61 30 "panel background"
+		area 732 515 86 20 "panel background"
+		button _Buy b 0 663.5 432 73 30 0
+		button __Par_k k 0 745.5 432 73 30 0
+		button _Sell s 1 663.5 471 73 30 0
+		button "Sell H_ull" u 1 745.5 471 73 30 0
+		button _Rewire r 0 827.5 471 73 30 0
+		button _Leave l 1 827.5 510 73 30 0
+		button _Find f 1 317 517 26 26 0
+		button _View v 1 249 515 61 30 0
+		list articles -910 -550 1265 1100 1 0 0 0
+		list ships 655 -540 255 374 0 0 0 0
+		sprite "ui/shipyard unselected" -909 -512 250 250 0 articles
+		sprite thumbnail/shuttle -849 -442 130 130 0 articles
+		sprite ui/expanded -905 -540 20 20 0 articles
+		sprite "ui/shipyard unselected" -909 -184 250 250 0 articles
+		sprite "thumbnail/star barge" -849 -114 130 130 0 articles
+		sprite ui/expanded -905 -212 20 20 0 articles
+		sprite "ui/shipyard unselected" -909 144 250 250 0 articles
+		sprite thumbnail/sparrow -859 219 150 120 0 articles
+		sprite ui/expanded -905 116 20 20 0 articles
+		sprite "ui/icon selected" 657 -508 60 60 0 ships
+		sprite "ui/icon unselected" 719 -508 60 60 0 ships
+		sprite "ui/icon unselected" 781 -508 60 60 0 ships
+		sprite "ui/icon unselected" 843 -508 60 60 0 ships
+		sprite "ui/shipyard selected" 655 -416 250 250 0 ships
+		sprite "thumbnail/star barge" 715 -346 130 130 0 ships
+		sprite "ui/find unselected" 317 517 26 26 0
+		sprite "ui/sort descending" 802.16667 519.16667 11.666666 11.666666 0
+down
+	panel ShipyardPanel
+		text Shuttle -809 -502 0.75 1 bright 1 articles chosen
+		text Transport -880 -540 0.75 1 bright 1 articles
+		text 1 -792 -540 0.5 1 medium 1 articles
+		text "Star Barge" -818 -174 0.75 1 bright 1 articles
+		text "Light Freighter" -880 -212 0.75 1 bright 1 articles
+		text 1 -755 -212 0.5 1 medium 1 articles
+		text Sparrow -811 154 0.75 1 bright 1 articles
+		text Interceptor -880 116 0.75 1 bright 1 articles
+		text 1 -784 116 0.5 1 medium 1 articles
+		text "Your Ships:" 746 -540 0.75 1 bright 2 ships
+		text "Calico Doubt" 738 -406 0.75 1 bright 2 ships chosen
+		text "The Syndicate CT-50 Star Barge is little more than a cluster of cargo containers with an engine at one end and a cockpit on the other. It is a slow and ugly ship, but it can carry enough cargo to earn its captain a steady income even in parts of the galaxy where it is hard to find passengers to carry or courier missions.  Because they often carry valuable cargo, and because they are too slow to evade any attackers, Star Barges are a common target of pirates. " 665 -154 0.5 1 medium 2 ships
+		text model: 665 163 0.5 1 medium 2 ships
+		text "Star Barge" 827 163 0.75 1 bright 2 ships
+		text category: 665 183 0.5 1 medium 2 ships
+		text "Light Freighter" 800 183 0.75 1 bright 2 ships
+		text "This ship will sell for:" 665 213 0.75 1 bright 2 ships
+		text "empty hull (99%):" 665 233 0.5 1 medium 2 ships
+		text 188,864 844 233 0.75 1 bright 2 ships
+		text "  + outfits:" 665 253 0.5 1 medium 2 ships
+		text 144,868 843 253 0.75 1 bright 2 ships
+		text "cost (99%):" 665 283 0.5 1 medium 2 ships
+		text 333,732 847 283 0.75 1 bright 2 ships
+		text "shields (charge):" 665 313 0.5 1 medium 2 ships
+		text "600 (12/s)" 829 313 0.75 1 bright 2 ships
+		text hull: 665 333 0.5 1 medium 2 ships
+		text 1,000 861 333 0.75 1 bright 2 ships
+		text "disabled at:" 665 353 0.5 1 medium 2 ships
+		text 366 870 353 0.75 1 bright 2 ships
+		text "mass with no cargo:" 665 373 0.5 1 medium 2 ships
+		text "183 tons" 841 373 0.75 1 bright 2 ships
+		text "cargo space:" 665 393 0.5 1 medium 2 ships
+		text "50 tons" 846 393 0.75 1 bright 2 ships
+		text "required crew / bunks:" 665 413 0.5 1 medium 2 ships
+		text "1 / 3" 868 413 0.75 1 bright 2 ships
+		text "fuel capacity:" 665 433 0.5 1 medium 2 ships
+		text 300 870 433 0.75 1 bright 2 ships
+		text "movement (full - no cargo):" 665 463 0.75 1 bright 2 ships
+		text "max speed:" 665 483 0.5 1 medium 2 ships
+		text 369.4 859 483 0.75 1 bright 2 ships
+		text acceleration: 665 503 0.5 1 medium 2 ships
+		text "209.27 - 266.45" 799 503 0.75 1 bright 2 ships
+		text turning: 665 523 0.5 1 medium 2 ships
+		text "74.16 - 94.42" 816 523 0.75 1 bright 2 ships
+		text "outfit space free:" 665 553 0.5 1 medium 2 ships
+		text "27 / 130" 845 553 0.75 1 bright 2 ships
+		text "    weapon capacity:" 665 573 0.5 1 medium 2 ships
+		text "20 / 20" 848 573 0.75 1 bright 2 ships
+		text "    engine capacity:" 665 593 0.5 1 medium 2 ships
+		text "12 / 40" 851 593 0.75 1 bright 2 ships
+		text "gun ports free:" 665 613 0.5 1 medium 2 ships
+		text "0 / 0" 864 613 0.75 1 bright 2 ships
+		text "turret mounts free:" 665 633 0.5 1 medium 2 ships
+		text "1 / 1" 870 633 0.75 1 bright 2 ships
+		text energy 769 663 0.5 1 medium 2 ships
+		text heat 864 663 0.5 1 medium 2 ships
+		text idle: 665 683 0.5 1 medium 2 ships
+		text 114 794 683 0.75 1 bright 2 ships
+		text 174 872 683 0.75 1 bright 2 ships
+		text thrusting: 665 703 0.5 1 medium 2 ships
+		text -36 794 703 0.75 1 bright 2 ships
+		text 54 877 703 0.75 1 bright 2 ships
+		text turning: 665 723 0.5 1 medium 2 ships
+		text -18 796 723 0.75 1 bright 2 ships
+		text 36 878 723 0.75 1 bright 2 ships
+		text firing: 665 743 0.5 1 medium 2 ships
+		text 0 805 743 0.75 1 bright 2 ships
+		text 0 885 743 0.75 1 bright 2 ships
+		text "charging shields:" 665 763 0.5 1 medium 2 ships
+		text -12 796 763 0.75 1 bright 2 ships
+		text 0 885 763 0.75 1 bright 2 ships
+		text "net change:" 665 783 0.5 1 medium 2 ships
+		text 48 797 783 0.75 1 bright 2 ships
+		text 264 868 783 0.75 1 bright 2 ships
+		text capacity: 665 803 0.5 1 medium 2 ships
+		text 4,000 778 803 0.75 1 bright 2 ships
+		text 845.46 850 803 0.75 1 bright 2 ships
+		text Systems: 665 853 0.75 1 bright 2 ships
+		text "D14-RN Shield Generator" 665 873 0.5 1 medium 2 ships
+		text 1 888 873 0.75 1 bright 2 ships
+		text Hyperdrive 665 893 0.5 1 medium 2 ships
+		text 1 888 893 0.75 1 bright 2 ships
+		text Power: 665 923 0.75 1 bright 2 ships
+		text "LP036a Battery Pack" 665 943 0.5 1 medium 2 ships
+		text 1 888 943 0.75 1 bright 2 ships
+		text "nGVF-BB Fuel Cell" 665 963 0.5 1 medium 2 ships
+		text 1 888 963 0.75 1 bright 2 ships
+		text Engines: 665 993 0.75 1 bright 2 ships
+		text "X1200 Ion Steering" 665 1013 0.5 1 medium 2 ships
+		text 1 888 1013 0.75 1 bright 2 ships
+		text "X1700 Ion Thruster" 665 1033 0.5 1 medium 2 ships
+		text 1 888 1033 0.75 1 bright 2 ships
+		text `Although Betelgeuse Shipyards produces other ship models as well, the majority of their profits come from sales of the Shuttle. This versatile ship serves equally well as a passenger transport or a cargo courier. It also happens to be the cheapest ship you can buy which is capable of hyperspace travel.  Shuttles are not designed to withstand combat of any sort, but they are fast and maneuverable enough to get out of harm's way if attacked by a larger, slower ship. Although they are typically unarmed, they have enough space for one weapon, which is the origin of the popular phrase, "as useless as a blaster cannon on a shuttlecraft." ` 385 -258 0.5 1 medium 3 articles
+		text model: 385 173 0.5 1 medium 3 articles
+		text Shuttle 565 173 0.75 1 bright 3 articles
+		text category: 385 193 0.5 1 medium 3 articles
+		text Transport 551 193 0.75 1 bright 3 articles
+		text cost: 385 213 0.5 1 medium 3 articles
+		text 338,000 564 213 0.75 1 bright 3 articles
+		text "shields (charge):" 385 243 0.5 1 medium 3 articles
+		text "500 (12/s)" 550 243 0.75 1 bright 3 articles
+		text hull: 385 263 0.5 1 medium 3 articles
+		text 600 589 263 0.75 1 bright 3 articles
+		text "disabled at:" 385 283 0.5 1 medium 3 articles
+		text 244 588 283 0.75 1 bright 3 articles
+		text "mass with no cargo:" 385 303 0.5 1 medium 3 articles
+		text "192 tons" 560 303 0.75 1 bright 3 articles
+		text "cargo space:" 385 323 0.5 1 medium 3 articles
+		text "20 tons" 565 323 0.75 1 bright 3 articles
+		text "required crew / bunks:" 385 343 0.5 1 medium 3 articles
+		text "1 / 6" 587 343 0.75 1 bright 3 articles
+		text "fuel capacity:" 385 363 0.5 1 medium 3 articles
+		text 400 589 363 0.75 1 bright 3 articles
+		text "movement (full - no cargo):" 385 393 0.75 1 bright 3 articles
+		text "max speed:" 385 413 0.5 1 medium 3 articles
+		text 802.5 579 413 0.75 1 bright 3 articles
+		text acceleration: 385 433 0.5 1 medium 3 articles
+		text "408.82 - 451.4" 529 433 0.75 1 bright 3 articles
+		text turning: 385 453 0.5 1 medium 3 articles
+		text "156.22 - 172.5" 533 453 0.75 1 bright 3 articles
+		text "outfit space free:" 385 483 0.5 1 medium 3 articles
+		text "8 / 120" 571 483 0.75 1 bright 3 articles
+		text "    weapon capacity:" 385 503 0.5 1 medium 3 articles
+		text "10 / 10" 574 503 0.75 1 bright 3 articles
+		text "    engine capacity:" 385 523 0.5 1 medium 3 articles
+		text "13 / 60" 572 523 0.75 1 bright 3 articles
+		text "gun ports free:" 385 543 0.5 1 medium 3 articles
+		text "1 / 1" 590 543 0.75 1 bright 3 articles
+		text "turret mounts free:" 385 563 0.5 1 medium 3 articles
+		text "0 / 0" 584 563 0.75 1 bright 3 articles
+		text energy 489 593 0.5 1 medium 3 articles
+		text heat 584 593 0.5 1 medium 3 articles
+		text idle: 385 613 0.5 1 medium 3 articles
+		text 72 518 613 0.75 1 bright 3 articles
+		text 114 594 613 0.75 1 bright 3 articles
+		text thrusting: 385 633 0.5 1 medium 3 articles
+		text -66 513 633 0.75 1 bright 3 articles
+		text 102 592 633 0.75 1 bright 3 articles
+		text turning: 385 653 0.5 1 medium 3 articles
+		text -36 514 653 0.75 1 bright 3 articles
+		text 66 597 653 0.75 1 bright 3 articles
+		text firing: 385 673 0.5 1 medium 3 articles
+		text 0 525 673 0.75 1 bright 3 articles
+		text 0 605 673 0.75 1 bright 3 articles
+		text "charging shields:" 385 693 0.5 1 medium 3 articles
+		text -12 516 693 0.75 1 bright 3 articles
+		text 0 605 693 0.75 1 bright 3 articles
+		text "net change:" 385 713 0.5 1 medium 3 articles
+		text -42 513 713 0.75 1 bright 3 articles
+		text 282 589 713 0.75 1 bright 3 articles
+		text capacity: 385 733 0.5 1 medium 3 articles
+		text 4,000 498 733 0.75 1 bright 3 articles
+		text 887.04 570 733 0.75 1 bright 3 articles
+		text Systems: 385 783 0.75 1 bright 3 articles
+		text "D14-RN Shield Generator" 385 803 0.5 1 medium 3 articles
+		text 1 608 803 0.75 1 bright 3 articles
+		text Hyperdrive 385 823 0.5 1 medium 3 articles
+		text 1 608 823 0.75 1 bright 3 articles
+		text Power: 385 853 0.75 1 bright 3 articles
+		text "LP036a Battery Pack" 385 873 0.5 1 medium 3 articles
+		text 1 608 873 0.75 1 bright 3 articles
+		text "nGVF-AA Fuel Cell" 385 893 0.5 1 medium 3 articles
+		text 1 608 893 0.75 1 bright 3 articles
+		text Engines: 385 923 0.75 1 bright 3 articles
+		text "X2200 Ion Steering" 385 943 0.5 1 medium 3 articles
+		text 1 608 943 0.75 1 bright 3 articles
+		text "X2700 Ion Thruster" 385 963 0.5 1 medium 3 articles
+		text 1 608 963 0.75 1 bright 3 articles
+		text Shuttle 480 -540 0.75 1 bright 3 articles
+		text "You have:" 665 402 0.5 1 medium 4
+		text "4.880M credits" 804 402 0.75 1 bright 4
+		text _Buy 685 438 0.75 1 active 4
+		text __Par_k 765 438 0.25 1 inactive 4
+		text _Sell 685 477 0.75 1 active 4
+		text "Sell H_ull" 751 477 0.75 1 active 4
+		text _Rewire 837 477 0.25 1 inactive 4
+		text _Leave 841 516 0.75 1 active 4
+		text Quantity: 665 517 0.5 1 medium 4
+		text _View 259 521 0.75 1 active 4
+		text 1 732 517 0.75 1 active 4
+		area 829.7 -459.3 6 6 dark
+		area 830.7 -458.3 4 4 medium
+		area 665 275.5 230 1 medium
+		area 655 392 255 158 "shop side panel background"
+		area 655.5 391.5 255 1 "shop side panel footer"
+		area 663.5 432 73 30 "panel background"
+		area 745.5 432 73 30 "panel background"
+		area 663.5 471 73 30 "panel background"
+		area 745.5 471 73 30 "panel background"
+		area 827.5 471 73 30 "panel background"
+		area 827.5 510 73 30 "panel background"
+		area 249 515 61 30 "panel background"
+		area 732 515 86 20 "panel background"
+		button _Buy b 1 663.5 432 73 30 0
+		button __Par_k k 0 745.5 432 73 30 0
+		button _Sell s 1 663.5 471 73 30 0
+		button "Sell H_ull" u 1 745.5 471 73 30 0
+		button _Rewire r 0 827.5 471 73 30 0
+		button _Leave l 1 827.5 510 73 30 0
+		button _Find f 1 317 517 26 26 0
+		button _View v 1 249 515 61 30 0
+		list articles -910 -550 1265 1100 1 0 0 0
+		list ships 655 -540 255 374 0 0 0 0
+		sprite "ui/shipyard selected" -909 -512 250 250 0 articles
+		sprite thumbnail/shuttle -849 -442 130 130 0 articles
+		sprite ui/expanded -905 -540 20 20 0 articles
+		sprite "ui/shipyard unselected" -909 -184 250 250 0 articles
+		sprite "thumbnail/star barge" -849 -114 130 130 0 articles
+		sprite ui/expanded -905 -212 20 20 0 articles
+		sprite "ui/shipyard unselected" -909 144 250 250 0 articles
+		sprite thumbnail/sparrow -859 219 150 120 0 articles
+		sprite ui/expanded -905 116 20 20 0 articles
+		sprite "ui/icon selected" 657 -508 60 60 0 ships
+		sprite "ui/icon unselected" 719 -508 60 60 0 ships
+		sprite "ui/icon unselected" 781 -508 60 60 0 ships
+		sprite "ui/icon unselected" 843 -508 60 60 0 ships
+		sprite "ui/shipyard selected" 655 -416 250 250 0 ships
+		sprite "thumbnail/star barge" 715 -346 130 130 0 ships
+		sprite "ui/shipyard selected" 380 -520 250 250 0 articles
+		sprite ship/shuttle 480 -430 50 70 0 articles
+		sprite "ui/find unselected" 317 517 26 26 0
+		sprite "ui/sort descending" 802.16667 519.16667 11.666666 11.666666 0

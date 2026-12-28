@@ -1,0 +1,20 @@
+opened
+	panel ConversationPanel
+		text `At night, the spaceport on New Boston livens up. There are porters running to and from depots with crates, crewmen buying rounds of drinks for each other around the bars before they hit the bed, and bands of Navy officers jovially greeting captains and systematically inspecting ships. The energy and self-purpose of this spaceport is on full display tonight.  The only exception to the bustle and activity are a young man and woman, both dressed very formally, who are seemingly lost. You watch them drift from one person to another, each time being sent off without an answer. Finally, they come toward you.  Their faces show clearly that they are on their last legs of hope. It is only with reluctance that the woman says, "Excuse me, are you a spaceship captain?" ` -890 -530 0.5 1 medium 0
+		text 1: -905 -303 0.25 1 dim 0
+		text ` "Yes, my name's Captain Test." ` -890 -303 0.75 1 bright 0
+		text 2: -905 -278 0.25 1 dim 0
+		text ` "Depends on what you want." ` -890 -278 0.75 1 bright 0
+		area -910 -306 570 25 faint
+		sprite "ui/right edge" -340 -550 30 1000 0
+		sprite "ui/right edge" -340 450 30 1000 0
+down
+	panel ConversationPanel
+		text `At night, the spaceport on New Boston livens up. There are porters running to and from depots with crates, crewmen buying rounds of drinks for each other around the bars before they hit the bed, and bands of Navy officers jovially greeting captains and systematically inspecting ships. The energy and self-purpose of this spaceport is on full display tonight.  The only exception to the bustle and activity are a young man and woman, both dressed very formally, who are seemingly lost. You watch them drift from one person to another, each time being sent off without an answer. Finally, they come toward you.  Their faces show clearly that they are on their last legs of hope. It is only with reluctance that the woman says, "Excuse me, are you a spaceship captain?" ` -890 -530 0.5 1 medium 0
+		text 1: -905 -303 0.25 1 dim 0
+		text ` "Yes, my name's Captain Test." ` -890 -303 0.75 1 bright 0
+		text 2: -905 -278 0.25 1 dim 0
+		text ` "Depends on what you want." ` -890 -278 0.75 1 bright 0
+		area -910 -281 570 25 faint
+		sprite "ui/right edge" -340 -550 30 1000 0
+		sprite "ui/right edge" -340 450 30 1000 0

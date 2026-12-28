@@ -15,7 +15,6 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 
 #pragma once
 
-#include "accessibility/AccessPanelId.h"
 #include "MapSalesPanel.h"
 
 #include "ShipInfoDisplay.h"
@@ -48,6 +47,7 @@ protected:
 	virtual const ItemInfoDisplay &SelectedInfo() const override;
 	virtual const ItemInfoDisplay &CompareInfo() const override;
 
+	virtual void Hovering(int index) override;
 	virtual void Select(int index) override;
 	virtual void Compare(int index) override;
 	virtual double SystemValue(const System *system) const override;
@@ -68,10 +68,11 @@ private:
 	std::map<const System *, std::map<const Ship *, int>> parkedShips;
 
 	const Ship *selected = nullptr;
+	const Ship *hovering = nullptr;
 	const Ship *compare = nullptr;
 
 	ShipInfoDisplay selectedInfo;
 	ShipInfoDisplay compareInfo;
 
-	ES_ACCESSIBLE_PANEL(MapShipyardPanel)
+	friend class Market;
 };

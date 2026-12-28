@@ -1,0 +1,268 @@
+opened
+	panel MapShipyardPanel
+		text Achernar 448 -127 0.30000001 1 "" 1 map
+		text Adhara -128 -481 0.30000001 1 "" 1 map
+		text "Al Dhanab" 364 -74 0.30000001 1 "" 1 map
+		text Albireo 271 222 0.30000001 1 "" 1 map
+		text Algorel -90 -136 0.30000001 1 "" 1 map
+		text Alioth -79 34 0.60000002 1 "" 1 map
+		text Alniyat -150 220 0.30000001 1 "" 1 map
+		text Alphecca -5 27 0.30000001 1 "" 1 map
+		text Ankaa 311 -181 0.30000001 1 "" 1 map
+		text Arcturus -48 -55 0.30000001 1 "" 1 map
+		text Cebalrai 80 1 0.30000001 1 "" 1 map
+		text "Delta Capricorni" 256 -79 0.30000001 1 "" 1 map
+		text "Delta Velorum" -199 -191 0.30000001 1 "" 1 map
+		text Diphda 279 -220 0.30000001 1 "" 1 map
+		text Dschubba -57 220 0.30000001 1 "" 1 map
+		text Holeb -49 6 0.30000001 1 "" 1 map
+		text Izar -243 -50 0.30000001 1 "" 1 map
+		text Merak -12 -221 0.30000001 1 "" 1 map
+		text Mirach 375 -31 0.30000001 1 "" 1 map
+		text Pollux 76 -277 0.30000001 1 "" 1 map
+		text Rutilicus 6 -8 0.60000002 1 "" 1 map
+		text Sarin -129 12 0.30000001 1 "" 1 map
+		text Schedar 448 -52 0.30000001 1 "" 1 map
+		text Talita 22 -307 0.30000001 1 "" 1 map
+		text Zosma -99 -404 0.30000001 1 "" 1 map
+		text "Has no shipyard" -560 470 0.5 1 medium 2 legend
+		text "Has shipyard" -560 490 0.5 1 medium 2 legend
+		text "Sells this ship" -560 510 0.5 1 medium 2 legend
+		text "Ship parked here" -560 530 0.5 1 medium 2 legend
+		text Transport -880 -535 0.75 1 bright 3 articles
+		text Shuttle -820 -497 0.5 1 medium 4 "other articles"
+		text "338,000 credits" -820 -473 0.5 1 medium 4 "other articles"
+		text "500 shields / 600 hull" -820 -449 0.5 1 medium 4 "other articles"
+		text "Light Freighter" -880 -355 0.75 1 bright 5 articles
+		text "Star Barge" -820 -317 0.5 1 medium 6 "other articles"
+		text "395,000 credits" -820 -293 0.5 1 medium 6 "other articles"
+		text "600 shields / 1,000 hull" -820 -269 0.5 1 medium 6 "other articles"
+		text Interceptor -880 -175 0.75 1 bright 7 articles
+		text Sparrow -820 -137 0.5 1 medium 8 "other articles"
+		text "442,000 credits" -820 -113 0.5 1 medium 8 "other articles"
+		text "1,400 shields / 300 hull" -820 -89 0.5 1 medium 8 "other articles"
+		text 1 -784 -175 0.25 1 dim 9 articles
+		text 1 -755 -355 0.25 1 dim 9 articles
+		text 1 -792 -535 0.25 1 dim 9 articles
+		text "Only Here (_V)" -399 517 0.75 1 active 10
+		text _Compare -274 517 0.25 1 inactive 10
+		text "Selected system: Alioth (2 jumps away)" -126 -543 0.75 1 bright 10
+		text _Shipyards 390 517 0.25 1 inactive 10
+		text _Outfitters 487 517 0.75 1 active 10
+		text M_issions 583 517 0.75 1 active 10
+		text _Ports 673 517 0.75 1 active 10
+		text S_tars 754 517 0.75 1 active 10
+		text _Done 847 517 0.75 1 active 10
+		text _Find 851 477 0.75 1 active 10
+		text _+ 880 436 0.75 1 active 10
+		text _- 842 436 0.75 1 active 10
+		text "" 0 -501 1 1 "map route error text" 10
+		button "Only Here (_V)" v 1 -399 517 88 16 0
+		button _Compare c 0 -274 517 58 16 0
+		button _Shipyards s 0 389.5 517 63 16 0
+		button _Outfitters o 1 487 517 68 16 0
+		button M_issions i 1 582.5 517 57 16 0
+		button _Ports p 1 673 517 36 16 0
+		button S_tars t 1 753.5 517 35 16 0
+		button _Done d 1 847 517 36 16 0
+		button _Find f 1 851 477 28 16 0
+		button _+ + 1 879.5 436 11 18 0
+		button _- - 1 841.5 436 7 18 0
+		list articles -910 -550 270 490 1 0 3 0
+		sprite "ui/milky way" -1401 -2299 4096 4096 0 map
+		sprite "ui/patir cluster" 10190 -899 780 780 0 map
+		sprite label/core 223 -229 352 172 0 map
+		sprite label/deep -164 -756 82 366 0 map
+		sprite "label/dirt belt" -198 -226 436 426 0 map
+		sprite label/earth 7 -204 216 50 0 map
+		sprite label/north 16 -705 390 200 0 map
+		sprite label/paradise 24 -541 332 264 0 map
+		sprite label/rim -354 -151 222 286 0 map
+		sprite label/south -252 194 442 68 0 map
+		sprite ui/pleiades 10310 6527 450 400 0 map
+		sprite "ui/sales key" -610 430 200 120 0 legend
+		sprite "ui/right edge" -640 -550 30 1000 0 legend
+		sprite "ui/right edge" -640 450 30 1000 0 legend
+		sprite ui/expanded -905 -535 20 20 0 articles
+		sprite thumbnail/shuttle -897.5 -497.5 65 65 0 "other articles"
+		sprite ui/expanded -905 -355 20 20 0 articles
+		sprite "thumbnail/star barge" -897.5 -317.5 65 65 0 "other articles"
+		sprite ui/expanded -905 -175 20 20 0 articles
+		sprite thumbnail/sparrow -902.5 -135 75 60 0 "other articles"
+		sprite "ui/wide button" -410 500 110 50 0
+		sprite "ui/wide button" -300 500 110 50 0
+		sprite "ui/selected system" -210 -550 420 40 0
+		sprite "ui/wide button" 366 500 110 50 0
+		sprite "ui/wide button" 466 500 110 50 0
+		sprite "ui/dialog cancel" 566 500 90 50 0
+		sprite "ui/dialog cancel" 646 500 90 50 0
+		sprite "ui/dialog cancel" 726 500 90 50 0
+		sprite "ui/dialog cancel" 820 500 90 50 0
+		sprite "ui/dialog cancel" 820 460 90 50 0
+		sprite ui/zoom 820 420 90 50 0
+		bar full 1 -574.5 473.5 9 9
+		bar full 1 -574.5 493.5 9 9
+		bar full 1 -574.5 513.5 9 9
+		bar full 1 -574.5 533.5 9 9
+down
+	panel MapShipyardPanel
+		text Achernar 448 -127 0.30000001 1 "" 1 map
+		text Adhara -128 -481 0.30000001 1 "" 1 map
+		text "Al Dhanab" 364 -74 0.30000001 1 "" 1 map
+		text Albireo 271 222 0.30000001 1 "" 1 map
+		text Algorel -90 -136 0.30000001 1 "" 1 map
+		text Alioth -79 34 0.60000002 1 "" 1 map
+		text Alniyat -150 220 0.30000001 1 "" 1 map
+		text Alphecca -5 27 0.30000001 1 "" 1 map
+		text Ankaa 311 -181 0.30000001 1 "" 1 map
+		text Arcturus -48 -55 0.30000001 1 "" 1 map
+		text Cebalrai 80 1 0.30000001 1 "" 1 map
+		text "Delta Capricorni" 256 -79 0.30000001 1 "" 1 map
+		text "Delta Velorum" -199 -191 0.30000001 1 "" 1 map
+		text Diphda 279 -220 0.30000001 1 "" 1 map
+		text Dschubba -57 220 0.30000001 1 "" 1 map
+		text Holeb -49 6 0.30000001 1 "" 1 map
+		text Izar -243 -50 0.30000001 1 "" 1 map
+		text Merak -12 -221 0.30000001 1 "" 1 map
+		text Mirach 375 -31 0.30000001 1 "" 1 map
+		text Pollux 76 -277 0.30000001 1 "" 1 map
+		text Rutilicus 6 -8 0.60000002 1 "" 1 map
+		text Sarin -129 12 0.30000001 1 "" 1 map
+		text Schedar 448 -52 0.30000001 1 "" 1 map
+		text Talita 22 -307 0.30000001 1 "" 1 map
+		text Zosma -99 -404 0.30000001 1 "" 1 map
+		text "Has no shipyard" -560 470 0.5 1 medium 2 legend
+		text "Has shipyard" -560 490 0.5 1 medium 2 legend
+		text "Sells this ship" -560 510 0.5 1 medium 2 legend
+		text "Ship parked here" -560 530 0.5 1 medium 2 legend
+		text Transport -880 -535 0.75 1 bright 3 articles
+		text Shuttle -820 -497 0.5 1 medium 4 articles chosen
+		text "338,000 credits" -820 -473 0.5 1 medium 4 articles chosen
+		text "500 shields / 600 hull" -820 -449 0.5 1 medium 4 articles chosen
+		text "Light Freighter" -880 -355 0.75 1 bright 5 articles
+		text "Star Barge" -820 -317 0.5 1 medium 6 "other articles"
+		text "395,000 credits" -820 -293 0.5 1 medium 6 "other articles"
+		text "600 shields / 1,000 hull" -820 -269 0.5 1 medium 6 "other articles"
+		text Interceptor -880 -175 0.75 1 bright 7 articles
+		text Sparrow -820 -137 0.5 1 medium 8 "other articles"
+		text "442,000 credits" -820 -113 0.5 1 medium 8 "other articles"
+		text "1,400 shields / 300 hull" -820 -89 0.5 1 medium 8 "other articles"
+		text 1 -784 -175 0.25 1 dim 9 articles
+		text 1 -755 -355 0.25 1 dim 9 articles
+		text 1 -792 -535 0.25 1 dim 9 articles
+		text model: 670 -538 0.5 1 medium 9 articles
+		text Shuttle 850 -538 0.75 1 bright 9 articles
+		text cost: 670 -518 0.5 1 medium 9 articles
+		text 338,000 849 -518 0.75 1 bright 9 articles
+		text "shields (charge):" 670 -488 0.5 1 medium 9 articles
+		text "500 (12/s)" 835 -488 0.75 1 bright 9 articles
+		text hull: 670 -468 0.5 1 medium 9 articles
+		text 600 874 -468 0.75 1 bright 9 articles
+		text "mass with no cargo:" 670 -448 0.5 1 medium 9 articles
+		text "192 tons" 845 -448 0.75 1 bright 9 articles
+		text "cargo space:" 670 -428 0.5 1 medium 9 articles
+		text "20 tons" 850 -428 0.75 1 bright 9 articles
+		text "required crew / bunks:" 670 -408 0.5 1 medium 9 articles
+		text "1 / 6" 872 -408 0.75 1 bright 9 articles
+		text "fuel capacity:" 670 -388 0.5 1 medium 9 articles
+		text 400 874 -388 0.75 1 bright 9 articles
+		text "movement (full - no cargo):" 670 -358 0.75 1 bright 9 articles
+		text "max speed:" 670 -338 0.5 1 medium 9 articles
+		text 802.5 864 -338 0.75 1 bright 9 articles
+		text acceleration: 670 -318 0.5 1 medium 9 articles
+		text "408.82 - 451.4" 814 -318 0.75 1 bright 9 articles
+		text turning: 670 -298 0.5 1 medium 9 articles
+		text "156.22 - 172.5" 818 -298 0.75 1 bright 9 articles
+		text "outfit space free:" 670 -268 0.5 1 medium 9 articles
+		text "8 / 120" 856 -268 0.75 1 bright 9 articles
+		text "    weapon capacity:" 670 -248 0.5 1 medium 9 articles
+		text "10 / 10" 859 -248 0.75 1 bright 9 articles
+		text "    engine capacity:" 670 -228 0.5 1 medium 9 articles
+		text "13 / 60" 857 -228 0.75 1 bright 9 articles
+		text "gun ports free:" 670 -208 0.5 1 medium 9 articles
+		text "1 / 1" 875 -208 0.75 1 bright 9 articles
+		text "turret mounts free:" 670 -188 0.5 1 medium 9 articles
+		text "0 / 0" 869 -188 0.75 1 bright 9 articles
+		text energy 774 -158 0.5 1 medium 9 articles
+		text heat 869 -158 0.5 1 medium 9 articles
+		text idle: 670 -138 0.5 1 medium 9 articles
+		text 72 803 -138 0.75 1 bright 9 articles
+		text 114 879 -138 0.75 1 bright 9 articles
+		text moving: 670 -118 0.5 1 medium 9 articles
+		text -102 793 -118 0.75 1 bright 9 articles
+		text 168 877 -118 0.75 1 bright 9 articles
+		text firing: 670 -98 0.5 1 medium 9 articles
+		text 0 810 -98 0.75 1 bright 9 articles
+		text 0 890 -98 0.75 1 bright 9 articles
+		text "charging shields:" 670 -78 0.5 1 medium 9 articles
+		text -12 801 -78 0.75 1 bright 9 articles
+		text 0 890 -78 0.75 1 bright 9 articles
+		text capacity: 670 -58 0.5 1 medium 9 articles
+		text 4,000 783 -58 0.75 1 bright 9 articles
+		text 887.04 855 -58 0.75 1 bright 9 articles
+		text "Only Here (_V)" -399 517 0.75 1 active 10
+		text _Compare -274 517 0.75 1 active 10
+		text "Selected system: Alioth (2 jumps away)" -126 -543 0.75 1 bright 10
+		text _Shipyards 390 517 0.25 1 inactive 10
+		text _Outfitters 487 517 0.75 1 active 10
+		text M_issions 583 517 0.75 1 active 10
+		text _Ports 673 517 0.75 1 active 10
+		text S_tars 754 517 0.75 1 active 10
+		text _Done 847 517 0.75 1 active 10
+		text _Find 851 477 0.75 1 active 10
+		text _+ 880 436 0.75 1 active 10
+		text _- 842 436 0.75 1 active 10
+		text "" 0 -501 1 1 "map route error text" 10
+		area -910 -510 270 90 "item selected"
+		area 660 -550 250 530 "map side panel background"
+		button "Only Here (_V)" v 1 -399 517 88 16 0
+		button _Compare c 1 -274 517 58 16 0
+		button _Shipyards s 0 389.5 517 63 16 0
+		button _Outfitters o 1 487 517 68 16 0
+		button M_issions i 1 582.5 517 57 16 0
+		button _Ports p 1 673 517 36 16 0
+		button S_tars t 1 753.5 517 35 16 0
+		button _Done d 1 847 517 36 16 0
+		button _Find f 1 851 477 28 16 0
+		button _+ + 1 879.5 436 11 18 0
+		button _- - 1 841.5 436 7 18 0
+		list articles -910 -550 270 490 1 1 3 0
+		sprite "ui/milky way" -1401 -2299 4096 4096 0 map
+		sprite "ui/patir cluster" 10190 -899 780 780 0 map
+		sprite label/core 223 -229 352 172 0 map
+		sprite label/deep -164 -756 82 366 0 map
+		sprite "label/dirt belt" -198 -226 436 426 0 map
+		sprite label/earth 7 -204 216 50 0 map
+		sprite label/north 16 -705 390 200 0 map
+		sprite label/paradise 24 -541 332 264 0 map
+		sprite label/rim -354 -151 222 286 0 map
+		sprite label/south -252 194 442 68 0 map
+		sprite ui/pleiades 10310 6527 450 400 0 map
+		sprite "ui/sales key" -610 430 200 120 0 legend
+		sprite "ui/right edge" -640 -550 30 1000 0 legend
+		sprite "ui/right edge" -640 450 30 1000 0 legend
+		sprite ui/expanded -905 -535 20 20 0 articles
+		sprite thumbnail/shuttle -897.5 -497.5 65 65 0 articles
+		sprite ui/expanded -905 -355 20 20 0 articles
+		sprite "thumbnail/star barge" -897.5 -317.5 65 65 0 "other articles"
+		sprite ui/expanded -905 -175 20 20 0 articles
+		sprite thumbnail/sparrow -902.5 -135 75 60 0 "other articles"
+		sprite "ui/left edge" 630 -1020 30 1000 0 articles
+		sprite "ui/bottom edge" 640 -20 320 30 0 articles
+		sprite "ui/thumb box" 540 -560 120 120 0 articles
+		sprite thumbnail/shuttle 577.5 -532.5 65 65 0 articles
+		sprite "ui/wide button" -410 500 110 50 0
+		sprite "ui/wide button" -300 500 110 50 0
+		sprite "ui/selected system" -210 -550 420 40 0
+		sprite "ui/wide button" 366 500 110 50 0
+		sprite "ui/wide button" 466 500 110 50 0
+		sprite "ui/dialog cancel" 566 500 90 50 0
+		sprite "ui/dialog cancel" 646 500 90 50 0
+		sprite "ui/dialog cancel" 726 500 90 50 0
+		sprite "ui/dialog cancel" 820 500 90 50 0
+		sprite "ui/dialog cancel" 820 460 90 50 0
+		sprite ui/zoom 820 420 90 50 0
+		bar full 1 -574.5 473.5 9 9
+		bar full 1 -574.5 493.5 9 9
+		bar full 1 -574.5 513.5 9 9
+		bar full 1 -574.5 533.5 9 9

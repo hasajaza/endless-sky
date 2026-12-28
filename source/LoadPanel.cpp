@@ -31,6 +31,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "GamerulesPanel.h"
 #include "Information.h"
 #include "Interface.h"
+#include "layer/Layer.h"
 #include "MainPanel.h"
 #include "image/MaskManager.h"
 #include "PilotProfile.h"
@@ -45,7 +46,6 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "opengl.h"
 
 #include <algorithm>
-#include <cstdlib>
 #include <ranges>
 
 using namespace std;
@@ -136,6 +136,13 @@ void LoadPanel::Draw()
 	loadPanel->Draw(info, this);
 	GameData::Interfaces().Get("menu player info")->Draw(info, this);
 
+	// Nothing that is drawn tells which of the two lists the arrows go through.
+	if(selectedPilot)
+	{
+		Layer::Get().capture.List("pilots", pilotBox, sideHasFocus);
+		Layer::Get().capture.List("snapshots", snapshotBox, !sideHasFocus);
+	}
+
 	// Draw the list of pilots.
 	{
 		// The list has space for 14 entries. Alpha should be 100% for Y = -157 to
@@ -168,7 +175,7 @@ void LoadPanel::Draw()
 			alpha = min(alpha, 1.);
 
 			if(pilot == selectedPilot)
-				FillShader::Fill(zone, Color(.1 * alpha, 0.));
+				FillShader::Fill(zone, pilot->IsLocked() ? *GameData::Colors().Get("locked") : Color(.1 * alpha, 0.));
 			const int textWidth = pilotBox.Width() - 2. * hTextPad;
 			double textColor = .2 + .3 * !pilot->IsLocked() + .2 * isHighlighted;
 			font.Draw({identifier, {textWidth, Truncate::BACK}}, textPoint, Color(textColor * alpha, 0.));
@@ -265,11 +272,9 @@ bool LoadPanel::KeyDown(SDL_Keycode key, Uint16 mod, const Command &command, boo
 	else if(key == 'd' && selectedPilot)
 	{
 		sound = UI::UISound::NONE;
-		GetUI().Push(DialogPanel::RequestStringWithValidation(this, &LoadPanel::DeletePilot,
-			[this](const string &pilot) { return pilot == loadedInfo.Name(); },
-			"Are you sure you want to delete the selected pilot, \"" + loadedInfo.Name()
-				+ "\", and all their saved games?\n\n(This will permanently delete the pilot data.)\n"
-				+ "Confirm the name of the pilot you want to delete."));
+		GetUI().Push(DialogPanel::CallFunctionIfOk([this]() { DeletePilot(); },
+			"Are you sure you want to delete the selected pilot, \"" + selectedPilot->Identifier()
+				+ "\", and all their saved games?\n\n(This will permanently delete the pilot data.)", 2));
 	}
 	else if(key == 'a' && !player.IsDead() && player.IsLoaded())
 	{
@@ -285,7 +290,7 @@ bool LoadPanel::KeyDown(SDL_Keycode key, Uint16 mod, const Command &command, boo
 			"Enter a name for this snapshot, or use the most recent save's date:",
 			FileDate(lastSave)));
 	}
-	else if(key == 'R' && !selectedFile.empty() && !selectedPilot->IsLocked())
+	else if((key == 'R' || (key == 'r' && (mod & KMOD_SHIFT))) && !selectedFile.empty() && !selectedPilot->IsLocked())
 	{
 		sound = UI::UISound::NONE;
 		string fileName = selectedFile.substr(selectedFile.rfind('/') + 1);
@@ -294,7 +299,8 @@ bool LoadPanel::KeyDown(SDL_Keycode key, Uint16 mod, const Command &command, boo
 				"Are you sure you want to delete the selected saved game file, \""
 					+ selectedFile + "\"?"));
 	}
-	else if((key == 'l' || key == 'e') && selectedPilot && !selectedPilot->IsLocked())
+	else if((key == 'l' || key == 'e' || key == SDLK_RETURN || key == SDLK_KP_ENTER) && !loadedInfo.IsEmpty()
+		&& !selectedPilot->IsLocked())
 	{
 		if(!player.IsDead() && player.IsLoaded() && !player.GetPlanet()
 			&& GameData::GetGamerules().RestrictedSaveLoading())
@@ -314,7 +320,8 @@ bool LoadPanel::KeyDown(SDL_Keycode key, Uint16 mod, const Command &command, boo
 				"Are you sure you want to do that?"));
 		}
 	}
-	else if(key == 'g' && selectedPilot && !selectedPilot->GetGamerules().LockGamerules())
+	else if(key == 'g' && selectedPilot && !selectedPilot->IsLocked()
+		&& !selectedPilot->GetGamerules().LockGamerules())
 	{
 		GamerulesPanel *panel = new GamerulesPanel(selectedPilot->GetGamerules(), true);
 		panel->SetCallback(selectedPilot.get(), &PilotProfile::Save);
@@ -477,7 +484,6 @@ bool LoadPanel::Hover(int x, int y)
 		sideHasFocus = false;
 
 	hasHover = true;
-	hoverPoint = Point(x, y);
 	// Tooltips should not pop up unless the mouse stays in one place for the
 	// full hover time. Otherwise, every time the user scrubs the mouse over the
 	// list, tooltips will appear after one second.
@@ -540,6 +546,19 @@ void LoadPanel::UpdateLists()
 	}
 	else
 		loadedInfo.Clear();
+	ScrollToSelected();
+}
+
+
+
+// The panel may open on a pilot that is far down the list, and deleting files can leave the first one out of view.
+void LoadPanel::ScrollToSelected()
+{
+	const auto InView = [](double scroll, ptrdiff_t index) { return clamp(scroll, 20. * index - 260., 20. * index); };
+	const auto &files = selectedPilot->Files();
+	sideScroll = InView(sideScroll, ranges::find(pilots, selectedPilot) - pilots.begin());
+	centerScroll = InView(centerScroll,
+		ranges::find(files, selectedFile, &pair<string, filesystem::file_time_type>::first) - files.begin());
 }
 
 
@@ -554,13 +573,13 @@ optional<filesystem::path> LoadPanel::SnapshotPathBase() const
 
 
 
-bool LoadPanel::SnapshotNameFilter(const string &input, char ch)
+bool LoadPanel::SnapshotNameFilter(const string &name, char ch) const
 {
 	optional<filesystem::path> base = SnapshotPathBase();
 	if(!base.has_value())
 		return false;
 
-	return Files::IsValidCharacter(ch) && Files::MaxFilenameLength(*base) > input.size() + 6;
+	return Files::IsValidCharacter(ch) && Files::MaxFilenameLength(*base) > name.size() + 6;
 }
 
 
@@ -571,7 +590,7 @@ void LoadPanel::SnapshotCallback(const string &name)
 	optional<filesystem::path> fromOpt = SnapshotPathBase();
 	if(!fromOpt.has_value())
 		return;
-	filesystem::path from = *fromOpt;
+	const filesystem::path &from = *fromOpt;
 
 	string suffix = name.empty() ? FileDate(from) : name;
 	string extension = "~" + suffix + ".txt";
@@ -597,8 +616,8 @@ void LoadPanel::WriteSnapshot(const filesystem::path &sourceFile, const filesyst
 	// Copy the autosave to a new, named file.
 	if(Files::Copy(sourceFile, snapshotName))
 	{
-		UpdateLists();
 		selectedFile = Files::Name(snapshotName);
+		UpdateLists();
 		loadedInfo.Load(Files::Saves() / selectedFile);
 	}
 	else
@@ -622,15 +641,14 @@ void LoadPanel::LoadCallback()
 
 	GetUI().PopThrough(GetUI().Root().get());
 	gamePanels.Push(new MainPanel(player));
-	// It takes one step to figure out the planet panel should be created, and
-	// another step to actually place it. So, take two steps to avoid a flicker.
-	gamePanels.StepAll();
+	// It takes one step to figure out the planet panel should be created,
+	// to avoid a flicker.
 	gamePanels.StepAll();
 }
 
 
 
-void LoadPanel::DeletePilot(const string &)
+void LoadPanel::DeletePilot()
 {
 	loadedInfo.Clear();
 	if(selectedPilot == player.Pilot())

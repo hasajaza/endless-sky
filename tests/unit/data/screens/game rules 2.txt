@@ -1,0 +1,180 @@
+opened
+	panel GamerulesPanel
+		text "_Back to Menu..." 147 202 0.75 1 active 0
+		text _Gamerules -339 -238 0.75 1 bright 0
+		text _Presets -330 -198 0.5 1 medium 0
+		text "Additional info" -370 34 0.75 1 bright 0
+		text "Press '_x' over a rule to reset it to the value from the chosen preset." -400 54 0.5 1 medium 0
+		text _Next -131 202 0.25 1 inactive 0
+		text P_revious -238 202 0.75 1 active 0
+		text "System Settings" -245 -236 0.75 1 bright 0
+		text "Universal ramscoop" -245 -211 0.5 1 medium 0
+		text true -44 -211 0.75 1 bright 0
+		text "Minimum arrival distance" -245 -191 0.5 1 medium 0
+		text (unset) -64 -191 0.75 1 bright 0
+		text "Minimum departure distance" -245 -171 0.5 1 medium 0
+		text 0 -25 -171 0.75 1 bright 0
+		text "Habitable arrival distance" -245 -151 0.5 1 medium 0
+		text true -44 -151 0.75 1 bright 0
+		text "   Minimum distance" -245 -131 0.5 1 medium 0
+		text 500 -40 -131 0.75 1 bright 0
+		text "   Maximum distance" -245 -111 0.5 1 medium 0
+		text 5,000 -51 -111 0.75 1 bright 0
+		text "Fleet Spawn Settings" -245 -81 0.75 1 bright 0
+		text "Fleet multiplier" -245 -56 0.5 1 medium 0
+		text 100% -50 -56 0.75 1 bright 0
+		text "Take off protection" -245 -36 0.5 1 medium 0
+		text loose -52 -36 0.75 1 bright 0
+		text "Protection duration" -245 -16 0.5 1 medium 0
+		text "3 s" -34 -16 0.75 1 bright 0
+		text "Raid Fleet Settings" -245 14 0.75 1 bright 0
+		text "Roll chance" -245 39 0.5 1 medium 0
+		text 100% -50 39 0.75 1 bright 0
+		text "Attraction multiplier" -245 59 0.5 1 medium 0
+		text 100% -50 59 0.75 1 bright 0
+		text "Deterrence multiplier" -245 79 0.5 1 medium 0
+		text 100% -50 79 0.75 1 bright 0
+		text "Fleet spawn attempts" -245 99 0.5 1 medium 0
+		text 10 -30 99 0.75 1 bright 0
+		text "NPC Settings" 15 -236 0.75 1 bright 0
+		text "NPC max mining time" 15 -211 0.5 1 medium 0
+		text 3,600 209 -211 0.75 1 bright 0
+		text "Universal frugal threshold" 15 -191 0.5 1 medium 0
+		text 75% 217 -191 0.75 1 bright 0
+		text "Person Ships" 15 -161 0.75 1 bright 0
+		text "Spawn attempt period" 15 -136 0.5 1 medium 0
+		text 72,000 201 -136 0.75 1 bright 0
+		text "No spawn weight" 15 -116 0.5 1 medium 0
+		text 1,000 211 -116 0.75 1 bright 0
+		text "Crossfire Settings" 15 -86 0.75 1 bright 0
+		text "Disabled only" 15 -61 0.5 1 medium 0
+		text true 216 -61 0.75 1 bright 0
+		text "Disabled only (fighters)" 15 -41 0.5 1 medium 0
+		text true 216 -41 0.75 1 bright 0
+		text "Can't receive" 15 -21 0.25 1 dim 0
+		text none 211 -21 0.5 1 medium 0
+		text "Can't receive (fighters)" 15 -1 0.5 1 medium 0
+		text all 228 -1 0.75 1 bright 0
+		text "Can't create" 15 19 0.25 1 dim 0
+		text none 211 19 0.5 1 medium 0
+		text "Can't create (fighters)" 15 39 0.25 1 dim 0
+		text none 211 39 0.5 1 medium 0
+		text Miscellaneous 15 69 0.75 1 bright 0
+		text "Lock gamerules" 15 94 0.5 1 medium 0
+		text true 216 94 0.75 1 bright 0
+		text "Universal ammo stocking" 15 114 0.5 1 medium 0
+		text true 216 114 0.75 1 bright 0
+		area -400 48 130 1 medium
+		area -250 -221.5 240 1 medium
+		area -250 -213 134 20 faint
+		area -250 -66.5 240 1 medium
+		area -250 28.5 240 1 medium
+		area 10 -221.5 240 1 medium
+		area 10 -146.5 240 1 medium
+		area 10 -71.5 240 1 medium
+		area 10 83.5 240 1 medium
+		button "_Back to Menu..." b 1 146.5 202 97 16 0
+		button _Gamerules g 1 -338.5 -238 69 16 1
+		button _Presets p 1 -329.5 -198 51 16 0
+		button _Next n 0 -131 202 32 16 0
+		button P_revious r 1 -238 202 56 16 0
+		sprite _menu/g5 -44 -324 88 88 0
+		sprite _menu/forest2 -95 185 190 190 0
+		sprite _menu/oberon 110 150 60 60 0
+		sprite _menu/compass -160 -160 320 320 0
+		sprite _menu/title -150 -220 300 40 0
+		sprite "ui/settings two buttons" -445 -275 216 190 0
+		sprite "ui/settings keys box" -445 14 190 176 0
+		sprite "ui/settings base panel" -274 -275 546 510 0
+		sprite "ui/dialog cancel" -160 185 90 50 0
+		sprite "ui/wide button" -265 185 110 50 0
+down
+	panel GamerulesPanel
+		text "_Back to Menu..." 147 202 0.75 1 active 0
+		text _Gamerules -339 -238 0.75 1 bright 0
+		text _Presets -330 -198 0.5 1 medium 0
+		text "Additional info" -370 34 0.75 1 bright 0
+		text "Press '_x' over a rule to reset it to the value from the chosen preset." -400 54 0.5 1 medium 0
+		text _Next -131 202 0.25 1 inactive 0
+		text P_revious -238 202 0.75 1 active 0
+		text "System Settings" -245 -236 0.75 1 bright 0
+		text "Universal ramscoop" -245 -211 0.5 1 medium 0
+		text true -44 -211 0.75 1 bright 0
+		text "Minimum arrival distance" -245 -191 0.5 1 medium 0
+		text (unset) -64 -191 0.75 1 bright 0
+		text "Minimum departure distance" -245 -171 0.5 1 medium 0
+		text 0 -25 -171 0.75 1 bright 0
+		text "Habitable arrival distance" -245 -151 0.5 1 medium 0
+		text true -44 -151 0.75 1 bright 0
+		text "   Minimum distance" -245 -131 0.5 1 medium 0
+		text 500 -40 -131 0.75 1 bright 0
+		text "   Maximum distance" -245 -111 0.5 1 medium 0
+		text 5,000 -51 -111 0.75 1 bright 0
+		text "Fleet Spawn Settings" -245 -81 0.75 1 bright 0
+		text "Fleet multiplier" -245 -56 0.5 1 medium 0
+		text 100% -50 -56 0.75 1 bright 0
+		text "Take off protection" -245 -36 0.5 1 medium 0
+		text loose -52 -36 0.75 1 bright 0
+		text "Protection duration" -245 -16 0.5 1 medium 0
+		text "3 s" -34 -16 0.75 1 bright 0
+		text "Raid Fleet Settings" -245 14 0.75 1 bright 0
+		text "Roll chance" -245 39 0.5 1 medium 0
+		text 100% -50 39 0.75 1 bright 0
+		text "Attraction multiplier" -245 59 0.5 1 medium 0
+		text 100% -50 59 0.75 1 bright 0
+		text "Deterrence multiplier" -245 79 0.5 1 medium 0
+		text 100% -50 79 0.75 1 bright 0
+		text "Fleet spawn attempts" -245 99 0.5 1 medium 0
+		text 10 -30 99 0.75 1 bright 0
+		text "NPC Settings" 15 -236 0.75 1 bright 0
+		text "NPC max mining time" 15 -211 0.5 1 medium 0
+		text 3,600 209 -211 0.75 1 bright 0
+		text "Universal frugal threshold" 15 -191 0.5 1 medium 0
+		text 75% 217 -191 0.75 1 bright 0
+		text "Person Ships" 15 -161 0.75 1 bright 0
+		text "Spawn attempt period" 15 -136 0.5 1 medium 0
+		text 72,000 201 -136 0.75 1 bright 0
+		text "No spawn weight" 15 -116 0.5 1 medium 0
+		text 1,000 211 -116 0.75 1 bright 0
+		text "Crossfire Settings" 15 -86 0.75 1 bright 0
+		text "Disabled only" 15 -61 0.5 1 medium 0
+		text true 216 -61 0.75 1 bright 0
+		text "Disabled only (fighters)" 15 -41 0.5 1 medium 0
+		text true 216 -41 0.75 1 bright 0
+		text "Can't receive" 15 -21 0.25 1 dim 0
+		text none 211 -21 0.5 1 medium 0
+		text "Can't receive (fighters)" 15 -1 0.5 1 medium 0
+		text all 228 -1 0.75 1 bright 0
+		text "Can't create" 15 19 0.25 1 dim 0
+		text none 211 19 0.5 1 medium 0
+		text "Can't create (fighters)" 15 39 0.25 1 dim 0
+		text none 211 39 0.5 1 medium 0
+		text Miscellaneous 15 69 0.75 1 bright 0
+		text "Lock gamerules" 15 94 0.5 1 medium 0
+		text true 216 94 0.75 1 bright 0
+		text "Universal ammo stocking" 15 114 0.5 1 medium 0
+		text true 216 114 0.75 1 bright 0
+		area -400 48 130 1 medium
+		area -250 -221.5 240 1 medium
+		area -250 -193 166 20 faint
+		area -250 -66.5 240 1 medium
+		area -250 28.5 240 1 medium
+		area 10 -221.5 240 1 medium
+		area 10 -146.5 240 1 medium
+		area 10 -71.5 240 1 medium
+		area 10 83.5 240 1 medium
+		button "_Back to Menu..." b 1 146.5 202 97 16 0
+		button _Gamerules g 1 -338.5 -238 69 16 1
+		button _Presets p 1 -329.5 -198 51 16 0
+		button _Next n 0 -131 202 32 16 0
+		button P_revious r 1 -238 202 56 16 0
+		sprite _menu/g5 -44 -324 88 88 0
+		sprite _menu/forest2 -95 185 190 190 0
+		sprite _menu/oberon 110 150 60 60 0
+		sprite _menu/compass -160 -160 320 320 0
+		sprite _menu/title -150 -220 300 40 0
+		sprite "ui/settings two buttons" -445 -275 216 190 0
+		sprite "ui/settings keys box" -445 14 190 176 0
+		sprite "ui/settings base panel" -274 -275 546 510 0
+		sprite "ui/dialog cancel" -160 185 90 50 0
+		sprite "ui/wide button" -265 185 110 50 0

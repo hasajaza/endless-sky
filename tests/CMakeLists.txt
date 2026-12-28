@@ -4,8 +4,7 @@ if(UNIX AND NOT APPLE)
 endif()
 
 if(NOT MSVC)
-	target_compile_options(EndlessSkyTests PUBLIC
-		"-Wall" "-pedantic-errors" "-Wold-style-cast" "-fno-rtti")
+	target_compile_options(EndlessSkyTests PUBLIC "-Wall" "-pedantic-errors" "-Wold-style-cast")
 endif()
 
 find_package(Catch2 CONFIG REQUIRED)
@@ -17,14 +16,53 @@ target_sources(EndlessSkyTests PRIVATE
 	unit/include/es-test.hpp
 	unit/include/logger-output.h
 	unit/include/output-capture.hpp
-	unit/src/accessibility/test_accessibility.cpp
 	unit/src/comparators/test_byGivenOrder.cpp
 	unit/src/comparators/test_byName.cpp
+	unit/src/data_structures/test_bitset.cpp
+	unit/src/data_structures/test_dictionary.cpp
+	unit/src/data_structures/test_exclusiveItem.cpp
+	unit/src/data_structures/test_orderedMap.cpp
+	unit/src/data_structures/test_set.cpp
+	unit/src/data_structures/test_stringInterner.cpp
+	unit/src/data_structures/test_weightedList.cpp
 	unit/src/helpers/datanode-factory.cpp
 	unit/src/helpers/logger-output.cpp
+	unit/src/layer/controls.h
+	unit/src/layer/panels.h
+	unit/src/layer/pilot.h
+	unit/src/layer/saved.h
+	unit/src/layer/screens.h
+	unit/src/layer/test_alarm.cpp
+	unit/src/layer/test_around.cpp
+	unit/src/layer/test_board.cpp
+	unit/src/layer/test_capture.cpp
+	unit/src/layer/test_chart.cpp
+	unit/src/layer/test_events.cpp
+	unit/src/layer/test_flight.cpp
+	unit/src/layer/test_gauges.cpp
+	unit/src/layer/test_help.cpp
+	unit/src/layer/test_here.cpp
+	unit/src/layer/test_job.cpp
+	unit/src/layer/test_keys.cpp
+	unit/src/layer/test_layer.cpp
+	unit/src/layer/test_lookout.cpp
+	unit/src/layer/test_map.cpp
+	unit/src/layer/test_market.cpp
+	unit/src/layer/test_messages.cpp
+	unit/src/layer/test_order.cpp
+	unit/src/layer/test_outcome.cpp
+	unit/src/layer/test_read.cpp
+	unit/src/layer/test_reader.cpp
+	unit/src/layer/test_route.cpp
+	unit/src/layer/test_signs.cpp
+	unit/src/layer/test_tour.cpp
+	unit/src/layer/test_trail.cpp
+	unit/src/layer/test_trigger.cpp
+	unit/src/layer/test_voice.cpp
+	unit/src/layer/test_wares.cpp
+	unit/src/layer/universe.h
 	unit/src/test_account.cpp
 	unit/src/test_angle.cpp
-	unit/src/test_bitset.cpp
 	unit/src/test_categoryList.cpp
 	unit/src/test_conditionAssignments.cpp
 	unit/src/test_conditionSet.cpp
@@ -32,22 +70,17 @@ target_sources(EndlessSkyTests PRIVATE
 	unit/src/test_datafile.cpp
 	unit/src/test_datanode.cpp
 	unit/src/test_datawriter.cpp
-	unit/src/test_dictionary.cpp
 	unit/src/test_distance_calculation_settings.cpp
 	unit/src/test_esuuid.cpp
-	unit/src/test_exclusiveItem.cpp
 	unit/src/test_firecommand.cpp
 	unit/src/test_formationPattern.cpp
 	unit/src/test_main.cpp
-	unit/src/test_orderedMap.cpp
+	unit/src/test_playerInfoPanel.cpp
 	unit/src/test_point.cpp
 	unit/src/test_random.cpp
 	unit/src/test_scrollVar.cpp
-	unit/src/test_set.cpp
 	unit/src/test_ship.cpp
-	unit/src/test_stringInterner.cpp
 	unit/src/test_template.txt
-	unit/src/test_weightedList.cpp
 	unit/src/text/test_alignment.cpp
 	unit/src/text/test_displaytext.cpp
 	unit/src/text/test_format.cpp
@@ -57,6 +90,7 @@ target_sources(EndlessSkyTests PRIVATE
 
 list(APPEND INTEGRATION_TESTS
 	integration/config/plugins/integration-tests/data/tests/tests_afterburn_flight.txt
+	integration/config/plugins/integration-tests/data/tests/tests_accessibility.txt
 	integration/config/plugins/integration-tests/data/tests/tests_capture_override.txt
 	integration/config/plugins/integration-tests/data/tests/tests_common.txt
 	integration/config/plugins/integration-tests/data/tests/tests_conditional_choice.txt

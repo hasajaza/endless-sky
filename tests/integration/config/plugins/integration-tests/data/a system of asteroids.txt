@@ -1,0 +1,42 @@
+# Copyright (c) 2026 by aradix85
+#
+# Endless Sky is free software: you can redistribute it and/or modify it under the
+# terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# Endless Sky is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE. See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with
+# this program. If not, see <https://www.gnu.org/licenses/>.
+
+# For the tests of mining: a system of its own, with asteroids that always hold something.
+
+minable "test asteroid"
+	"display name" "Test"
+	sprite "asteroid/gold/spin"
+	hull 100
+	payload "Copper" 5
+		"drop rate" 1
+
+# With a range of 10, so that hardly any asteroid is in it before the ship is there.
+outfit "Test Asteroid Scanner"
+	category "Systems"
+	"asteroid scan power" .01
+
+system "Asteroid Test"
+	pos -9000 9000
+	government Uninhabited
+	habitable 100
+	belt 300
+	minables "test asteroid" 200 1
+	object "Asteroid Test"
+		sprite planet/luna
+		distance 1
+		period 100
+
+planet "Asteroid Test"
+	attributes moon
+	landscape land/earthrise
+	description `A moon among asteroids.`

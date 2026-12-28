@@ -49,6 +49,8 @@ public:
 	void Save(DataWriter &out) const;
 
 	const std::set<const Sprite *> &GetScenes() const;
+	// The text of all of it, each part on a line.
+	std::string Text() const;
 
 	// Returns height.
 	int Draw(const Point &topLeft, WrappedText &wrap, const Color &color) const;
@@ -62,9 +64,6 @@ public:
 
 private:
 	void LoadContents(const DataNode &node, int startAt = 0);
-
-	// The accessibility layer reads the text of entries.
-	friend class AccessInspector;
 
 
 private:
